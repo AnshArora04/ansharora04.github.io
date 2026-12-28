@@ -138,11 +138,20 @@ const siteConfig = {
         "Technology Sector Analyst in the student investment club, researching stocks and ETFs and writing learning slides for members."
       ],
       courses: [
-        { group: "Mathematics", names: ["Partial Differential Equations for Science and Engineering", "Differential Equations and Their Applications", "Linear Algebra", "Foundations of Higher Mathematics", "Calculus III"] },
-        { group: "Probability and statistics", names: ["Probability", "Introduction to Mathematical Statistics II", "Statistical Modeling for Discovery I", "Individual Studies (undergraduate thesis)", "Introduction to Statistical Inference for Data Analytics", "Introduction to Probability for Data Analytics", "Introduction to R for Data Science", "Introduction to SAS Software"] },
+        { group: "Mathematics and physics", names: ["Partial Differential Equations for Science and Engineering", "Differential Equations and Their Applications", "Linear Algebra", "Foundations of Higher Mathematics", "Calculus III", "Calculus", "Physics: Mechanics, Kinematics, Fluids, Waves"] },
+        { group: "Probability and statistics", names: ["Probability", "Introduction to Mathematical Statistics II", "Statistical Modeling for Discovery I", "Individual Studies (undergraduate thesis)", "Introduction to Statistical Inference for Data Analytics", "Introduction to Probability for Data Analytics", "Introduction to Statistical Analysis I", "Introduction to R for Data Science", "Introduction to SAS Software"] },
         { group: "Computing", names: ["Beginning Scientific Computing", "Introduction to Computer Programming in Python", "Modeling and Problem Solving with Spreadsheets and Databases"] },
         { group: "Investments and finance", names: ["Introduction to Financial Mathematics", "Financial Economics for Actuaries", "Theory of Interest", "Foundations of Finance"] },
-        { group: "Other", names: ["Foundations of Accounting", "Introduction to Logic"] }
+        { group: "Other", names: ["Principles of Microeconomics", "Principles of Macroeconomics", "Foundations of Accounting", "Introduction to Logic"] }
+      ]
+    },
+    {
+      type: "education",
+      role: "Indiana University",
+      location: "Online",
+      date: "Jan 2026 – May 2026",
+      points: [
+        "MATH-M 413: Introduction to Analysis 1, a course in real analysis."
       ]
     },
     {
