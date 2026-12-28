@@ -1,76 +1,91 @@
+// Builds the cards and the side menu of a page from config.js.
 document.addEventListener('DOMContentLoaded', function () {
-
   populateProjects();
   populateTimeline();
   populateWriting();
 
+  markCurrent();
+  window.addEventListener('hashchange', markCurrent);
 });
 
-// Inject project cards into #projects-container
+// One element. Strings become text, so config.js needs no HTML escapes; null children are left out.
+function el(tag, attrs, ...children) {
+  const node = document.createElement(tag);
+  Object.entries(attrs || {}).forEach(function ([name, value]) { node.setAttribute(name, value); });
+  node.append(...children.flat().filter(function (child) { return child != null; }));
+  return node;
+}
+
+function card(id, title, sub, chips, ...body) {
+  return el('section', { class: 'card', id: id, 'aria-label': title },
+    el('header', {},
+      el('div', {}, el('h2', {}, title), sub ? el('p', {}, sub) : null),
+      chips.length ? el('div', { class: 'chips' }, chips.map(function (chip) { return el('span', { class: 'chip' }, chip); })) : null),
+    el('div', { class: 'pad' }, ...body));
+}
+
+function menuItem(id, title, note) {
+  return el('li', {}, el('a', { class: 'item', href: '#' + id }, el('span', {}, title), note ? el('small', {}, note) : null));
+}
+
 function populateProjects() {
   const container = document.getElementById('projects-container');
-  if (!container || !siteConfig.projects.length) return;
+  if (!container) return;
 
-  siteConfig.projects.forEach(function (project) {
-    const tagsHTML = project.tags
-      ? project.tags.map(function (t) { return '<span class="tag">' + t + '</span>'; }).join('')
-      : '';
-
-    const linkHTML = project.link
-      ? '<a href="' + project.link + '" class="card-link" target="_blank" rel="noopener">View project &rarr;</a>'
-      : '';
-
-    const card = document.createElement('div');
-    card.className = 'card fade-in';
-    card.innerHTML =
-      '<div class="card-title">' + project.title + '</div>' +
-      '<div class="card-body"><p>' + project.description + '</p></div>' +
-      (tagsHTML ? '<div class="card-tags">' + tagsHTML + '</div>' : '') +
-      linkHTML;
-
-    container.appendChild(card);
+  const items = siteConfig.projects.map(function (project, i) {
+    const id = 'project-' + (i + 1);
+    container.append(card(id, project.title, null, project.tags || [],
+      el('p', {}, project.description),
+      project.link ? el('a', { class: 'button', href: project.link, target: '_blank', rel: 'noopener' }, 'View project') : null));
+    return menuItem(id, project.title);
   });
+  document.getElementById('side').append(el('ul', {}, items));
 }
 
-// Inject experience cards into #experience-container
 function populateTimeline() {
   const container = document.getElementById('experience-container');
-  if (!container || !siteConfig.timeline.length) return;
+  if (!container) return;
 
-  siteConfig.timeline.forEach(function (entry) {
-    const pointsHTML = entry.points
-      ? '<ul>' + entry.points.map(function (p) { return '<li>' + p + '</li>'; }).join('') + '</ul>'
-      : '';
+  const groups = { work: [], education: [] };
+  siteConfig.timeline.forEach(function (entry, i) {
+    const id = 'experience-' + (i + 1);
+    container.append(card(id, entry.role, entry.organization + ' · ' + entry.location, [entry.date],
+      entry.points ? el('ul', {}, entry.points.map(function (point) { return el('li', {}, point); })) : null));
+    groups[entry.type].push(menuItem(id, entry.role));
+  });
 
-    const card = document.createElement('div');
-    card.className = 'card fade-in';
-    card.innerHTML =
-      '<div class="card-title">' + entry.role + '</div>' +
-      '<div class="card-meta">' + entry.organization + ' &nbsp;·&nbsp; ' + entry.location + ' &nbsp;·&nbsp; ' + entry.date + '</div>' +
-      '<div class="card-body">' + pointsHTML + '</div>';
-
-    container.appendChild(card);
+  [['Work', groups.work], ['Education', groups.education]].forEach(function ([label, items]) {
+    if (!items.length) return;
+    document.getElementById('side').append(
+      el('details', { class: 'group', open: '' }, el('summary', {}, label, el('small', {}, String(items.length))), el('ul', {}, items)));
   });
 }
 
-// Inject writing post cards into #writing-container
 function populateWriting() {
   const container = document.getElementById('writing-container');
-  if (!container || !siteConfig.writing || !siteConfig.writing.length) return;
+  if (!container || !siteConfig.writing.length) return;
 
-  // Hide the "coming soon" message if there are real posts
-  const comingSoon = document.querySelector('.coming-soon');
-  if (comingSoon) comingSoon.style.display = 'none';
+  document.querySelector('.coming-soon').hidden = true;
 
-  siteConfig.writing.forEach(function (post) {
-    const card = document.createElement('div');
-    card.className = 'card fade-in';
-    card.innerHTML =
-      '<div class="card-title"><a href="' + post.link + '">' + post.title + '</a></div>' +
-      '<div class="card-meta">' + post.date + '</div>' +
-      '<div class="card-body"><p>' + post.excerpt + '</p></div>' +
-      '<a href="' + post.link + '" class="card-link">Read &rarr;</a>';
+  const items = siteConfig.writing.map(function (post, i) {
+    const id = 'post-' + (i + 1);
+    container.append(card(id, post.title, null, [post.date],
+      el('p', {}, post.excerpt),
+      el('a', { class: 'button', href: post.link, 'aria-label': 'Read ' + post.title }, 'Read')));
+    return menuItem(id, post.title);
+  });
+  document.getElementById('side').append(el('ul', {}, items));
+}
 
-    container.appendChild(card);
+// The cards arrive after the browser looked for the #hash, so the first scroll happens here.
+function markCurrent() {
+  document.querySelectorAll('.side .item').forEach(function (item) {
+    const here = item.hash === location.hash;
+    if (here) {
+      item.setAttribute('aria-current', 'location');
+      document.getElementById(item.hash.slice(1)).scrollIntoView();
+    } else {
+      item.removeAttribute('aria-current');
+    }
   });
 }

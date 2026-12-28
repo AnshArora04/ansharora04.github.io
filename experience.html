@@ -4,40 +4,40 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Experience — Ansh Arorα</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
 </head>
 <body>
 
-  <nav class="site-nav">
-    <a class="nav-brand" href="index.html">Ansh Aror<span class="greek-alpha">α</span></a>
-    <div class="nav-right">
-      <div class="nav-links">
-        <a href="about.html">About</a>
-        <a href="projects.html">Projects</a>
-        <a href="experience.html" class="active">Experience</a>
-        <a href="blog.html">Blog</a>
-      </div>
-      <div class="nav-connect">
-        <span class="nav-connect-label">Connect</span>
-        <a href="https://www.linkedin.com/in/ansh-aroraa/" class="nav-icon-link" aria-label="LinkedIn" target="_blank" rel="noopener"><i class="fab fa-linkedin-in"></i></a>
-        <a href="https://github.com/AnshArora04" class="nav-icon-link" aria-label="GitHub" target="_blank" rel="noopener"><i class="fab fa-github"></i></a>
-        <a href="mailto:ansh.aro@outlook.com" class="nav-icon-link" aria-label="Email"><i class="fas fa-envelope"></i></a>
-      </div>
-    </div>
+  <nav class="top" aria-label="Main">
+    <a class="logo" href="index.html" aria-label="Ansh Arora, home">
+      <svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22"/><path d="M74 30C69 52 58 71 43 71C32 71 25 62 25 50S32 29 43 29C58 29 64 62 76 71"/></svg>
+      <span class="name">Ansh Aror<svg class="alpha" aria-hidden="true"><use href="img/icons.svg#alpha"/></svg><span class="hide">α</span></span>
+    </a>
+    <i></i>
+    <a href="about.html" aria-label="About"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#about"/></svg><span class="text">About</span></a>
+    <a href="projects.html" aria-label="Projects"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#projects"/></svg><span class="text">Projects</span></a>
+    <a href="experience.html" aria-label="Experience" aria-current="page"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#experience"/></svg><span class="text">Experience</span></a>
+    <a href="blog.html" aria-label="Blog"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#blog"/></svg><span class="text">Blog</span></a>
+    <span class="space"></span>
+    <button type="button" id="theme" title="Theme" hidden><svg class="icon" aria-hidden="true"><use href="img/icons.svg#theme"/></svg><span class="text">Theme</span></button>
+    <a class="only-icon" href="https://www.linkedin.com/in/ansh-aroraa/" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#linkedin"/></svg></a>
+    <a class="only-icon" href="https://github.com/AnshArora04" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#github"/></svg></a>
+    <a class="only-icon" href="mailto:ansh.aro@outlook.com" aria-label="Email" title="Email"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#email"/></svg></a>
   </nav>
 
-  <div class="page-container">
-
-    <h1 class="page-title fade-in">Experience</h1>
-
-    <!-- Cards are injected by main.js from config.js -->
-    <div id="experience-container"></div>
-
+  <div class="body">
+    <!-- Filled by main.js from config.js -->
+    <aside class="side" id="side" aria-label="Experience"></aside>
+    <main>
+      <div>
+        <p class="above"><a href="index.html">Home</a> / Experience</p>
+        <h1>Experience</h1>
+        <p class="sub">Roles &amp; academic history</p>
+      </div>
+      <div class="stack" id="experience-container"></div>
+    </main>
   </div>
 
   <script src="js/config.js"></script>
