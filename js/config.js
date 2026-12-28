@@ -104,8 +104,8 @@ const siteConfig = {
       location: "Toronto, ON",
       date: "Sep 2024 – Jun 2025",
       points: [
-        "Ran statistics tutorials for 35 MBA students in Quantitative Reasoning for Management.",
-        "Taught R to 79 students in Marketing Data and Analytics and guided their case studies."
+        "Ran statistics tutorials for 35 MBA students in Quantitative Reasoning for Management (RSM5801).",
+        "Taught R to 79 students in Big Data and Marketing Analytics (RSM456) and guided their case studies."
       ]
     },
     {
