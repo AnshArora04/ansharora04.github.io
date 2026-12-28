@@ -193,7 +193,7 @@ const siteConfig = {
       location: "Columbus, OH",
       date: "Aug 2021 – Dec 2023",
       points: [
-        "Completed the four-year degree in two and a half years.",
+        "Completed the four-year degree in two years.",
         "Minor in Statistics. Graduated magna cum laude, with the Provost Scholarship and Dean’s List.",
         "Coursework in statistical modeling, regression, machine learning, databases, financial mathematics, derivatives and interest theory.",
         "Member of the Big Data and Analytics Association and student investment clubs."
