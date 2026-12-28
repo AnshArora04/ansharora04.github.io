@@ -63,18 +63,18 @@ function populateBoard() {
   });
   board.prepend(...spaces);
 
-  // A square on a wide screen, seven columns on a tall one, four on a phone.
+  // A square on a wide screen, nine columns on a tall one, four on a phone.
   const phone = matchMedia('(max-width: 640px)'), tall = matchMedia('(max-aspect-ratio: 1/1)');
   const arrange = function () {
-    // A phone has room for every other empty space.
+    // A phone has room for one empty space in four.
     let blanks = 0;
     const used = spaces.filter(function (node) {
-      node.hidden = phone.matches && node.classList.contains('empty') && blanks++ % 2 === 1;
+      node.hidden = phone.matches && node.classList.contains('empty') && blanks++ % 4 !== 1;
       return !node.hidden;
     });
     const both = (used.length + 4) / 2;
-    const columns = phone.matches ? 4 : tall.matches ? 7 : Math.ceil(both / 2), rows = both - columns;
-    const tracks = function (count, size) { return phone.matches ? 'repeat(' + count + ', ' + size + 'px)' : '146px repeat(' + (count - 2) + ', 100px) 146px'; };
+    const columns = phone.matches ? 4 : tall.matches ? 9 : Math.ceil(both / 2), rows = both - columns;
+    const tracks = function (count, size) { return phone.matches ? 'repeat(' + count + ', ' + size + 'px)' : '152px repeat(' + (count - 2) + ', 100px) 152px'; };
     board.style.gridTemplate = tracks(rows, 94) + ' / ' + tracks(columns, 138);
     board.dataset.shape = phone.matches ? 'phone' : tall.matches ? 'tall' : 'wide';
 

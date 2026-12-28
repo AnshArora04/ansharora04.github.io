@@ -7,6 +7,7 @@ function createScene(table) {
   const pieces = table.querySelector('.pieces');
   const reset = table.querySelector('.reset');
   const hint = table.querySelector('.hint');
+  let tip = hint.textContent;
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const THICK = 28, RADIANS = Math.PI / 180, PITCH = [8, 64], YAW = 60, ZOOM = 3;
   const PIPS = { 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
@@ -95,8 +96,8 @@ function createScene(table) {
     });
 
     // The logo stands on GO, below its text, or beside it on a phone.
-    const go = spotOf(face.querySelector('.go')), phone = face.dataset.shape === 'phone', high = phone ? 34 : 42;
-    pieces.append(logo(go.x + (phone ? go.width - high - 12 : (go.width - high) / 2), go.y + go.height - high * .5, high));
+    const go = spotOf(face.querySelector('.go')), phone = face.dataset.shape === 'phone', high = phone ? 34 : 40;
+    pieces.append(logo(go.x + (phone ? go.width - high - 12 : (go.width - high) / 2), go.y + go.height - high * .42, high));
 
     const lines = [...face.querySelectorAll('.line')];
     words = lines.map(function (line) {
@@ -236,7 +237,7 @@ function createScene(table) {
     board.style.transform = 'rotateX(' + view.pitch + 'deg) rotateZ(' + view.yaw + 'deg)';
     const still = moving || (view.zoom === 1 && view.yaw === rest.yaw && view.pitch === rest.pitch);
     reset.hidden = still;
-    if (!still) hint.hidden = true;
+    if (!still && hint.textContent === tip) hint.textContent = tip = '';
   }
 
   function swing(time) {
@@ -312,6 +313,14 @@ function createScene(table) {
     const at = placeOf(event);
     zoomAt(Math.exp(-event.deltaY * (event.ctrlKey ? .01 : .0015)), at[0], at[1]);
   }, { passive: false });
+  // The space under the pointer is named in full size beside the buttons.
+  ['pointerover', 'focusin'].forEach(function (name) {
+    table.addEventListener(name, function (event) {
+      const space = event.target.closest('a.square');
+      hint.classList.toggle('named', Boolean(space));
+      hint.textContent = space ? [...space.querySelectorAll('strong, small')].map(function (part) { return part.textContent; }).join(' · ') : tip;
+    });
+  });
   table.querySelector('.roll').addEventListener('click', roll);
   reset.addEventListener('click', function () { swing(500); });
 
@@ -320,8 +329,8 @@ function createScene(table) {
     const shape = face.dataset.shape;
     rest = {
       phone: { pitch: 30, yaw: 0, depth: 3000, side: 8, foot: 60 },
-      tall: { pitch: 42, yaw: 9, depth: 2600, side: 16, foot: 64 },
-      wide: { pitch: 46, yaw: 13, depth: 2300, side: 20, foot: 54 }
+      tall: { pitch: 42, yaw: 7, depth: 3200, side: 16, foot: 64 },
+      wide: { pitch: 50, yaw: 11, depth: 3200, side: 20, foot: 54 }
     }[shape];
     build();
     if (started) {

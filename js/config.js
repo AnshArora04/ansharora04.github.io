@@ -6,7 +6,8 @@ const siteConfig = {
 
   // ---- Landing page board --------------------------
   // Clockwise from GO. group sets the colour band. {} is an empty space: give it a title and a link to use it.
-  // Keep four corners and an even number of spaces. houses: 1 to 4 houses, 5 for a hotel.
+  // 40 spaces: a corner, then nine more, four times over. A phone leaves out most of the empty ones.
+  // houses: 1 to 4 houses, 5 for a hotel.
   board: [
     { title: "About Me", corner: true, token: true, big: "GO", link: "about.html" },
     { title: "Ohio State", note: "2021–23", group: "education", link: "education.html#education-2" },
@@ -20,9 +21,13 @@ const siteConfig = {
     {},
     { title: "Travel", note: "Just visiting", corner: true, icon: "travel", link: "travel.html" },
     { title: "Teaching Assistant", note: "2024–25", group: "experience", houses: 1, link: "experience.html#work-5" },
+    {},
     { title: "Equity Research", note: "2024–25", group: "experience", houses: 2, link: "experience.html#work-4" },
+    {},
     { title: "Total Portfolio", note: "2025", group: "experience", houses: 3, link: "experience.html#work-3" },
+    {},
     { title: "Investment Risk", note: "2025–26", group: "experience", houses: 4, link: "experience.html#work-2" },
+    {},
     { title: "Factor Investing", note: "2026–now", group: "experience", houses: 5, link: "experience.html#work-1" },
     { title: "Interests", note: "Free parking", corner: true, icon: "interests", link: "interests.html" },
     { title: "Real Estate Fund", note: "2022", group: "projects", link: "projects.html#project-4" },
@@ -36,9 +41,13 @@ const siteConfig = {
     {},
     { title: "Blog", note: "Go to", corner: true, icon: "blog", link: "blog.html" },
     { title: "AI Value Chain", note: "Blog post", icon: "blog", link: "blog/AI-Value-Chain-Brief/" },
+    {},
     { title: "LinkedIn", icon: "linkedin", link: "https://www.linkedin.com/in/ansh-aroraa/" },
+    {},
     { title: "Chance", note: "Random space", big: "?", chance: true },
+    {},
     { title: "GitHub", icon: "github", link: "https://github.com/AnshArora04" },
+    {},
     { title: "Email", icon: "email", link: "mailto:ansh.aro@outlook.com" }
   ],
 
