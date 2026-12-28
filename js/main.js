@@ -50,42 +50,54 @@ function populateBoard() {
   if (!board) return;
 
   const own = siteConfig.board.filter(function (space) { return space.link && !/^(https|mailto):/.test(space.link); });
+  const empty = function () { return el('div', { class: 'square empty' }); };
   const spaces = siteConfig.board.map(function (space) {
-    if (!space.title) return el('div', { class: 'square empty' });
+    if (!space.title) return empty();
     const link = space.chance ? own[Math.floor(Math.random() * own.length)].link : space.link;
     const attrs = { class: 'square ' + (space.corner ? 'corner' : space.group || 'plain') + (space.token ? ' go' : ''), href: link };
     if (/^https:/.test(link)) Object.assign(attrs, { target: '_blank', rel: 'noopener' });
     const title = el('strong', {}, space.title), note = space.note ? el('small', {}, space.note) : null;
     const node = el('a', attrs, space.big ? el('b', {}, space.big) : null, space.corner ? [note, title] : [title, note]);
     if (space.houses) node.dataset.houses = space.houses;
+    if (space.phone === false) node.dataset.phone = 'no';
     return node;
   });
-  board.prepend(...spaces);
+  const corners = spaces.filter(function (node) { return node.classList.contains('corner'); });
+  const sides = corners.map(function (corner, i) { return spaces.slice(spaces.indexOf(corner) + 1, corners[i + 1] ? spaces.indexOf(corners[i + 1]) : undefined); });
 
-  // Eleven spaces a side on a wide screen, nine columns on a tall one. A phone leaves out the empty spaces, which makes it seven a side.
+  // Spreads the spaces of one side evenly over a number of places, with empty ones in between.
+  const spread = function (side, count) {
+    if (side.length === count) return side;
+    const used = side.filter(function (node) { return !node.classList.contains('empty'); });
+    const places = Array.from({ length: count }, empty);
+    used.forEach(function (node, i) { places[Math.round((i + .5) * count / used.length - .5)] = node; });
+    return places;
+  };
+
+  // As listed on a wide screen, narrower and longer on a tall one, and as small as the fullest sides allow on a phone.
   const phone = matchMedia('(max-width: 640px)'), tall = matchMedia('(max-aspect-ratio: 1/1)');
   const arrange = function () {
-    const used = spaces.filter(function (node) {
-      node.hidden = phone.matches && node.classList.contains('empty');
-      return !node.hidden;
+    const shown = sides.map(function (side) {
+      return phone.matches ? side.filter(function (node) { return !node.classList.contains('empty') && !node.dataset.phone; }) : side;
     });
-    const both = (used.length + 4) / 2;
-    const columns = tall.matches && !phone.matches ? 9 : Math.ceil(both / 2), rows = both - columns;
+    const across = Math.max(shown[0].length, shown[2].length), along = Math.max(shown[1].length, shown[3].length);
+    const narrower = tall.matches && !phone.matches ? 2 : 0;
+    const columns = across - narrower + 2, rows = along + narrower + 2;
     const tracks = function (count, end, size) { return end + 'px repeat(' + (count - 2) + ', ' + size + 'px) ' + end + 'px'; };
     board.style.gridTemplate = phone.matches ? tracks(rows, 180, 156) + ' / ' + tracks(columns, 148, 112) : tracks(rows, 152, 100) + ' / ' + tracks(columns, 152, 100);
     board.dataset.shape = phone.matches ? 'phone' : tall.matches ? 'tall' : 'wide';
 
+    board.querySelectorAll('.square').forEach(function (node) { node.remove(); });
+    const filled = shown.flatMap(function (side, i) { return [corners[i], ...spread(side, (i % 2 ? rows : columns) - 2)]; });
+    board.prepend(...filled);
     const edge = [];
     for (let x = columns; x > 1; x--) edge.push([x, rows, 'bottom']);
     for (let y = rows; y > 1; y--) edge.push([1, y, 'left']);
     for (let x = 1; x < columns; x++) edge.push([x, 1, 'top']);
     for (let y = 1; y < rows; y++) edge.push([columns, y, 'right']);
-    const isCorner = function (spot) { return (spot[0] === 1 || spot[0] === columns) && (spot[1] === 1 || spot[1] === rows); };
-    const corners = edge.filter(isCorner), sides = edge.filter(function (spot) { return !isCorner(spot); });
-    used.forEach(function (node) {
-      const spot = (node.classList.contains('corner') ? corners : sides).shift();
-      node.style.gridArea = spot[1] + ' / ' + spot[0];
-      node.dataset.edge = spot[2];
+    filled.forEach(function (node, i) {
+      node.style.gridArea = edge[i][1] + ' / ' + edge[i][0];
+      node.dataset.edge = edge[i][2];
     });
   };
   phone.addEventListener('change', arrange);

@@ -5,8 +5,9 @@
 const siteConfig = {
 
   // ---- Landing page board --------------------------
-  // Clockwise from GO. group sets the colour band. {} is an empty space: give it a title and a link to use it.
-  // 40 spaces: a corner, then nine more, four times over. A phone leaves out the empty ones.
+  // Clockwise from GO: a corner, then its side, four times over. On a wide screen each side has nine spaces, as listed.
+  // A phone or tablet spreads each side's own spaces out to fit. phone: false leaves a space out on a phone.
+  // group sets the colour band. {} is an empty space: give it a title and a link to use it.
   // houses: 1 to 4 houses, 5 for a hotel.
   board: [
     { title: "About Me", corner: true, token: true, big: "GO", link: "about.html" },
@@ -14,7 +15,7 @@ const siteConfig = {
     {},
     { title: "Exams P and FM", note: "2024", group: "education", link: "education.html#certification-2" },
     { title: "Rotman", note: "2024–25", group: "education", link: "education.html#education-1" },
-    {},
+    { title: "Chance", note: "Random space", chance: true, phone: false },
     { title: "CFA Level I", note: "2024", group: "education", link: "education.html#certification-1" },
     {},
     { title: "Indiana", note: "2026", group: "education", link: "education.html#education-3" },
@@ -38,17 +39,17 @@ const siteConfig = {
     { title: "Pension Dashboard", note: "Live", group: "projects", link: "pension-dashboard/" },
     {},
     { title: "Market Data", note: "2026–now", group: "projects", link: "projects.html#project-1" },
-    {},
+    { title: "AI Value Chain", note: "Blog post", link: "blog/AI-Value-Chain-Brief/", phone: false },
     { title: "Blog", note: "Go to", corner: true, link: "blog.html" },
-    { title: "AI Value Chain", note: "Blog post", link: "blog/AI-Value-Chain-Brief/" },
     {},
     { title: "LinkedIn", link: "https://www.linkedin.com/in/ansh-aroraa/" },
     {},
-    { title: "Chance", note: "Random space", chance: true },
     {},
     { title: "GitHub", link: "https://github.com/AnshArora04" },
     {},
-    { title: "Email", link: "mailto:ansh.aro@outlook.com" }
+    {},
+    { title: "Email", link: "mailto:ansh.aro@outlook.com" },
+    {}
   ],
 
   // ---- About Me tiles ------------------------------
