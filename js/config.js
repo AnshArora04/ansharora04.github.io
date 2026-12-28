@@ -25,12 +25,6 @@ const siteConfig = {
       date: "Oct 2023 – Dec 2023",
       description: "A course project at Ohio State. I modelled county-level crime in Ohio with multiple linear regression and random forests, working through the CRISP-DM steps from exploratory analysis to tuning, and wrote up the full pipeline in a 16-page report.",
       tags: ["R", "Regression", "Random Forest"]
-    },
-    {
-      title: "Valuing a Stock-Linked Retirement Award",
-      date: "Jan 2023 – May 2023",
-      description: "An Aon-sponsored class project at Ohio State. Our team analyzed a retirement award tied to Hershey stock, using a 100,000-trial Monte Carlo simulation in R with historical volatility, dividend yield and Treasury-based discount rates. We presented its present value, non-vesting risk and sustainability to industry professionals.",
-      tags: ["R", "Monte Carlo", "Actuarial"]
     }
   ],
 
