@@ -127,6 +127,34 @@ main { flex: 1; min-width: 0; padding: 28px max(16px, 2.5vw) 40px; display: flex
 .courses[open] summary::after { margin-top: 4px; transform: rotate(225deg); }
 .courses h3 { margin: 16px 0 4px; font-size: 13px; }
 
+/* --- Globe (Travel) --- */
+.globe { position: relative; flex: 1; min-height: 460px; overflow: hidden; border-radius: 18px; background: var(--brand); color: var(--on-brand); }
+[data-theme="dark"] .globe { background: color-mix(in srgb, var(--brand) 62%, var(--page)); }
+.globe canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
+.globe .about { position: absolute; top: 12px; left: 12px; padding: 8px 12px; border-radius: 12px; pointer-events: none; }
+.globe.inside .about { background: inherit; }
+.globe .about p { font-size: 13px; }
+.tools { position: absolute; right: 16px; bottom: 16px; display: flex; gap: 8px; }
+.tools > * { min-width: 36px; height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: #fff; color: #0f1729; font-size: 13px; font-weight: 600; line-height: 36px; text-align: center; cursor: pointer; }
+.tools button { padding: 0; font-size: 18px; }
+.tools > :hover { background: #e6ecff; }
+.globe :focus-visible { outline-color: #fff; }
+.globe:not(.inside) .back { display: none; }
+.places { position: absolute; inset: 0; pointer-events: none; transition: opacity .2s; }
+.places.moving { opacity: 0; transition: none; }
+.places li { position: absolute; top: 0; left: 0; width: 0; height: 0; }
+.places li::before { content: ""; position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; border: 2px solid #fff; border-radius: 50%; background: var(--brand); box-shadow: 0 0 0 1px var(--brand); pointer-events: auto; }
+.places span, .tip { position: absolute; padding: 3px 9px; border-radius: 999px; background: #0f1729; color: #fff; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.places [data-side="right"] span { left: 11px; transform: translateY(-50%); }
+.places [data-side="left"] span { right: 11px; transform: translateY(-50%); }
+.places [data-side="above"] span { bottom: 11px; transform: translateX(-50%); }
+.places :is([data-side="below"], [data-side="none"]) span { top: 11px; transform: translateX(-50%); }
+.places [data-side="none"]:not(:hover) span { visibility: hidden; }
+.places [data-side="none"]:hover { z-index: 1; }
+.tip { top: 0; left: 0; pointer-events: none; }
+.inner { display: none; padding: 2px 10px 8px 22px; font-size: 13px; color: var(--ink-muted); }
+.item[aria-current] + .inner { display: block; }
+
 /* --- Tiles (About) --- */
 .tiles { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: minmax(176px, auto); gap: 16px; }
 .tile { position: relative; display: flex; flex-direction: column; padding: 20px; border: 1px solid transparent; border-radius: 18px; background: var(--surface); }
@@ -199,6 +227,11 @@ iframe { color-scheme: light; }
   .large h2 { font-size: 23px; }
   .body { flex-direction: column; }
   .side { width: auto; max-height: 40vh; overflow-y: auto; padding-bottom: 0; }
+  .body:has(.globe) { flex-direction: column-reverse; justify-content: flex-end; }
+  .body:has(.globe) > * { flex: none; }
+  .body:has(.globe) .side { max-height: none; padding: 0 16px 32px; }
+  main:has(.globe) { padding-bottom: 16px; }
+  .globe { flex: none; height: 62svh; min-height: 400px; }
   .top { padding: 0 8px; gap: 0; }
   .top > * { padding: 0 10px; }
   .top > .logo:not(:only-of-type) .name { display: none; }
@@ -210,8 +243,12 @@ iframe { color-scheme: light; }
   .art { right: 16px; top: calc(50% - 40px); width: 80px; height: 80px; }
   .top > .only-icon { display: none; }
 }
+@media (max-width: 385px) {
+  .top > * { min-width: 32px; padding: 0 7px; }
+}
 @media (max-width: 350px) {
-  .top > * { min-width: 33px; padding: 0 8px; }
+  .top > * { min-width: 30px; padding: 0 6px; }
+  .top > i { margin: 0 2px; }
 }
 @media (max-height: 800px) {
   .split { padding-bottom: 28px; }

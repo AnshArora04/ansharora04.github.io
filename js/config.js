@@ -219,6 +219,13 @@ const siteConfig = {
     { title: "Podcasts", description: "Odd Lots, Acquired and Wall Street Breakfast." }
   ],
 
+  // ---- Travel --------------------------------------
+  // A country listed here is white on the globe. at: latitude, longitude, as Google Maps copies them.
+  travel: [
+    { country: "Canada", places: [{ name: "Toronto", at: [43.65, -79.38] }] },
+    { country: "United States", places: [{ name: "Columbus", at: [39.96, -83.00] }] }
+  ],
+
   // ---- Writing / Blog posts -----------------------
   writing: [
     {

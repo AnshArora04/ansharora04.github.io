@@ -7,6 +7,7 @@ document.addEventListener('DOMContentLoaded', function () {
   populateTimeline('education', 'education', 'School');
   populateTimeline('certification', 'education', 'Certifications & exams');
   populateInterests();
+  populateTravel();
   populateWriting();
 
   markCurrent();
@@ -108,6 +109,19 @@ function populateInterests() {
   document.getElementById('side').append(el('ul', {}, items));
 }
 
+function populateTravel() {
+  const container = document.getElementById('globe');
+  if (!container) return;
+
+  const items = siteConfig.travel.map(function (trip, i) {
+    const item = menuItem('country-' + (i + 1), trip.country);
+    if (trip.places.length) item.append(el('ul', { class: 'inner' }, trip.places.map(function (place) { return el('li', {}, place.name); })));
+    return item;
+  });
+  document.getElementById('side').append(el('ul', {}, items));
+  createGlobe(container, siteConfig.travel);
+}
+
 function populateWriting() {
   const container = document.getElementById('writing-container');
   if (!container || !siteConfig.writing.length) return;
@@ -130,7 +144,8 @@ function markCurrent() {
     const here = item.hash === location.hash;
     if (here) {
       item.setAttribute('aria-current', 'location');
-      document.getElementById(item.hash.slice(1)).scrollIntoView();
+      const target = document.getElementById(item.hash.slice(1));
+      if (target) target.scrollIntoView();
     } else {
       item.removeAttribute('aria-current');
     }
