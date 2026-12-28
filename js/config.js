@@ -17,6 +17,16 @@ const siteConfig = {
       description: "A Python replication of the headline results in “The Rise of Alternatives” (Begenau, Liang and Siriwardane, Review of Financial Studies, 2026). It matches the paper’s sample of 3,128 system-years, over which alternatives grew from 9% of assets in 2001 to 30% in 2021. An interactive dashboard lets you explore the cleaned Public Plans Database panel by plan, consultant and region.",
       tags: ["Python", "Panel Data", "Pensions"],
       link: "https://github.com/AnshArora04/research-project"
+    },
+    {
+      title: "County Crime Rates in Ohio",
+      description: "A course project at Ohio State in fall 2023. I modelled county-level crime in Ohio with multiple linear regression and random forests, working through the CRISP-DM steps from exploratory analysis to tuning, and wrote up the full pipeline in a 16-page report.",
+      tags: ["R", "Regression", "Random Forest"]
+    },
+    {
+      title: "Valuing a Stock-Linked Retirement Award",
+      description: "An Aon-sponsored class project at Ohio State in spring 2023. Our team analyzed a retirement award tied to Hershey stock, using a 100,000-trial Monte Carlo simulation in R with historical volatility, dividend yield and Treasury-based discount rates. We presented its present value, non-vesting risk and sustainability to industry professionals.",
+      tags: ["R", "Monte Carlo", "Actuarial"]
     }
   ],
 
@@ -59,6 +69,28 @@ const siteConfig = {
       ]
     },
     {
+      type: "work",
+      role: "Equity Research Analyst",
+      organization: "Rotman Student Investment Fund",
+      location: "Toronto, ON",
+      date: "Sep 2024 – Jun 2025",
+      points: [
+        "Led the Consumer Discretionary sector: analyzed financial statements, built valuation models and presented to buy-side professionals.",
+        "One of 21 analysts selected from 80 applicants."
+      ]
+    },
+    {
+      type: "work",
+      role: "Teaching Assistant",
+      organization: "University of Toronto, Rotman School of Management",
+      location: "Toronto, ON",
+      date: "Sep 2024 – Jun 2025",
+      points: [
+        "Ran statistics tutorials for 35 MBA students in Quantitative Reasoning for Management.",
+        "Taught R to 79 students in Marketing Data and Analytics and guided their case studies."
+      ]
+    },
+    {
       type: "education",
       role: "Master of Financial Risk Management",
       organization: "University of Toronto, Rotman School of Management",
@@ -66,7 +98,7 @@ const siteConfig = {
       date: "Sep 2024 – Jun 2025",
       points: [
         "MFRM Student Director and Student Representative.",
-        "MFRM Director of the Rotman Asset Management Association and member of the Rotman Student Investment Fund.",
+        "MFRM Director of the Rotman Asset Management Association.",
         "Passed Level I of the CFA Program (October 2024)."
       ]
     },
@@ -78,6 +110,7 @@ const siteConfig = {
       date: "Aug 2021 – Dec 2023",
       points: [
         "Minor in Statistics. Graduated magna cum laude, with the Provost Scholarship and Dean’s List.",
+        "Technology Sector Analyst in the student investment club.",
         "Passed Society of Actuaries Exams FM (February 2024) and P (May 2024)."
       ]
     }
@@ -87,7 +120,9 @@ const siteConfig = {
   interests: [
     { title: "Ice cream making", description: "From gelato to frozen custard." },
     { title: "Pizza making", description: "From American to Neapolitan." },
-    { title: "Board and card games", description: "" }
+    { title: "Board and card games", description: "" },
+    { title: "Lifting and volleyball", description: "" },
+    { title: "Podcasts", description: "Odd Lots, Acquired and Wall Street Breakfast." }
   ],
 
   // ---- Writing / Blog posts -----------------------
