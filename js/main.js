@@ -28,6 +28,16 @@ function card(id, title, sub, chips, ...body) {
     body.some(Boolean) ? el('div', { class: 'pad' }, ...body) : null);
 }
 
+function bullets(lines) {
+  return el('ul', {}, lines.map(function (line) { return el('li', {}, line); }));
+}
+
+function courseList(courses) {
+  return el('details', { class: 'courses' },
+    el('summary', { class: 'button' }, 'Relevant courses'),
+    courses.map(function (course) { return el('div', {}, el('h3', {}, course.group), bullets(course.names)); }));
+}
+
 function menuItem(id, title, note) {
   return el('li', {}, el('a', { class: 'item', href: '#' + id }, el('span', {}, title), note ? el('small', {}, note) : null));
 }
@@ -63,7 +73,8 @@ function populateTimeline(type, page, heading) {
   const items = entries.map(function (entry, i) {
     const id = type + '-' + (i + 1);
     container.append(card(id, entry.role, [entry.organization, entry.location].filter(Boolean).join(' · '), entry.tags || [entry.date],
-      entry.points ? el('ul', {}, entry.points.map(function (point) { return el('li', {}, point); })) : null));
+      entry.points ? bullets(entry.points) : null,
+      entry.courses ? courseList(entry.courses) : null));
     return menuItem(id, entry.role);
   });
   document.getElementById('side').append(...(heading ? [el('p', { class: 'group' }, heading)] : []), el('ul', {}, items));

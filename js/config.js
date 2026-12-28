@@ -43,6 +43,7 @@ const siteConfig = {
 
   // ---- Experience and Education pages ---------------
   // type "work" and "skill" go on Experience; "education" and "certification" on Education
+  // optional courses: [{ group, names }] adds a "Relevant courses" button that opens the list
   timeline: [
     {
       type: "work",
@@ -118,6 +119,11 @@ const siteConfig = {
         "MFRM Director of the Rotman Asset Management Association.",
         "Ran a simulated hedge fund portfolio with options strategies in a derivatives course.",
         "Completed Training the Street’s workshop on building a company financial model."
+      ],
+      courses: [
+        { group: "Risk", names: ["Derivative Models for Risk Management", "Credit Risk", "Operational Risk", "Topics in Financial Risk", "Regulation of Financial Institutions"] },
+        { group: "Investments and markets", names: ["Advanced Investments", "Financial Markets, Risk, and Institutions", "Macroeconomics for Financial Risk Management Professionals"] },
+        { group: "Quantitative and applied", names: ["Probabilistic Modelling for Risk-Informed Decisions", "Innovations in Financial Technology", "Rotman Risk Management Project"] }
       ]
     },
     {
@@ -130,6 +136,11 @@ const siteConfig = {
         "Minor in Statistics. Graduated magna cum laude, with the Provost Scholarship and Dean’s List.",
         "Coursework in financial mathematics, derivatives, interest theory, statistical modeling, regression, databases and machine learning.",
         "Technology Sector Analyst in the student investment club, researching stocks and ETFs and writing learning slides for members."
+      ],
+      courses: [
+        { group: "Finance", names: ["Introduction to Financial Mathematics", "Financial Economics for Actuaries", "Theory of Interest", "Foundations of Finance"] },
+        { group: "Probability and statistics", names: ["Probability", "Introduction to Mathematical Statistics II", "Statistical Modeling for Discovery I", "Introduction to SAS Software"] },
+        { group: "Mathematics and computing", names: ["Linear Algebra", "Differential Equations and Their Applications", "Partial Differential Equations for Science and Engineering", "Foundations of Higher Mathematics", "Beginning Scientific Computing", "Modeling and Problem Solving with Spreadsheets and Databases"] }
       ]
     },
     {

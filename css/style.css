@@ -121,6 +121,11 @@ main { flex: 1; min-width: 0; padding: 28px max(16px, 2.5vw) 40px; display: flex
 .pad .button { margin-top: 16px; }
 .pad .buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
 .pad .buttons .button { margin-top: 0; }
+.courses summary { list-style: none; cursor: pointer; }
+.courses summary::-webkit-details-marker { display: none; }
+.courses summary::after { content: ""; width: 7px; height: 7px; margin-top: -4px; border: solid var(--ink-muted); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.courses[open] summary::after { margin-top: 4px; transform: rotate(225deg); }
+.courses h3 { margin: 16px 0 4px; font-size: 13px; }
 
 .button { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 18px; border: 1px solid var(--control-border); border-radius: 999px; font-size: 13px; font-weight: 600; }
 .button:hover { background: var(--surface-sunken); }
