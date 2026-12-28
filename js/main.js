@@ -53,16 +53,17 @@ function populateBoard() {
   const spaces = siteConfig.board.map(function (space) {
     if (!space.title) return el('div', { class: 'square empty' });
     const link = space.chance ? own[Math.floor(Math.random() * own.length)].link : space.link;
-    const attrs = { class: 'square ' + (space.corner ? 'corner' : space.group || 'plain'), href: link };
+    const attrs = { class: 'square ' + (space.corner ? 'corner' : space.group || 'plain') + (space.token ? ' go' : ''), href: link };
     if (/^https:/.test(link)) Object.assign(attrs, { target: '_blank', rel: 'noopener' });
     const title = el('strong', {}, space.title), note = space.note ? el('small', {}, space.note) : null;
     const node = el('a', attrs, space.big ? el('b', {}, space.big) : null, space.corner ? [note, title] : [title, note]);
+    if (space.houses) node.dataset.houses = space.houses;
     if (space.icon) node.insertAdjacentHTML('afterbegin', '<svg class="icon" aria-hidden="true"><use href="img/icons.svg#' + space.icon + '"/></svg>');
     return node;
   });
   board.prepend(...spaces);
 
-  // Seven rows on a wide screen, seven columns on a tall one, four columns on a phone.
+  // A square on a wide screen, seven columns on a tall one, four on a phone.
   const phone = matchMedia('(max-width: 640px)'), tall = matchMedia('(max-aspect-ratio: 1/1)');
   const arrange = function () {
     // A phone has room for every other empty space.
@@ -72,9 +73,10 @@ function populateBoard() {
       return !node.hidden;
     });
     const both = (used.length + 4) / 2;
-    const columns = phone.matches ? 4 : tall.matches ? 7 : both - 7, rows = both - columns;
-    const tracks = function (count) { return phone.matches ? 'repeat(' + count + ', 1fr)' : '1.45fr repeat(' + (count - 2) + ', 1fr) 1.45fr'; };
-    board.style.gridTemplate = tracks(rows) + ' / ' + tracks(columns);
+    const columns = phone.matches ? 4 : tall.matches ? 7 : Math.ceil(both / 2), rows = both - columns;
+    const tracks = function (count, size) { return phone.matches ? 'repeat(' + count + ', ' + size + 'px)' : '146px repeat(' + (count - 2) + ', 100px) 146px'; };
+    board.style.gridTemplate = tracks(rows, 94) + ' / ' + tracks(columns, 138);
+    board.dataset.shape = phone.matches ? 'phone' : tall.matches ? 'tall' : 'wide';
 
     const edge = [];
     for (let x = columns; x > 1; x--) edge.push([x, rows, 'bottom']);
@@ -92,7 +94,7 @@ function populateBoard() {
   phone.addEventListener('change', arrange);
   tall.addEventListener('change', arrange);
   arrange();
-  createDice(board);
+  createScene(document.getElementById('table'));
 }
 
 function populateAbout() {
