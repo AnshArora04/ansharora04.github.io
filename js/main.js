@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', function () {
   populateInterests();
   populateTravel();
   populateWriting();
+  populatePath();
 
   markCurrent();
   window.addEventListener('hashchange', markCurrent);
@@ -23,12 +24,33 @@ function el(tag, attrs, ...children) {
   return node;
 }
 
-function card(id, title, sub, chips, ...body) {
-  return el('section', { class: 'card', id: id, 'aria-label': title },
+function icon(name, attrs) {
+  const node = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  Object.entries(attrs || {}).forEach(function ([key, value]) { node.setAttribute(key, value); });
+  node.innerHTML = '<use href="img/icons.svg#' + name + '"/>';
+  return node;
+}
+
+// The colour band a link has on the board, if any.
+function groupOf(link) {
+  const kind = (link || '').match(/\b(project|work|skill|experience|education|certification)/);
+  return kind && { project: 'projects', work: 'experience', skill: 'experience', certification: 'education' }[kind[1]] || kind && kind[1];
+}
+
+// A title deed: a band in the colour of its group, with the houses its space has on the board.
+function card(id, title, lines, ...body) {
+  const space = siteConfig.board.find(function (item) { return item.houses && item.link.endsWith('#' + id); });
+  const houses = space ? space.houses : 0;
+  return el('section', { class: 'card ' + (groupOf(id) || 'plain'), id: id, 'aria-label': title },
     el('header', {},
-      el('div', {}, el('h2', {}, title), sub ? el('p', {}, sub) : null),
-      chips.length ? el('div', { class: 'chips' }, chips.map(function (chip) { return el('span', { class: 'chip' }, chip); })) : null),
+      houses ? el('div', { class: 'built' }, Array.from({ length: houses > 4 ? 1 : houses }, function () { return icon(houses > 4 ? 'hotel' : 'house', { 'aria-hidden': 'true' }); })) : null,
+      el('h2', {}, title),
+      lines.filter(Boolean).map(function (line) { return el('p', {}, line); })),
     body.some(Boolean) ? el('div', { class: 'pad' }, ...body) : null);
+}
+
+function chips(tags) {
+  return tags ? el('div', { class: 'chips' }, tags.map(function (tag) { return el('span', { class: 'chip' }, tag); })) : null;
 }
 
 function bullets(lines) {
@@ -42,20 +64,20 @@ function courseList(courses) {
 }
 
 function menuItem(id, title, note) {
-  return el('li', {}, el('a', { class: 'item', href: '#' + id }, el('span', {}, title), note ? el('small', {}, note) : null));
+  return el('li', {}, el('a', { class: 'item ' + (groupOf(id) || 'plain'), href: '#' + id }, el('span', {}, title), note ? el('small', {}, note) : null));
 }
 
 function populateBoard() {
   const board = document.getElementById('board');
   if (!board) return;
 
-  const own = siteConfig.board.filter(function (space) { return space.link && !/^(https|mailto):/.test(space.link); });
+  const own = siteConfig.board.filter(function (space) { return space.link && !/^(https|mailto):|\.pdf$/.test(space.link); });
   const empty = function () { return el('div', { class: 'square empty' }); };
   const spaces = siteConfig.board.map(function (space) {
     if (!space.title) return empty();
     const link = space.chance ? own[Math.floor(Math.random() * own.length)].link : space.link;
     const attrs = { class: 'square ' + (space.corner ? 'corner' : space.group || 'plain') + (space.token ? ' go' : ''), href: link };
-    if (/^https:/.test(link)) Object.assign(attrs, { target: '_blank', rel: 'noopener' });
+    if (/^https:|\.pdf$/.test(link)) Object.assign(attrs, { target: '_blank', rel: 'noopener' });
     const title = el('strong', {}, space.title), note = space.note ? el('small', {}, space.note) : null;
     const node = el('a', attrs, space.big ? el('b', {}, space.big) : null, space.corner ? [note, title] : [title, note]);
     if (space.houses) node.dataset.houses = space.houses;
@@ -111,7 +133,7 @@ function populateAbout() {
   if (!container) return;
 
   siteConfig.about.forEach(function (tile) {
-    const classes = ['tile', tile.size, tile.blue ? 'blue' : null].filter(Boolean).join(' ');
+    const classes = ['tile', tile.size, tile.blue ? 'blue' : groupOf(tile.link)].filter(Boolean).join(' ');
     const node = el(tile.link ? 'a' : 'div', tile.link ? { class: classes, href: tile.link } : { class: classes },
       el('p', {}, tile.label),
       el('h2', tile.number ? { class: 'number' } : {}, tile.number || tile.title),
@@ -134,8 +156,9 @@ function populateProjects() {
       return el('a', { class: 'button', href: item.file, download: '' }, item.label);
     });
     const buttons = links.concat(downloads);
-    container.append(card(id, project.title, project.date, project.tags || [],
+    container.append(card(id, project.title, [project.date],
       el('p', {}, project.description),
+      chips(project.tags),
       buttons.length ? el('div', { class: 'buttons' }, buttons) : null));
     return menuItem(id, project.title);
   });
@@ -148,11 +171,16 @@ function populateTimeline(type, page, heading) {
   if (!container) return;
 
   const entries = siteConfig.timeline.filter(function (entry) { return entry.type === type; });
+  const small = !entries.some(function (entry) { return entry.points; });
+  const deeds = el('div', { class: small ? 'stack small' : 'stack' });
   if (heading) container.append(el('h2', { class: 'group' }, heading));
+  container.append(deeds);
   const items = entries.map(function (entry, i) {
     const id = type + '-' + (i + 1);
-    container.append(card(id, entry.role, [entry.organization, entry.location].filter(Boolean).join(' · '), entry.tags || [entry.date],
-      entry.points ? bullets(entry.points) : null,
+    const place = [entry.organization, entry.location].filter(Boolean).join(' · ');
+    deeds.append(card(id, entry.role, entry.points ? [place, entry.date] : [],
+      entry.points ? bullets(entry.points) : place ? [el('p', {}, place), el('p', { class: 'muted' }, entry.date)] : null,
+      chips(entry.tags),
       entry.courses ? courseList(entry.courses) : null));
     return menuItem(id, entry.role);
   });
@@ -165,7 +193,7 @@ function populateInterests() {
 
   const items = siteConfig.interests.map(function (interest, i) {
     const id = 'interest-' + (i + 1);
-    container.append(card(id, interest.title, null, [], interest.description ? el('p', {}, interest.description) : null));
+    container.append(el('section', { class: 'tile', id: id }, el('h2', {}, interest.title), interest.description ? el('p', {}, interest.description) : null));
     return menuItem(id, interest.title);
   });
   document.getElementById('side').append(el('ul', {}, items));
@@ -192,7 +220,7 @@ function populateWriting() {
 
   const items = siteConfig.writing.map(function (post, i) {
     const id = 'post-' + (i + 1);
-    container.append(card(id, post.title, null, [post.date],
+    container.append(card(id, post.title, [post.date],
       el('p', {}, post.excerpt),
       el('a', { class: 'button', href: post.link, 'aria-label': 'Read ' + post.title }, 'Read')));
     return menuItem(id, post.title);
@@ -200,13 +228,73 @@ function populateWriting() {
   document.getElementById('side').append(el('ul', {}, items));
 }
 
+// The pages as a strip of the board, in the order they come after GO, with a die that moves the piece along it.
+function populatePath() {
+  const main = document.querySelector('.body > main');
+  if (!main) return;
+
+  const order = ['About', 'Education', 'Travel', 'Experience', 'Interests', 'Projects', 'Blog'];
+  const pages = order.map(function (name) { return document.querySelector('.top > [aria-label="' + name + '"]'); });
+  const spaces = pages.map(function (page, i) {
+    const name = order[i];
+    const attrs = { class: 'space ' + (groupOf(name.toLowerCase()) || 'plain'), href: page.getAttribute('href') };
+    if (page.hasAttribute('aria-current')) attrs['aria-current'] = 'page';
+    return el('a', attrs, i ? null : el('b', {}, 'GO'), el('strong', {}, name));
+  });
+  const pips = [[5], [3, 7], [3, 5, 7], [1, 3, 7, 9], [1, 3, 5, 7, 9], [1, 3, 4, 6, 7, 9]];
+  const die = el('i', { 'aria-hidden': 'true' });
+  const show = function (count) {
+    die.replaceChildren(...pips[count - 1].map(function (at) { return el('span', { style: 'grid-area:' + Math.ceil(at / 3) + '/' + ((at - 1) % 3 + 1) }); }));
+  };
+  const roll = el('button', { type: 'button', class: 'throw' }, die, el('strong', {}, 'Roll'));
+  const piece = el('div', { class: 'piece', 'aria-hidden': 'true' });
+  piece.innerHTML = '<svg viewBox="0 0 100 100"><path d="M30 70 68 32M40 32h28v28"/></svg>';
+  const path = el('nav', { class: 'path', 'aria-label': 'Next space' }, spaces, roll, piece);
+  main.append(path);
+
+  let here = spaces.findIndex(function (space) { return space.hasAttribute('aria-current'); });
+  const stand = function () {
+    piece.style.translate = (spaces[here].offsetLeft + spaces[here].offsetWidth / 2) + 'px ' + (spaces[here].offsetTop + spaces[here].offsetHeight) + 'px';
+  };
+  show(5);
+  new ResizeObserver(stand).observe(path);
+
+  const wait = function (time) { return new Promise(function (done) { setTimeout(done, time); }); };
+  roll.addEventListener('click', async function () {
+    const count = 1 + Math.floor(Math.random() * 6), goal = spaces[(here + count) % spaces.length];
+    roll.disabled = true;
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      roll.classList.add('rolling');
+      for (let i = 0; i < 7; i++) { show(1 + (i * 2 + count) % 6); await wait(70); }
+      roll.classList.remove('rolling');
+      show(count);
+      await wait(250);
+      for (let i = 0; i < count; i++) {
+        here = (here + 1) % spaces.length;
+        stand();
+        piece.firstChild.animate([{ translate: '0 0' }, { translate: '0 -26px' }, { translate: '0 0' }], { duration: 230, easing: 'ease-in-out' });
+        await wait(250);
+      }
+      await wait(150);
+    }
+    if (path.isConnected) goal.click();
+  });
+  // Coming back with the browser's back button finds the piece on its own page again.
+  addEventListener('pageshow', function (event) {
+    if (!event.persisted) return;
+    here = spaces.findIndex(function (space) { return space.hasAttribute('aria-current'); });
+    roll.disabled = false;
+    stand();
+  });
+}
+
 // The cards arrive after the browser looked for the #hash, so the first scroll happens here.
 function markCurrent() {
   document.querySelectorAll('.side .item').forEach(function (item) {
-    const here = item.hash === location.hash;
+    const here = item.hash === location.hash, target = document.getElementById(item.hash.slice(1));
+    if (target) target.classList.toggle('chosen', here);
     if (here) {
       item.setAttribute('aria-current', 'location');
-      const target = document.getElementById(item.hash.slice(1));
       if (target) target.scrollIntoView();
     } else {
       item.removeAttribute('aria-current');

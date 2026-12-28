@@ -8,7 +8,7 @@ const siteConfig = {
   // Clockwise from GO: a corner, then its side, four times over. On a wide screen each side has nine spaces, as listed.
   // A phone or tablet spreads each side's own spaces out to fit. phone: false leaves a space out on a phone.
   // group sets the colour band. {} is an empty space: give it a title and a link to use it.
-  // houses: 1 to 4 houses, 5 for a hotel.
+  // houses: 1 to 4 houses, 5 for a hotel. They also show on the card the space links to.
   board: [
     { title: "About Me", corner: true, token: true, big: "GO", link: "about.html" },
     { title: "Ohio State", note: "2021–23", group: "education", link: "education.html#education-2" },
@@ -44,11 +44,11 @@ const siteConfig = {
     {},
     { title: "LinkedIn", link: "https://www.linkedin.com/in/ansh-aroraa/" },
     {},
-    {},
     { title: "GitHub", link: "https://github.com/AnshArora04" },
     {},
-    {},
     { title: "Email", link: "mailto:ansh.aro@outlook.com" },
+    {},
+    { title: "Resume", link: "files/Ansh-Arora-Resume.pdf" },
     {}
   ],
 
