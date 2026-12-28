@@ -46,7 +46,8 @@ function createDice(board) {
   // Finds the spot on the board from which each die's top side covers its gap in the name.
   function measure() {
     const area = layer.getBoundingClientRect();
-    const depth = area.width * 2, eye = [area.width * .55, area.height * .5 + area.width * .5];
+    const first = lines[0].firstElementChild.getBoundingClientRect(), last = lines[1].firstElementChild.getBoundingClientRect();
+    const depth = first.width * 18, eye = [area.width / 2, (first.top + last.bottom) / 2 - area.top + first.width * 5];
     layer.style.perspective = depth + 'px';
     layer.style.perspectiveOrigin = eye[0] + 'px ' + eye[1] + 'px';
     dice.forEach(function (die, i) {

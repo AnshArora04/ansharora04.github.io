@@ -51,6 +51,7 @@ function populateBoard() {
 
   const own = siteConfig.board.filter(function (space) { return space.link && !/^(https|mailto):/.test(space.link); });
   const spaces = siteConfig.board.map(function (space) {
+    if (!space.title) return el('div', { class: 'square empty' });
     const link = space.chance ? own[Math.floor(Math.random() * own.length)].link : space.link;
     const attrs = { class: 'square ' + (space.corner ? 'corner' : space.group || 'plain'), href: link };
     if (/^https:/.test(link)) Object.assign(attrs, { target: '_blank', rel: 'noopener' });
@@ -61,10 +62,20 @@ function populateBoard() {
   });
   board.prepend(...spaces);
 
-  // Seven by seven, or four by ten on a phone. Both have 24 spaces around the edge.
-  const phone = matchMedia('(max-width: 640px)');
+  // Seven rows on a wide screen, seven columns on a tall one, four columns on a phone.
+  const phone = matchMedia('(max-width: 640px)'), tall = matchMedia('(max-aspect-ratio: 1/1)');
   const arrange = function () {
-    const columns = phone.matches ? 4 : 7, rows = phone.matches ? 10 : 7;
+    // A phone has room for every other empty space.
+    let blanks = 0;
+    const used = spaces.filter(function (node) {
+      node.hidden = phone.matches && node.classList.contains('empty') && blanks++ % 2 === 1;
+      return !node.hidden;
+    });
+    const both = (used.length + 4) / 2;
+    const columns = phone.matches ? 4 : tall.matches ? 7 : both - 7, rows = both - columns;
+    const tracks = function (count) { return phone.matches ? 'repeat(' + count + ', 1fr)' : '1.45fr repeat(' + (count - 2) + ', 1fr) 1.45fr'; };
+    board.style.gridTemplate = tracks(rows) + ' / ' + tracks(columns);
+
     const edge = [];
     for (let x = columns; x > 1; x--) edge.push([x, rows, 'bottom']);
     for (let y = rows; y > 1; y--) edge.push([1, y, 'left']);
@@ -72,13 +83,14 @@ function populateBoard() {
     for (let y = 1; y < rows; y++) edge.push([columns, y, 'right']);
     const isCorner = function (spot) { return (spot[0] === 1 || spot[0] === columns) && (spot[1] === 1 || spot[1] === rows); };
     const corners = edge.filter(isCorner), sides = edge.filter(function (spot) { return !isCorner(spot); });
-    spaces.forEach(function (node, i) {
-      const spot = (siteConfig.board[i].corner ? corners : sides).shift();
+    used.forEach(function (node) {
+      const spot = (node.classList.contains('corner') ? corners : sides).shift();
       node.style.gridArea = spot[1] + ' / ' + spot[0];
       node.dataset.edge = spot[2];
     });
   };
   phone.addEventListener('change', arrange);
+  tall.addEventListener('change', arrange);
   arrange();
   createDice(board);
 }
