@@ -196,7 +196,7 @@ a.square:hover { background: var(--accent-tint); }
 .die > .core { padding: 0; border-radius: 0; background: #2a4fd8; }
 .die > .side-0 { display: flex; align-items: center; justify-content: center; padding: 0; font: 600 .84em/1 var(--wordmark); }
 .pip { width: 72%; height: 72%; border-radius: 50%; background: currentColor; }
-.shadow { position: absolute; top: 0; left: 0; border-radius: 16%; background: #0a1a5c; filter: blur(9px); }
+.shadow { position: absolute; top: 0; left: 0; background: radial-gradient(closest-side, #0a1a5c 50%, transparent); }
 
 .controls { position: absolute; left: 0; right: 0; bottom: 14px; display: flex; align-items: center; justify-content: center; gap: 8px; pointer-events: none; }
 .controls button { height: 38px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--brand); color: var(--on-brand); font-size: 13px; font-weight: 600; cursor: pointer; pointer-events: auto; box-shadow: 0 0 0 2px #fff, 0 4px 14px #0a1a5c40; }
@@ -220,10 +220,8 @@ a.square:hover { background: var(--accent-tint); }
 .tools > :hover { background: #e6ecff; }
 .globe :focus-visible { outline-color: #fff; }
 .globe:not(.inside) .back { display: none; }
-.places, .regions { position: absolute; inset: 0; pointer-events: none; transition: opacity .2s; }
-.moving :is(.places, .regions) { opacity: 0; transition: none; }
-.regions { font: 600 11px/14px var(--sans); color: #1d3fc4; text-align: center; white-space: pre; }
-.regions span { position: absolute; top: 0; left: 0; }
+.places { position: absolute; inset: 0; pointer-events: none; transition: opacity .2s; }
+.moving .places { opacity: 0; transition: none; }
 .places li { position: absolute; top: 0; left: 0; width: 0; height: 0; }
 .places li::before { content: ""; position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; border: 2px solid #fff; border-radius: 50%; background: var(--brand); box-shadow: 0 0 0 1px var(--brand); pointer-events: auto; }
 .places span, .tip { position: absolute; padding: 3px 9px; border-radius: 999px; background: #0f1729; color: #fff; font-size: 12px; font-weight: 600; white-space: nowrap; }
@@ -304,13 +302,12 @@ iframe { color-scheme: light; }
 @media (max-width: 640px) {
   .large h2 { font-size: 23px; }
   .body { flex-direction: column; }
-  .face { font-size: 17px; }
-  .corner, .plain { font-size: 1em; }
-  .square { gap: .15em; }
-  .square b { font-size: 1.7em; }
-  .go { padding: 0 40px 0 0; }
-  :is(.education, .experience, .projects) { --thick: 18px; }
-  .title { --name: 104px; gap: .3em; }
+  .face { gap: 3px; font-size: 21px; }
+  .corner, .plain { font-size: 1.15em; }
+  .square:not(.corner) small { display: none; }
+  .square[data-edge="top"]:not(.corner) { font-size: .92em; }
+  .go { padding-bottom: 60px; }
+  .title { --name: 172px; }
   .side { width: auto; max-height: 40vh; overflow-y: auto; padding-bottom: 0; }
   .body:has(.globe) { flex-direction: column-reverse; justify-content: flex-end; }
   .body:has(.globe) > * { flex: none; }

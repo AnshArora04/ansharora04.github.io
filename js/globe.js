@@ -11,11 +11,9 @@ function createGlobe(panel, trips) {
   const note = panel.querySelector('p');
   const tip = panel.querySelector('.tip');
   const labels = panel.querySelector('.places');
-  const names = panel.querySelector('.regions');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const projection = d3.geoOrthographic();
   const path = d3.geoPath(projection, context);
-  const probe = document.createElement('canvas').getContext('2d');
 
   const shapes = topojson.feature(worldMap, worldMap.objects.countries).features.map(function (shape) {
     const middle = d3.geoCentroid(shape);
@@ -32,7 +30,7 @@ function createGlobe(panel, trips) {
   const home = { middle: shown.length ? d3.geoCentroid({ type: 'MultiPoint', coordinates: shown.map(function (country) { return country.middle; }) }) : [0, 20], zoom: 1, dim: 0 };
   let view = Object.assign({}, home);
   let current = null;
-  let detailed = null, over = null;
+  let detailed = null;
   let width = 0, height = 0, radius = 0;
   let flight = 0, queued = 0;
   const fingers = new Map();
@@ -140,63 +138,15 @@ function createGlobe(panel, trips) {
     script.onload = function () {
       const map = regionMaps[country.name], all = map.objects.regions, outline = topojson.merge(map, all.geometries);
       country.regions = {
-        list: topojson.feature(map, all).features.filter(function (region) { return region.geometry && region.properties.name; }),
         lines: partsOf(topojson.mesh(map, all, function (a, b) { return a !== b; })),
         fill: partsOf(outline),
         edge: edgesOf(outline)
       };
       if (country !== current) return;
-      showRegions();
       if (!panel.classList.contains('moving')) settle();
     };
     script.onerror = function () { country.asked = false; };
     document.head.append(script);
-  }
-
-  function showRegions() {
-    over = null;
-    names.replaceChildren(...(current && current.regions ? current.regions.list : []).map(function (region) {
-      const item = el('span', {});
-      item.region = region;
-      item.point = region.properties.at;
-      item.shift = 0;
-      return item;
-    }));
-  }
-
-  // Shows the names, or their short forms, that fit inside their region without covering a place.
-  function arrangeRegions(taken) {
-    const flat = d3.geoPath(projection);
-    context.font = getComputedStyle(names).font;
-    [...names.children].forEach(function (item) {
-      const spot = spotOf(item.point), region = item.region.properties;
-      item.textContent = '';
-      if (!spot || spot[0] < 0 || spot[1] < 0 || spot[0] > width || spot[1] > height) return;
-      const area = new Path2D(flat(item.region) || '');
-      const gap = region.name.indexOf(' ', region.name.length / 2 - 4);
-      const wrapped = gap > 0 ? region.name.slice(0, gap) + '\n' + region.name.slice(gap + 1) : '';
-      [region.name, wrapped, region.short].filter(Boolean).some(function (text) {
-        const lines = text.split('\n'), h = 7 * lines.length;
-        const w = Math.max(...lines.map(function (line) { return context.measureText(line).width; })) / 2 + 2;
-        return [0, -14, 14, -26, 26].some(function (shift) {
-          const x = spot[0], y = spot[1] + shift, box = [x - w, y - h, x + w, y + h];
-          const inside = [-1, -.5, 0, .5, 1].every(function (part) {
-            return probe.isPointInPath(area, x + w * part, y - h) && probe.isPointInPath(area, x + w * part, y + h);
-          });
-          if (!inside || taken.some(function (other) { return box[0] < other[2] && box[2] > other[0] && box[1] < other[3] && box[3] > other[1]; })) return false;
-          item.textContent = text;
-          item.shift = shift;
-          item.style.transform = 'translate(' + x + 'px,' + y + 'px) translate(-50%,-50%)';
-          return true;
-        });
-      });
-    });
-  }
-
-  function regionAt(x, y) {
-    if (!current || !current.regions || current.regions.list.length < 2) return null;
-    const point = projection.invert([x, y]);
-    return current.regions.list.find(function (region) { return d3.geoContains(region, point); }) || null;
   }
 
   function clamp(value, low, high) { return Math.min(high, Math.max(low, value)); }
@@ -239,12 +189,6 @@ function createGlobe(panel, trips) {
       context.beginPath();
       path(inView(detailed.regions.lines));
       context.stroke();
-      if (over) {
-        context.globalAlpha = .2;
-        context.beginPath();
-        path(over);
-        context.fill();
-      }
     }
 
     context.globalCompositeOperation = 'destination-over';
@@ -285,11 +229,6 @@ function createGlobe(panel, trips) {
       item.hidden = !spot;
       if (spot) item.style.transform = 'translate(' + spot[0] + 'px,' + spot[1] + 'px)';
     });
-    [...names.children].forEach(function (item) {
-      const spot = item.textContent && spotOf(item.point);
-      item.hidden = !spot;
-      if (spot) item.style.transform = 'translate(' + spot[0] + 'px,' + (spot[1] + item.shift) + 'px) translate(-50%,-50%)';
-    });
   }
 
   // Puts each name on the first free side of its dot. A name with no room shows on hover.
@@ -311,8 +250,6 @@ function createGlobe(panel, trips) {
       entry.item.dataset.side = side || 'none';
       if (side) taken.push([sides[side][0], sides[side][1], sides[side][0] + w, sides[side][1] + h]);
     });
-    arrangeRegions(taken);
-    movePlaces();
   }
 
   // --- Moving ---
@@ -364,7 +301,6 @@ function createGlobe(panel, trips) {
       detailed = current;
       loadRegions(current);
     }
-    showRegions();
     fly(current ? fit(current) : home, moving ? 1400 : 0);
   }
 
@@ -383,14 +319,9 @@ function createGlobe(panel, trips) {
   function hover(event) {
     const country = countryAt(event.offsetX, event.offsetY);
     canvas.style.cursor = country && country.places && country !== current ? 'pointer' : 'grab';
-    const region = country && country === current ? regionAt(event.offsetX, event.offsetY) : null;
-    if (region !== over) {
-      over = region;
-      redraw();
-    }
-    tip.hidden = !country || (country === current && !region);
+    tip.hidden = !country || country === current;
     if (tip.hidden) return;
-    tip.textContent = region ? region.properties.name : country.name;
+    tip.textContent = country.name;
     tip.style.transform = 'translate(' + clamp(event.offsetX + 14, 4, width - tip.offsetWidth - 4) + 'px,' + clamp(event.offsetY + 16, 4, height - tip.offsetHeight - 4) + 'px)';
   }
 
@@ -430,7 +361,7 @@ function createGlobe(panel, trips) {
     if (event.type !== 'pointerup') return;
     const country = countryAt(event.offsetX, event.offsetY);
     const place = visited.indexOf(country);
-    if (country && place >= 0 && (country !== current || event.pointerType === 'mouse')) {
+    if (country && place >= 0) {
       if (country === current) open(true); else location.hash = 'country-' + (place + 1);
     } else if (event.pointerType !== 'mouse') {
       hover(event);
@@ -441,8 +372,6 @@ function createGlobe(panel, trips) {
   canvas.addEventListener('pointerleave', function (event) {
     if (event.pointerType !== 'mouse') return;
     tip.hidden = true;
-    if (over) redraw();
-    over = null;
   });
   // A trackpad pinch arrives as a wheel event with ctrlKey; a plain wheel still scrolls the page.
   canvas.addEventListener('wheel', function (event) {

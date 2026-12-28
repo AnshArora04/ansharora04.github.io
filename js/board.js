@@ -95,9 +95,9 @@ function createScene(table) {
       }
     });
 
-    // The logo stands on GO, below its text, or beside it on a phone.
-    const go = spotOf(face.querySelector('.go')), phone = face.dataset.shape === 'phone', high = phone ? 34 : 40;
-    pieces.append(logo(go.x + (phone ? go.width - high - 12 : (go.width - high) / 2), go.y + go.height - high * .42, high));
+    // The logo stands on GO, below its text.
+    const go = spotOf(face.querySelector('.go')), high = 40;
+    pieces.append(logo(go.x + (go.width - high) / 2, go.y + go.height - high * .42, high));
 
     const lines = [...face.querySelectorAll('.line')];
     words = lines.map(function (line) {
@@ -118,7 +118,7 @@ function createScene(table) {
       die.size = gap.width;
       die.to = [gap.x + half, gap.y + gap.height / 2];
       die.start = [area.width * die.from[0], area.height * die.from[1]];
-      die.shadow = make('shadow', { width: die.size + 'px', height: die.size + 'px' });
+      die.shadow = make('shadow', { width: die.size * 1.5 + 'px', height: die.size * 1.5 + 'px' });
       die.cube = make('solid die', { width: die.size + 'px', height: die.size + 'px', fontSize: die.size + 'px' });
       die.sides = SIDES.map(function (side) {
         const node = el('div', { class: 'side-' + side[2] }, side[2]
@@ -180,7 +180,7 @@ function createScene(table) {
       const facing = pose.reduce(function (sum, row, i) { return sum + LIGHT[i] * (row[0] * normal[0] + row[1] * normal[1] + row[2] * normal[2]); }, 0);
       side.style.setProperty('--shade', Math.round(Math.max(0, .81 - facing) * 46) + '%');
     });
-    die.shadow.style.transform = 'translate3d(' + (x - half + die.size * .1 + lift * .3) + 'px,' + (y - half + die.size * .1 + lift * .36) + 'px,' + (THICK + 1) + 'px) rotate(' + die.yaw + 'deg) scale(' + (1.08 + lift / die.size * .16) + ')';
+    die.shadow.style.transform = 'translate3d(' + (x - die.size * .65 + lift * .3) + 'px,' + (y - die.size * .65 + lift * .36) + 'px,' + (THICK + 1) + 'px) rotate(' + die.yaw + 'deg) scale(' + (1.08 + lift / die.size * .16) + ')';
     die.shadow.style.opacity = .5 / (1 + lift / die.size);
   }
 
@@ -328,7 +328,7 @@ function createScene(table) {
   function set() {
     const shape = face.dataset.shape;
     rest = {
-      phone: { pitch: 30, yaw: 0, depth: 3000, side: 8, foot: 60 },
+      phone: { pitch: 36, yaw: 0, depth: 2400, side: 10, foot: 62 },
       tall: { pitch: 42, yaw: 7, depth: 3200, side: 16, foot: 64 },
       wide: { pitch: 50, yaw: 11, depth: 3200, side: 20, foot: 54 }
     }[shape];

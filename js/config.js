@@ -6,7 +6,7 @@ const siteConfig = {
 
   // ---- Landing page board --------------------------
   // Clockwise from GO. group sets the colour band. {} is an empty space: give it a title and a link to use it.
-  // 40 spaces: a corner, then nine more, four times over. A phone leaves out most of the empty ones.
+  // 40 spaces: a corner, then nine more, four times over. A phone leaves out the empty ones.
   // houses: 1 to 4 houses, 5 for a hotel.
   board: [
     { title: "About Me", corner: true, token: true, big: "GO", link: "about.html" },

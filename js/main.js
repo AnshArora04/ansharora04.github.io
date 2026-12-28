@@ -62,19 +62,17 @@ function populateBoard() {
   });
   board.prepend(...spaces);
 
-  // A square on a wide screen, nine columns on a tall one, four on a phone.
+  // Eleven spaces a side on a wide screen, nine columns on a tall one. A phone leaves out the empty spaces, which makes it seven a side.
   const phone = matchMedia('(max-width: 640px)'), tall = matchMedia('(max-aspect-ratio: 1/1)');
   const arrange = function () {
-    // A phone has room for one empty space in four.
-    let blanks = 0;
     const used = spaces.filter(function (node) {
-      node.hidden = phone.matches && node.classList.contains('empty') && blanks++ % 4 !== 1;
+      node.hidden = phone.matches && node.classList.contains('empty');
       return !node.hidden;
     });
     const both = (used.length + 4) / 2;
-    const columns = phone.matches ? 4 : tall.matches ? 9 : Math.ceil(both / 2), rows = both - columns;
-    const tracks = function (count, size) { return phone.matches ? 'repeat(' + count + ', ' + size + 'px)' : '152px repeat(' + (count - 2) + ', 100px) 152px'; };
-    board.style.gridTemplate = tracks(rows, 94) + ' / ' + tracks(columns, 138);
+    const columns = tall.matches && !phone.matches ? 9 : Math.ceil(both / 2), rows = both - columns;
+    const tracks = function (count, end, size) { return end + 'px repeat(' + (count - 2) + ', ' + size + 'px) ' + end + 'px'; };
+    board.style.gridTemplate = phone.matches ? tracks(rows, 180, 156) + ' / ' + tracks(columns, 148, 112) : tracks(rows, 152, 100) + ' / ' + tracks(columns, 152, 100);
     board.dataset.shape = phone.matches ? 'phone' : tall.matches ? 'tall' : 'wide';
 
     const edge = [];
