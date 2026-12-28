@@ -58,7 +58,6 @@ function populateBoard() {
     const title = el('strong', {}, space.title), note = space.note ? el('small', {}, space.note) : null;
     const node = el('a', attrs, space.big ? el('b', {}, space.big) : null, space.corner ? [note, title] : [title, note]);
     if (space.houses) node.dataset.houses = space.houses;
-    if (space.icon) node.insertAdjacentHTML('afterbegin', '<svg class="icon" aria-hidden="true"><use href="img/icons.svg#' + space.icon + '"/></svg>');
     return node;
   });
   board.prepend(...spaces);

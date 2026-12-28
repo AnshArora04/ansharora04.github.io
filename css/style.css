@@ -145,7 +145,6 @@ a.square:hover { background: var(--accent-tint); }
 .square:focus-visible { z-index: 1; outline-width: 4px; outline-offset: -5px; }
 .square strong { font-weight: 700; }
 .square small { font-size: .92em; color: var(--ink-muted); }
-.square .icon { width: 2em; height: 2em; color: var(--accent); }
 .square b { font: 600 2.6em/1 var(--wordmark); color: var(--accent); }
 .square::before { position: absolute; background: var(--band); }
 .education { --band: var(--band-1); }
@@ -161,12 +160,9 @@ a.square:hover { background: var(--accent-tint); }
 :is(.education, .experience, .projects)[data-edge="top"] { padding-bottom: calc(var(--thick) + .3em); }
 :is(.education, .experience, .projects)[data-edge="left"] { padding-right: calc(var(--thick) + .3em); }
 :is(.education, .experience, .projects)[data-edge="right"] { padding-left: calc(var(--thick) + .3em); }
-.plain { gap: .15em; }
-.plain .icon { width: 1.7em; height: 1.7em; }
-.plain b { font-size: 2em; }
-.corner { font-size: 1.15em; }
-.corner .icon { width: 2.5em; height: 2.5em; }
-.corner b { font-size: 2.7em; }
+.plain { font-size: 1.1em; }
+.corner { font-size: 1.35em; }
+.corner b { font-size: 2.3em; }
 .go { padding-bottom: 66px; gap: .15em; }
 .corner[data-edge="bottom"] { border-bottom-right-radius: 15px; }
 .corner[data-edge="left"] { border-bottom-left-radius: 15px; }
@@ -315,9 +311,8 @@ iframe { color-scheme: light; }
   .large h2 { font-size: 23px; }
   .body { flex-direction: column; }
   .face { font-size: 17px; }
-  .corner { font-size: 1em; }
+  .corner, .plain { font-size: 1em; }
   .square { gap: .15em; }
-  .square .icon { width: 1.6em; height: 1.6em; }
   .square b { font-size: 1.7em; }
   .go { padding: 0 40px 0 0; }
   :is(.education, .experience, .projects) { --thick: 18px; }
