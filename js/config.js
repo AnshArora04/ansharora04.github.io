@@ -4,6 +4,35 @@
 
 const siteConfig = {
 
+  // ---- Landing page board --------------------------
+  // Clockwise from GO: a corner, then five spaces, four times over. group sets the colour band.
+  board: [
+    { title: "About Me", note: "Start here", corner: true, big: "GO", link: "about.html" },
+    { title: "Ohio State", note: "2021–23", group: "education", link: "education.html#education-2" },
+    { title: "Exams P and FM", note: "2024", group: "education", link: "education.html#certification-2" },
+    { title: "Rotman", note: "2024–25", group: "education", link: "education.html#education-1" },
+    { title: "CFA Level I", note: "2024", group: "education", link: "education.html#certification-1" },
+    { title: "Indiana", note: "2026", group: "education", link: "education.html#education-3" },
+    { title: "Travel", note: "Just visiting", corner: true, icon: "travel", link: "travel.html" },
+    { title: "Teaching Assistant", note: "2024–25", group: "experience", link: "experience.html#work-5" },
+    { title: "Equity Research", note: "2024–25", group: "experience", link: "experience.html#work-4" },
+    { title: "Total Portfolio", note: "2025", group: "experience", link: "experience.html#work-3" },
+    { title: "Investment Risk", note: "2025–26", group: "experience", link: "experience.html#work-2" },
+    { title: "Factor Investing", note: "2026–now", group: "experience", link: "experience.html#work-1" },
+    { title: "Interests", note: "Free parking", corner: true, icon: "interests", link: "interests.html" },
+    { title: "Real Estate Fund", note: "2022", group: "projects", link: "projects.html#project-4" },
+    { title: "Ohio Crime Rates", note: "2023", group: "projects", link: "projects.html#project-3" },
+    { title: "Public Pensions", note: "2026–now", group: "projects", link: "projects.html#project-2" },
+    { title: "Pension Dashboard", note: "Live", group: "projects", link: "pension-dashboard/" },
+    { title: "Market Data", note: "2026–now", group: "projects", link: "projects.html#project-1" },
+    { title: "Blog", note: "Go to", corner: true, icon: "blog", link: "blog.html" },
+    { title: "AI Value Chain", note: "Blog post", icon: "blog", link: "blog/AI-Value-Chain-Brief/" },
+    { title: "LinkedIn", icon: "linkedin", link: "https://www.linkedin.com/in/ansh-aroraa/" },
+    { title: "Chance", note: "Random space", big: "?", chance: true },
+    { title: "GitHub", icon: "github", link: "https://github.com/AnshArora04" },
+    { title: "Email", icon: "email", link: "mailto:ansh.aro@outlook.com" }
+  ],
+
   // ---- About Me tiles ------------------------------
   // size: "large" is two by two, "wide" is two across. link, art and blue are optional.
   about: [

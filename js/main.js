@@ -1,5 +1,6 @@
 // Builds the cards and the side menu of a page from config.js.
 document.addEventListener('DOMContentLoaded', function () {
+  populateBoard();
   populateAbout();
   populateProjects();
   populateTimeline('work', 'experience', 'Roles');
@@ -42,6 +43,44 @@ function courseList(courses) {
 
 function menuItem(id, title, note) {
   return el('li', {}, el('a', { class: 'item', href: '#' + id }, el('span', {}, title), note ? el('small', {}, note) : null));
+}
+
+function populateBoard() {
+  const board = document.getElementById('board');
+  if (!board) return;
+
+  const own = siteConfig.board.filter(function (space) { return space.link && !/^(https|mailto):/.test(space.link); });
+  const spaces = siteConfig.board.map(function (space) {
+    const link = space.chance ? own[Math.floor(Math.random() * own.length)].link : space.link;
+    const attrs = { class: 'square ' + (space.corner ? 'corner' : space.group || 'plain'), href: link };
+    if (/^https:/.test(link)) Object.assign(attrs, { target: '_blank', rel: 'noopener' });
+    const title = el('strong', {}, space.title), note = space.note ? el('small', {}, space.note) : null;
+    const node = el('a', attrs, space.big ? el('b', {}, space.big) : null, space.corner ? [note, title] : [title, note]);
+    if (space.icon) node.insertAdjacentHTML('afterbegin', '<svg class="icon" aria-hidden="true"><use href="img/icons.svg#' + space.icon + '"/></svg>');
+    return node;
+  });
+  board.prepend(...spaces);
+
+  // Seven by seven, or four by ten on a phone. Both have 24 spaces around the edge.
+  const phone = matchMedia('(max-width: 640px)');
+  const arrange = function () {
+    const columns = phone.matches ? 4 : 7, rows = phone.matches ? 10 : 7;
+    const edge = [];
+    for (let x = columns; x > 1; x--) edge.push([x, rows, 'bottom']);
+    for (let y = rows; y > 1; y--) edge.push([1, y, 'left']);
+    for (let x = 1; x < columns; x++) edge.push([x, 1, 'top']);
+    for (let y = 1; y < rows; y++) edge.push([columns, y, 'right']);
+    const isCorner = function (spot) { return (spot[0] === 1 || spot[0] === columns) && (spot[1] === 1 || spot[1] === rows); };
+    const corners = edge.filter(isCorner), sides = edge.filter(function (spot) { return !isCorner(spot); });
+    spaces.forEach(function (node, i) {
+      const spot = (siteConfig.board[i].corner ? corners : sides).shift();
+      node.style.gridArea = spot[1] + ' / ' + spot[0];
+      node.dataset.edge = spot[2];
+    });
+  };
+  phone.addEventListener('change', arrange);
+  arrange();
+  createDice(board);
 }
 
 function populateAbout() {
