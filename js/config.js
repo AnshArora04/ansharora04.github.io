@@ -152,7 +152,7 @@ const siteConfig = {
       date: "Jan 2026 – May 2026",
       points: [
         "MATH-M 413: Introduction to Analysis 1, a course in real analysis.",
-        "Taking extra mathematics classes while working, to deepen the theory behind the probability, statistics and optimization I use in investing."
+        "Taking higher-level mathematics while working, to strengthen my logic and proof writing."
       ]
     },
     {
