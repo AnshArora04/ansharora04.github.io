@@ -65,8 +65,9 @@ const siteConfig = {
       location: "Toronto, ON",
       date: "Sep 2024 – Jun 2025",
       points: [
-        "MFRM Student Director and member of the Rotman Student Investment Fund.",
-        "Passed Level I of the CFA Program."
+        "MFRM Student Director and Student Representative.",
+        "MFRM Director of the Rotman Asset Management Association and member of the Rotman Student Investment Fund.",
+        "Passed Level I of the CFA Program (October 2024)."
       ]
     },
     {
@@ -76,8 +77,8 @@ const siteConfig = {
       location: "Columbus, OH",
       date: "Aug 2021 – Dec 2023",
       points: [
-        "Minor in Statistics. Graduated magna cum laude, Dean’s List.",
-        "Passed Society of Actuaries Exams P and FM."
+        "Minor in Statistics. Graduated magna cum laude, with the Provost Scholarship and Dean’s List.",
+        "Passed Society of Actuaries Exams FM (February 2024) and P (May 2024)."
       ]
     }
   ],
