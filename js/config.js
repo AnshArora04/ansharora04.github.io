@@ -8,24 +8,28 @@ const siteConfig = {
   projects: [
     {
       title: "Multi-Asset Market Data Platform",
+      date: "Apr 2026 – Present",
       description: "A research platform I build and run on my own. It pulls equities, fundamentals, SEC filings, institutional positioning, FX, rates, commodities and macro data from 20 sources into PostgreSQL: more than 110 tables and about 112M rows, refreshed by roughly 75 scheduled jobs. The public part is a typed Python library that returns research-ready series, such as Treasury curves fitted with bootstrapping, monotone convex and Nelson-Siegel-Svensson methods.",
       tags: ["Python", "PostgreSQL", "Yield Curves"],
       link: "https://github.com/AnshArora04/arora_data"
     },
     {
       title: "U.S. Public Pensions and the Rise of Alternatives",
+      date: "Mar 2026 – Present",
       description: "A Python replication of the headline results in “The Rise of Alternatives” (Begenau, Liang and Siriwardane, Review of Financial Studies, 2026). It matches the paper’s sample of 3,128 system-years, over which alternatives grew from 9% of assets in 2001 to 30% in 2021. An interactive dashboard lets you explore the cleaned Public Plans Database panel by plan, consultant and region.",
       tags: ["Python", "Panel Data", "Pensions"],
       link: "https://github.com/AnshArora04/research-project"
     },
     {
       title: "County Crime Rates in Ohio",
-      description: "A course project at Ohio State in fall 2023. I modelled county-level crime in Ohio with multiple linear regression and random forests, working through the CRISP-DM steps from exploratory analysis to tuning, and wrote up the full pipeline in a 16-page report.",
+      date: "Oct 2023 – Dec 2023",
+      description: "A course project at Ohio State. I modelled county-level crime in Ohio with multiple linear regression and random forests, working through the CRISP-DM steps from exploratory analysis to tuning, and wrote up the full pipeline in a 16-page report.",
       tags: ["R", "Regression", "Random Forest"]
     },
     {
       title: "Valuing a Stock-Linked Retirement Award",
-      description: "An Aon-sponsored class project at Ohio State in spring 2023. Our team analyzed a retirement award tied to Hershey stock, using a 100,000-trial Monte Carlo simulation in R with historical volatility, dividend yield and Treasury-based discount rates. We presented its present value, non-vesting risk and sustainability to industry professionals.",
+      date: "Jan 2023 – May 2023",
+      description: "An Aon-sponsored class project at Ohio State. Our team analyzed a retirement award tied to Hershey stock, using a 100,000-trial Monte Carlo simulation in R with historical volatility, dividend yield and Treasury-based discount rates. We presented its present value, non-vesting risk and sustainability to industry professionals.",
       tags: ["R", "Monte Carlo", "Actuarial"]
     }
   ],

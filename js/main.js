@@ -36,7 +36,7 @@ function populateProjects() {
 
   const items = siteConfig.projects.map(function (project, i) {
     const id = 'project-' + (i + 1);
-    container.append(card(id, project.title, null, project.tags || [],
+    container.append(card(id, project.title, project.date, project.tags || [],
       el('p', {}, project.description),
       project.link ? el('a', { class: 'button', href: project.link, target: '_blank', rel: 'noopener' }, 'View project') : null));
     return menuItem(id, project.title);
