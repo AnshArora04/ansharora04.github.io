@@ -121,9 +121,9 @@ const siteConfig = {
         "Completed Training the Street’s workshop on building a company financial model."
       ],
       courses: [
-        { group: "Risk", names: ["Derivative Models for Risk Management", "Credit Risk", "Operational Risk", "Topics in Financial Risk", "Regulation of Financial Institutions"] },
+        { group: "Quantitative modeling", names: ["Derivative Models for Risk Management", "Probabilistic Modelling for Risk-Informed Decisions", "Innovations in Financial Technology", "Credit Risk"] },
         { group: "Investments and markets", names: ["Advanced Investments", "Financial Markets, Risk, and Institutions", "Macroeconomics for Financial Risk Management Professionals"] },
-        { group: "Quantitative and applied", names: ["Probabilistic Modelling for Risk-Informed Decisions", "Innovations in Financial Technology", "Rotman Risk Management Project"] }
+        { group: "Risk management and regulation", names: ["Topics in Financial Risk", "Operational Risk", "Regulation of Financial Institutions", "Rotman Risk Management Project"] }
       ]
     },
     {
@@ -134,14 +134,15 @@ const siteConfig = {
       date: "Aug 2021 – Dec 2023",
       points: [
         "Minor in Statistics. Graduated magna cum laude, with the Provost Scholarship and Dean’s List.",
-        "Coursework in financial mathematics, derivatives, interest theory, statistical modeling, regression, databases and machine learning.",
+        "Coursework in statistical modeling, regression, machine learning, databases, financial mathematics, derivatives and interest theory.",
         "Technology Sector Analyst in the student investment club, researching stocks and ETFs and writing learning slides for members."
       ],
       courses: [
-        { group: "Finance and accounting", names: ["Introduction to Financial Mathematics", "Financial Economics for Actuaries", "Theory of Interest", "Foundations of Finance", "Foundations of Accounting"] },
-        { group: "Probability and statistics", names: ["Probability", "Introduction to Probability for Data Analytics", "Introduction to Statistical Inference for Data Analytics", "Introduction to Mathematical Statistics II", "Statistical Modeling for Discovery I", "Introduction to R for Data Science", "Introduction to SAS Software", "Individual Studies (undergraduate thesis)"] },
-        { group: "Mathematics", names: ["Calculus III", "Linear Algebra", "Differential Equations and Their Applications", "Partial Differential Equations for Science and Engineering", "Foundations of Higher Mathematics", "Introduction to Logic"] },
-        { group: "Computing", names: ["Introduction to Computer Programming in Python", "Beginning Scientific Computing", "Modeling and Problem Solving with Spreadsheets and Databases"] }
+        { group: "Mathematics", names: ["Partial Differential Equations for Science and Engineering", "Differential Equations and Their Applications", "Linear Algebra", "Foundations of Higher Mathematics", "Calculus III"] },
+        { group: "Probability and statistics", names: ["Probability", "Introduction to Mathematical Statistics II", "Statistical Modeling for Discovery I", "Individual Studies (undergraduate thesis)", "Introduction to Statistical Inference for Data Analytics", "Introduction to Probability for Data Analytics", "Introduction to R for Data Science", "Introduction to SAS Software"] },
+        { group: "Computing", names: ["Beginning Scientific Computing", "Introduction to Computer Programming in Python", "Modeling and Problem Solving with Spreadsheets and Databases"] },
+        { group: "Investments and finance", names: ["Introduction to Financial Mathematics", "Financial Economics for Actuaries", "Theory of Interest", "Foundations of Finance"] },
+        { group: "Other", names: ["Foundations of Accounting", "Introduction to Logic"] }
       ]
     },
     {
