@@ -38,15 +38,92 @@ function groupOf(link) {
 }
 
 // A title deed: a band in the colour of its group, with the houses its space has on the board.
-function card(id, title, lines, ...body) {
+// The back holds the courses, or the tags when the front has no room for them.
+function card(id, title, lines, content) {
   const space = siteConfig.board.find(function (item) { return item.houses && item.link.endsWith('#' + id); });
   const houses = space ? space.houses : 0;
-  return el('section', { class: 'card ' + (groupOf(id) || 'plain'), id: id, 'aria-label': title },
+  const button = function (label) { return el('button', { type: 'button', class: 'button turn' }, label); };
+  const over = button(content.courses ? 'Relevant courses' : 'Tools used'), again = button('Turn back');
+  const row = el('div', { class: 'buttons' }, content.buttons || [], over);
+  const front = el('div', { class: 'front' },
     el('header', {},
       houses ? el('div', { class: 'built' }, Array.from({ length: houses > 4 ? 1 : houses }, function () { return icon(houses > 4 ? 'hotel' : 'house', { 'aria-hidden': 'true' }); })) : null,
       el('h2', {}, title),
       lines.filter(Boolean).map(function (line) { return el('p', {}, line); })),
-    body.some(Boolean) ? el('div', { class: 'pad' }, ...body) : null);
+    el('div', { class: 'pad' }, content.text, chips(content.tags), row));
+  const back = el('div', { class: 'back' },
+    el('header', {}, el('h2', {}, title)),
+    el('div', { class: 'pad' }, content.courses ? courseList(content.courses) : null, el('div', { class: 'buttons' }, again)));
+  const node = el('section', { class: 'card ' + (groupOf(id) || 'plain'), id: id, 'aria-label': title }, el('div', { class: 'sheet' }, front, back));
+
+  const turn = function (turned) {
+    node.classList.toggle('turned', turned);
+    front.inert = turned;
+    back.inert = !turned;
+  };
+  over.addEventListener('click', function () { turn(true); again.focus({ preventScroll: true }); });
+  again.addEventListener('click', function () { turn(false); over.focus({ preventScroll: true }); });
+  turn(false);
+  return node;
+}
+
+// Cards keep the shape of a real title deed, so the text has to fit the card: as many next to each other as can show all
+// of it, in the largest size that does. Where even one card is too narrow, the tags move to its back.
+function fitCards(stack) {
+  const cards = [...stack.children].map(function (node) {
+    const [front, back] = node.querySelectorAll('.pad');
+    return { front: front, back: back, tags: node.querySelector('.chips'), over: node.querySelector('.front .turn'), courses: node.querySelector('.courses') };
+  });
+  const full = function (pad) { return pad.scrollHeight > pad.clientHeight + 1; };
+  const small = stack.classList.contains('small'), gap = small ? 14 : 20;
+  // The largest of the sizes at which every text fits, or the smallest one.
+  const grow = function (node, pads, from, to) {
+    for (let size = from; size >= to; size -= .5) {
+      node.style.setProperty('--text', size + 'px');
+      if (!pads.some(full)) return true;
+    }
+    return false;
+  };
+  const offer = function (item, turns) {
+    item.over.hidden = !turns;
+    item.front.lastChild.hidden = !turns && item.front.lastChild.childElementCount === 1;
+  };
+  const fit = function () {
+    cards.forEach(function (item) {
+      if (item.tags) item.front.insertBefore(item.tags, item.front.lastChild);
+      offer(item, item.courses);
+    });
+    const fronts = cards.map(function (item) { return item.front; });
+    const largest = small ? 14 : 15.5;
+    let columns = Math.max(1, Math.min(4, Math.floor((stack.clientWidth + gap) / ((small ? 150 : 290) + gap)))), fits;
+    do {
+      stack.style.setProperty('--columns', columns);
+      fits = grow(stack, fronts, largest, 13);
+    } while (!fits && --columns);
+    if (!fits) {
+      cards.forEach(function (item) {
+        if (!item.tags || !full(item.front)) return;
+        item.back.prepend(item.tags);
+        offer(item, true);
+      });
+      grow(stack, fronts, largest, 12);
+    }
+    cards.forEach(function (item) {
+      if (item.courses) item.courses.classList.remove('long');
+      if (!grow(item.back, [item.back], 14, 11.5) && item.courses) {
+        item.back.style.setProperty('--text', '12.5px');
+        item.courses.classList.add('long');
+      }
+    });
+  };
+  let width = 0;
+  new ResizeObserver(function () {
+    if (stack.clientWidth === width) return;
+    width = stack.clientWidth;
+    fit();
+  }).observe(stack);
+  document.fonts.ready.then(fit);
+  fit();
 }
 
 function chips(tags) {
@@ -58,9 +135,7 @@ function bullets(lines) {
 }
 
 function courseList(courses) {
-  return el('details', { class: 'courses' },
-    el('summary', { class: 'button' }, 'Relevant courses'),
-    courses.map(function (course) { return el('div', {}, el('h3', {}, course.group), bullets(course.names)); }));
+  return el('div', { class: 'courses' }, courses.map(function (course) { return el('div', {}, el('h3', {}, course.group), bullets(course.names)); }));
 }
 
 function menuItem(id, title, note) {
@@ -155,13 +230,10 @@ function populateProjects() {
     const downloads = (project.downloads || []).map(function (item) {
       return el('a', { class: 'button', href: item.file, download: '' }, item.label);
     });
-    const buttons = links.concat(downloads);
-    container.append(card(id, project.title, [project.date],
-      el('p', {}, project.description),
-      chips(project.tags),
-      buttons.length ? el('div', { class: 'buttons' }, buttons) : null));
+    container.append(card(id, project.title, [project.date], { text: el('p', {}, project.description), tags: project.tags, buttons: links.concat(downloads) }));
     return menuItem(id, project.title);
   });
+  fitCards(container);
   document.getElementById('side').append(el('ul', {}, items));
 }
 
@@ -179,11 +251,10 @@ function populateTimeline(type, page, heading) {
     const id = type + '-' + (i + 1);
     const place = [entry.organization, entry.location].filter(Boolean).join(' · ');
     deeds.append(card(id, entry.role, entry.points ? [place, entry.date] : [],
-      entry.points ? bullets(entry.points) : place ? [el('p', {}, place), el('p', { class: 'muted' }, entry.date)] : null,
-      chips(entry.tags),
-      entry.courses ? courseList(entry.courses) : null));
+      { text: entry.points ? bullets(entry.points) : place ? [el('p', {}, place), el('p', { class: 'muted' }, entry.date)] : [], tags: entry.tags, courses: entry.courses }));
     return menuItem(id, entry.role);
   });
+  fitCards(deeds);
   document.getElementById('side').append(...(heading ? [el('p', { class: 'group' }, heading)] : []), el('ul', {}, items));
 }
 
@@ -220,11 +291,13 @@ function populateWriting() {
 
   const items = siteConfig.writing.map(function (post, i) {
     const id = 'post-' + (i + 1);
-    container.append(card(id, post.title, [post.date],
-      el('p', {}, post.excerpt),
-      el('a', { class: 'button', href: post.link, 'aria-label': 'Read ' + post.title }, 'Read')));
+    container.append(card(id, post.title, [post.date], {
+      text: el('p', {}, post.excerpt),
+      buttons: [el('a', { class: 'button', href: post.link, 'aria-label': 'Read ' + post.title }, 'Read')]
+    }));
     return menuItem(id, post.title);
   });
+  fitCards(container);
   document.getElementById('side').append(el('ul', {}, items));
 }
 
@@ -249,15 +322,23 @@ function populatePath() {
   const roll = el('button', { type: 'button', class: 'throw' }, die, el('strong', {}, 'Roll'));
   const piece = el('div', { class: 'piece', 'aria-hidden': 'true' });
   piece.innerHTML = '<svg viewBox="0 0 100 100"><path d="M30 70 68 32M40 32h28v28"/></svg>';
-  const path = el('nav', { class: 'path', 'aria-label': 'Next space' }, spaces, roll, piece);
+  const path = el('nav', { class: 'path', 'aria-label': 'Next space' }, spaces, roll);
   main.append(path);
 
-  let here = spaces.findIndex(function (space) { return space.hasAttribute('aria-current'); });
-  const stand = function () {
-    piece.style.translate = (spaces[here].offsetLeft + spaces[here].offsetWidth / 2) + 'px ' + (spaces[here].offsetTop + spaces[here].offsetHeight) + 'px';
+  let here;
+  const home = function () {
+    here = spaces.findIndex(function (space) { return space.hasAttribute('aria-current'); });
+    spaces[here].append(piece);
   };
+  const hop = function () {
+    const from = piece.getBoundingClientRect();
+    here = (here + 1) % spaces.length;
+    spaces[here].append(piece);
+    const to = piece.getBoundingClientRect(), x = from.left - to.left, y = from.top - to.top;
+    return piece.animate([{ translate: x + 'px ' + y + 'px' }, { translate: x / 2 + 'px ' + (Math.min(y, 0) - 26) + 'px' }, { translate: '0 0' }], { duration: 240, easing: 'ease-in-out' }).finished;
+  };
+  home();
   show(5);
-  new ResizeObserver(stand).observe(path);
 
   const wait = function (time) { return new Promise(function (done) { setTimeout(done, time); }); };
   roll.addEventListener('click', async function () {
@@ -269,12 +350,7 @@ function populatePath() {
       roll.classList.remove('rolling');
       show(count);
       await wait(250);
-      for (let i = 0; i < count; i++) {
-        here = (here + 1) % spaces.length;
-        stand();
-        piece.firstChild.animate([{ translate: '0 0' }, { translate: '0 -26px' }, { translate: '0 0' }], { duration: 230, easing: 'ease-in-out' });
-        await wait(250);
-      }
+      for (let i = 0; i < count; i++) await hop();
       await wait(150);
     }
     if (path.isConnected) goal.click();
@@ -282,9 +358,8 @@ function populatePath() {
   // Coming back with the browser's back button finds the piece on its own page again.
   addEventListener('pageshow', function (event) {
     if (!event.persisted) return;
-    here = spaces.findIndex(function (space) { return space.hasAttribute('aria-current'); });
+    home();
     roll.disabled = false;
-    stand();
   });
 }
 
