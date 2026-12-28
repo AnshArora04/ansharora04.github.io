@@ -178,7 +178,7 @@ function createScene(table) {
     die.sides.forEach(function (side, k) {
       const normal = SIDES[k][0];
       const facing = pose.reduce(function (sum, row, i) { return sum + LIGHT[i] * (row[0] * normal[0] + row[1] * normal[1] + row[2] * normal[2]); }, 0);
-      side.style.setProperty('--shade', Math.round(Math.max(0, .81 - facing) * 30) + '%');
+      side.style.setProperty('--shade', Math.round(Math.max(0, .81 - facing) * 46) + '%');
     });
     die.shadow.style.transform = 'translate3d(' + (x - half + die.size * .1 + lift * .3) + 'px,' + (y - half + die.size * .1 + lift * .36) + 'px,' + (THICK + 1) + 'px) rotate(' + die.yaw + 'deg) scale(' + (1.08 + lift / die.size * .16) + ')';
     die.shadow.style.opacity = .5 / (1 + lift / die.size);
