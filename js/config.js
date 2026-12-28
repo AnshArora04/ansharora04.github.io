@@ -111,6 +111,7 @@ const siteConfig = {
       points: [
         "Minor in Statistics. Graduated magna cum laude, with the Provost Scholarship and Dean’s List.",
         "Technology Sector Analyst in the student investment club.",
+        "Passed the FINRA Securities Industry Essentials (SIE) exam.",
         "Passed Society of Actuaries Exams FM (February 2024) and P (May 2024)."
       ]
     }
