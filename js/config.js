@@ -21,9 +21,9 @@ const siteConfig = {
       link: "https://github.com/AnshArora04/research-project"
     },
     {
-      title: "County Crime Rates in Ohio",
+      title: "County Crime Rates in Ohio (Undergrad thesis)",
       date: "Oct 2023 – Dec 2023",
-      description: "A course project at Ohio State. I modelled county-level crime in Ohio with multiple linear regression and random forests, working through the CRISP-DM steps from exploratory analysis to tuning, and wrote up the full pipeline in a 16-page report.",
+      description: "My undergraduate thesis at Ohio State. I modelled county-level crime with multiple linear regression and random forests, working through the CRISP-DM steps from exploratory analysis to tuning, and wrote up the full pipeline in a 16-page report.",
       tags: ["R", "Regression", "Random Forest"]
     }
   ],
