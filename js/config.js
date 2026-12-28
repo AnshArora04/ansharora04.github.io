@@ -10,14 +10,14 @@ const siteConfig = {
       title: "Multi-Asset Market Data Platform",
       date: "Apr 2026 – Present",
       description: "A research platform I build and run on my own. It pulls equities, fundamentals, SEC filings, institutional positioning, FX, rates, commodities and macro data from 20 sources into PostgreSQL: more than 110 tables and about 112M rows, refreshed by roughly 75 scheduled jobs. The public part is a typed Python library that returns research-ready series, such as Treasury curves fitted with bootstrapping, monotone convex and Nelson-Siegel-Svensson methods.",
-      tags: ["Python", "PostgreSQL", "Yield Curves"],
+      tags: ["Python", "PostgreSQL", "asyncio", "Pydantic", "Polars", "pytest", "SEC EDGAR", "Yield Curves"],
       links: [{ label: "View project", url: "https://github.com/AnshArora04/arora_data" }]
     },
     {
       title: "U.S. Public Pensions and the Rise of Alternatives",
       date: "Mar 2026 – Present",
       description: "A Python replication of the headline results in “The Rise of Alternatives” (Begenau, Liang and Siriwardane, Review of Financial Studies, 2026). It matches the paper’s sample of 3,128 system-years, over which alternatives grew from 9% of assets in 2001 to 30% in 2021. The interactive dashboard lets you explore the cleaned Public Plans Database panel by pension system, consultant and state. It tracks alternatives as a share of risky assets only, which went from 13% to 39%.",
-      tags: ["Python", "Panel Data", "Pensions"],
+      tags: ["Python", "pandas", "statsmodels", "linearmodels", "FastAPI", "Panel Regression", "Asset Allocation"],
       links: [
         { label: "Open dashboard", url: "pension-dashboard/" },
         { label: "View repo", url: "https://github.com/AnshArora04/research-project" }
@@ -27,7 +27,7 @@ const siteConfig = {
       title: "County Crime Rates in Ohio (Undergrad thesis)",
       date: "Oct 2023 – Dec 2023",
       description: "My undergraduate thesis at Ohio State, titled “Data Driven Justice: Exploring Ohio’s Crime Trends Through Census Analysis”. It asks which local characteristics go with violent and property crime across Ohio’s 88 counties. I joined county crime counts from the FBI and the state’s incident-reporting system to census, education and earnings data, giving 48 candidate variables. The regressions were chosen by running stepwise BIC selection on 10,000 random training samples, and the random forests were tuned over a grid of 180 models. The 16-page paper compares which variables each method relies on for each type of crime.",
-      tags: ["R", "Regression", "Random Forest"],
+      tags: ["R", "tidyverse", "ranger", "H2O", "Random Forest", "Stepwise Regression", "Grid Search", "Census Data"],
       downloads: [
         { label: "Download paper (PDF)", file: "files/ohio-county-crime/ohio-county-crime-paper.pdf" },
         { label: "Download supporting files (ZIP)", file: "files/ohio-county-crime/ohio-county-crime-supporting-files.zip" }
@@ -36,7 +36,7 @@ const siteConfig = {
   ],
 
   // ---- Experience and Education pages ---------------
-  // type "work" goes on Experience; "education" and "certification" on Education
+  // type "work" and "skill" go on Experience; "education" and "certification" on Education
   timeline: [
     {
       type: "work",
@@ -59,6 +59,7 @@ const siteConfig = {
       date: "Jul 2025 – Jun 2026",
       points: [
         "Monitored risk across a global real-assets portfolio, attributing volatility, VaR, beta and active risk by theme, geography, sector and factor.",
+        "Reviewed infrastructure and real estate transactions and challenged their assumptions in committee.",
         "Built scenario tools that put infrastructure and real estate opportunities through the same factor shocks.",
         "Helped improve private-asset risk models by adding geographic, sector and leverage-driven exposures."
       ]
@@ -70,8 +71,10 @@ const siteConfig = {
       location: "Toronto, ON",
       date: "Jan 2025 – Mar 2025",
       points: [
-        "Constructed growth, inflation, real-rate and risk-premium factor-mimicking portfolios from 14 asset classes.",
-        "Backtested traditional, beta and factor rebalancing in Python for portfolios that hold private assets."
+        "Constructed growth, inflation, real-rate and risk-premium factor-mimicking portfolios from 14 public and private asset classes, using 20 years of data.",
+        "Built a portfolio model combining inverse-volatility and mean-variance weights, including private assets.",
+        "Backtested traditional, beta and factor rebalancing in Python for portfolios that hold private assets.",
+        "Validated an interest rate swap pricer using interpolated SOFR rates."
       ]
     },
     {
@@ -82,6 +85,8 @@ const siteConfig = {
       date: "Sep 2024 – Jun 2025",
       points: [
         "Led the Consumer Discretionary sector: analyzed financial statements, built valuation models and presented to buy-side professionals.",
+        "Pitched a stock that was approved and added to the fund’s portfolio.",
+        "Updated financial models and drafted commentary for quarterly portfolio reviews.",
         "One of 21 analysts selected from 80 applicants."
       ]
     },
@@ -104,7 +109,9 @@ const siteConfig = {
       date: "Sep 2024 – Jun 2025",
       points: [
         "MFRM Student Director and Student Representative.",
-        "MFRM Director of the Rotman Asset Management Association."
+        "MFRM Director of the Rotman Asset Management Association.",
+        "Ran a simulated hedge fund portfolio with options strategies in a derivatives course.",
+        "Completed Training the Street’s workshop on building a company financial model."
       ]
     },
     {
@@ -115,7 +122,8 @@ const siteConfig = {
       date: "Aug 2021 – Dec 2023",
       points: [
         "Minor in Statistics. Graduated magna cum laude, with the Provost Scholarship and Dean’s List.",
-        "Technology Sector Analyst in the student investment club."
+        "Coursework in financial mathematics, derivatives, interest theory, statistical modeling, regression, databases and machine learning.",
+        "Technology Sector Analyst in the student investment club, researching stocks and ETFs and writing learning slides for members."
       ]
     },
     {
@@ -141,6 +149,21 @@ const siteConfig = {
       role: "Securities Industry Essentials (SIE)",
       organization: "FINRA",
       date: "Passed"
+    },
+    {
+      type: "skill",
+      role: "Programming",
+      tags: ["Python", "pandas", "NumPy", "Polars", "SciPy", "scikit-learn", "matplotlib", "R", "tidyverse", "ggplot2", "SQL", "SAS", "MATLAB", "Git"]
+    },
+    {
+      type: "skill",
+      role: "Investment platforms",
+      tags: ["Bloomberg", "Capital IQ", "FactSet", "MSCI RiskMetrics"]
+    },
+    {
+      type: "skill",
+      role: "Analysis and AI tools",
+      tags: ["Excel", "Tableau", "Jupyter", "Claude Code", "OpenAI Codex"]
     }
   ],
 
@@ -148,6 +171,7 @@ const siteConfig = {
   interests: [
     { title: "Ice cream making", description: "From gelato to frozen custard." },
     { title: "Pizza making", description: "From American to Neapolitan." },
+    { title: "Cooking", description: "Italian and Indian fusion." },
     { title: "Board and card games", description: "" },
     { title: "Lifting and volleyball", description: "" },
     { title: "Podcasts", description: "Odd Lots, Acquired and Wall Street Breakfast." }

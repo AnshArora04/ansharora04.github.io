@@ -1,7 +1,8 @@
 // Builds the cards and the side menu of a page from config.js.
 document.addEventListener('DOMContentLoaded', function () {
   populateProjects();
-  populateTimeline('work', 'experience');
+  populateTimeline('work', 'experience', 'Roles');
+  populateTimeline('skill', 'experience', 'Skills & tools');
   populateTimeline('education', 'education', 'School');
   populateTimeline('certification', 'education', 'Certifications & exams');
   populateInterests();
@@ -61,7 +62,7 @@ function populateTimeline(type, page, heading) {
   if (heading) container.append(el('h2', { class: 'group' }, heading));
   const items = entries.map(function (entry, i) {
     const id = type + '-' + (i + 1);
-    container.append(card(id, entry.role, [entry.organization, entry.location].filter(Boolean).join(' · '), [entry.date],
+    container.append(card(id, entry.role, [entry.organization, entry.location].filter(Boolean).join(' · '), entry.tags || [entry.date],
       entry.points ? el('ul', {}, entry.points.map(function (point) { return el('li', {}, point); })) : null));
     return menuItem(id, entry.role);
   });
