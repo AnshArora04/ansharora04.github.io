@@ -91,6 +91,10 @@ ul { list-style: none; }
 .body { display: flex; flex: 1; min-height: 0; }
 .side { width: 248px; flex: none; padding: 20px 16px; }
 .item { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; min-height: 34px; padding: 6px 10px; border-radius: 12px; color: var(--ink-muted); }
+.side .group { padding: 6px 10px; font-size: 12px; font-weight: 600; color: var(--ink); }
+.side ul + .group { margin-top: 16px; }
+.stack > .group { margin-bottom: -8px; font-size: 18px; }
+.stack > .card + .group { margin-top: 12px; }
 .item small { flex: none; font-size: 12px; color: var(--ink-muted); }
 .item:is(:hover, [aria-current]) { color: var(--ink); }
 .item[aria-current] { background: var(--selected); }

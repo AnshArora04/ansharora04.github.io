@@ -2,7 +2,8 @@
 document.addEventListener('DOMContentLoaded', function () {
   populateProjects();
   populateTimeline('work', 'experience');
-  populateTimeline('education', 'education');
+  populateTimeline('education', 'education', 'School');
+  populateTimeline('certification', 'education', 'Certifications & exams');
   populateInterests();
   populateWriting();
 
@@ -51,19 +52,20 @@ function populateProjects() {
   document.getElementById('side').append(el('ul', {}, items));
 }
 
-// The entries of one type, on the page of that name.
-function populateTimeline(type, page) {
+// The entries of one type, on the given page, under a heading if there is one.
+function populateTimeline(type, page, heading) {
   const container = document.getElementById(page + '-container');
   if (!container) return;
 
   const entries = siteConfig.timeline.filter(function (entry) { return entry.type === type; });
+  if (heading) container.append(el('h2', { class: 'group' }, heading));
   const items = entries.map(function (entry, i) {
-    const id = page + '-' + (i + 1);
-    container.append(card(id, entry.role, entry.organization + ' · ' + entry.location, [entry.date],
+    const id = type + '-' + (i + 1);
+    container.append(card(id, entry.role, [entry.organization, entry.location].filter(Boolean).join(' · '), [entry.date],
       entry.points ? el('ul', {}, entry.points.map(function (point) { return el('li', {}, point); })) : null));
     return menuItem(id, entry.role);
   });
-  document.getElementById('side').append(el('ul', {}, items));
+  document.getElementById('side').append(...(heading ? [el('p', { class: 'group' }, heading)] : []), el('ul', {}, items));
 }
 
 function populateInterests() {

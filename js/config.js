@@ -36,9 +36,10 @@ const siteConfig = {
   ],
 
   // ---- Experience and Education pages ---------------
+  // type "work" goes on Experience; "education" and "certification" on Education
   timeline: [
     {
-      type: "work",                     // "work": Experience page, "education": Education page
+      type: "work",
       role: "Analyst, Capital Markets & Factor Investing",
       organization: "CPP Investments",
       location: "Toronto, ON",
@@ -103,8 +104,7 @@ const siteConfig = {
       date: "Sep 2024 – Jun 2025",
       points: [
         "MFRM Student Director and Student Representative.",
-        "MFRM Director of the Rotman Asset Management Association.",
-        "Passed Level I of the CFA Program (October 2024)."
+        "MFRM Director of the Rotman Asset Management Association."
       ]
     },
     {
@@ -115,10 +115,32 @@ const siteConfig = {
       date: "Aug 2021 – Dec 2023",
       points: [
         "Minor in Statistics. Graduated magna cum laude, with the Provost Scholarship and Dean’s List.",
-        "Technology Sector Analyst in the student investment club.",
-        "Passed the FINRA Securities Industry Essentials (SIE) exam.",
-        "Passed Society of Actuaries Exams FM (February 2024) and P (May 2024)."
+        "Technology Sector Analyst in the student investment club."
       ]
+    },
+    {
+      type: "certification",
+      role: "CFA Program, Level I",
+      organization: "CFA Institute",
+      date: "Passed Oct 2024"
+    },
+    {
+      type: "certification",
+      role: "Exam P: Probability",
+      organization: "Society of Actuaries",
+      date: "Passed May 2024"
+    },
+    {
+      type: "certification",
+      role: "Exam FM: Financial Mathematics",
+      organization: "Society of Actuaries",
+      date: "Passed Feb 2024"
+    },
+    {
+      type: "certification",
+      role: "Securities Industry Essentials (SIE)",
+      organization: "FINRA",
+      date: "Passed"
     }
   ],
 
