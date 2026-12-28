@@ -24,6 +24,12 @@ const siteConfig = {
       ]
     },
     {
+      title: "Thematic Portfolio Construction",
+      date: "Jan 2024 – Present",
+      description: "Model stock portfolios built around investment themes. I use Morningstar screens to find quality companies, research the fundamentals, and balance the picks by sector and style. Each portfolio lives in a spreadsheet that updates with market prices and tracks returns, sector weights, beta, volatility and tracking error, so I can check whether it still follows its strategy.",
+      tags: ["Morningstar", "Stock Screening", "Fundamental Research", "Portfolio Construction", "Risk Metrics", "Spreadsheet Modeling"]
+    },
+    {
       title: "County Crime Rates in Ohio (Undergrad thesis)",
       date: "Oct 2023 – Dec 2023",
       description: "My undergraduate thesis at Ohio State, titled “Data Driven Justice: Exploring Ohio’s Crime Trends Through Census Analysis”. It asks which local characteristics go with violent and property crime across Ohio’s 88 counties. I joined county crime counts from the FBI and the state’s incident-reporting system to census, education and earnings data, giving 48 candidate variables. The regressions were chosen by running stepwise BIC selection on 10,000 random training samples, and the random forests were tuned over a grid of 180 models. The 16-page paper compares which variables each method relies on for each type of crime.",
@@ -32,6 +38,12 @@ const siteConfig = {
         { label: "Download paper (PDF)", file: "files/ohio-county-crime/ohio-county-crime-paper.pdf" },
         { label: "Download supporting files (ZIP)", file: "files/ohio-county-crime/ohio-county-crime-supporting-files.zip" }
       ]
+    },
+    {
+      title: "Real Estate Fund Analysis and Forecast",
+      date: "Sep 2022 – Nov 2022",
+      description: "An investment memo on an actively managed real estate income fund, written while I was at Ohio State. It covers the fund’s strategy, fees, turnover and holdings, and compares its performance with the Dow Jones U.S. Select REIT Index through changes in the federal funds rate. I forecast six months of prices for the fund and the index in R, using an ARIMA model and an adapted Black-Scholes model. Both pointed down, and the memo recommended passing on the investment.",
+      tags: ["R", "ARIMA", "Black-Scholes", "Time Series", "REITs", "Fund Analysis"]
     }
   ],
 
