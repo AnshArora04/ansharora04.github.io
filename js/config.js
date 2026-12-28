@@ -1,5 +1,5 @@
 // =====================================================
-// Site Configuration — fill in your real content here
+// Site Configuration — the content of the pages
 // =====================================================
 
 const siteConfig = {
@@ -7,16 +7,16 @@ const siteConfig = {
   // ---- Projects & Research -------------------------
   projects: [
     {
-      title: "Project Title",
-      description: "A brief description of what this project does and why it matters. What problem does it solve? What methods did you use?",
-      tags: ["Python", "Risk Modelling", "Factor Model"],
-      link: ""   // leave empty to hide the link
+      title: "Multi-Asset Market Data Platform",
+      description: "A research platform I build and run on my own. It pulls equities, fundamentals, SEC filings, institutional positioning, FX, rates, commodities and macro data from 20 sources into PostgreSQL: more than 110 tables and about 112M rows, refreshed by roughly 75 scheduled jobs. The public part is a typed Python library that returns research-ready series, such as Treasury curves fitted with bootstrapping, monotone convex and Nelson-Siegel-Svensson methods.",
+      tags: ["Python", "PostgreSQL", "Yield Curves"],
+      link: "https://github.com/AnshArora04/arora_data"
     },
     {
-      title: "Another Project",
-      description: "Description of a second project. Keep it concise — one to three sentences.",
-      tags: ["Statistics", "Fixed Income"],
-      link: ""
+      title: "U.S. Public Pensions and the Rise of Alternatives",
+      description: "A Python replication of the headline results in “The Rise of Alternatives” (Begenau, Liang and Siriwardane, Review of Financial Studies, 2026). It matches the paper’s sample of 3,128 system-years, over which alternatives grew from 9% of assets in 2001 to 30% in 2021. An interactive dashboard lets you explore the cleaned Public Plans Database panel by plan, consultant and region.",
+      tags: ["Python", "Panel Data", "Pensions"],
+      link: "https://github.com/AnshArora04/research-project"
     }
   ],
 
@@ -24,25 +24,60 @@ const siteConfig = {
   timeline: [
     {
       type: "work",                     // "work" | "education"
-      role: "Investment Risk Analyst Intern",
-      organization: "Company Name",
+      role: "Analyst, Capital Markets & Factor Investing",
+      organization: "CPP Investments",
       location: "Toronto, ON",
-      date: "May 2024 – Aug 2024",
+      date: "Jul 2026 – Present",
       points: [
-        "Describe a key responsibility or achievement here.",
-        "Another bullet point with a quantified result if possible.",
-        "Third bullet point."
+        "Underwrite hedge fund allocations across equity long/short, macro, systematic and credit strategies, and assess how each fits the wider portfolio.",
+        "Separate manager alpha from equity, momentum, credit, rates and custom factor exposures, and test how it holds up across market regimes.",
+        "Write and present the quantitative sections of investment committee memos.",
+        "Built a Python framework that projects portfolio exposures and capital needs over five years."
+      ]
+    },
+    {
+      type: "work",
+      role: "Analyst, Investment Risk & Strategy",
+      organization: "CPP Investments",
+      location: "Toronto, ON",
+      date: "Jul 2025 – Jun 2026",
+      points: [
+        "Monitored risk across a global real-assets portfolio, attributing volatility, VaR, beta and active risk by theme, geography, sector and factor.",
+        "Built scenario tools that put infrastructure and real estate opportunities through the same factor shocks.",
+        "Helped improve private-asset risk models by adding geographic, sector and leverage-driven exposures."
+      ]
+    },
+    {
+      type: "work",
+      role: "Senior Intern Analyst, Total Portfolio",
+      organization: "CPP Investments",
+      location: "Toronto, ON",
+      date: "Jan 2025 – Mar 2025",
+      points: [
+        "Constructed growth, inflation, real-rate and risk-premium factor-mimicking portfolios from 14 asset classes.",
+        "Backtested traditional, beta and factor rebalancing in Python for portfolios that hold private assets."
       ]
     },
     {
       type: "education",
-      role: "Bachelor of Commerce — Finance & Mathematics",
-      organization: "University of Toronto",
+      role: "Master of Financial Risk Management",
+      organization: "University of Toronto, Rotman School of Management",
       location: "Toronto, ON",
-      date: "2022 – Present",
+      date: "Sep 2024 – Jun 2025",
       points: [
-        "Relevant coursework: Derivatives, Fixed Income, Econometrics, Probability Theory.",
-        "Add any honours, GPA, or scholarship here."
+        "MFRM Student Director and member of the Rotman Student Investment Fund.",
+        "Passed Level I of the CFA Program."
+      ]
+    },
+    {
+      type: "education",
+      role: "B.S. Mathematics, Finance Specialization",
+      organization: "The Ohio State University",
+      location: "Columbus, OH",
+      date: "Aug 2021 – Dec 2023",
+      points: [
+        "Minor in Statistics. Graduated magna cum laude, Dean’s List.",
+        "Passed Society of Actuaries Exams P and FM."
       ]
     }
   ],
