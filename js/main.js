@@ -3,6 +3,7 @@ document.addEventListener('DOMContentLoaded', function () {
   populateProjects();
   populateTimeline('work', 'experience');
   populateTimeline('education', 'education');
+  populateInterests();
   populateWriting();
 
   markCurrent();
@@ -22,7 +23,7 @@ function card(id, title, sub, chips, ...body) {
     el('header', {},
       el('div', {}, el('h2', {}, title), sub ? el('p', {}, sub) : null),
       chips.length ? el('div', { class: 'chips' }, chips.map(function (chip) { return el('span', { class: 'chip' }, chip); })) : null),
-    el('div', { class: 'pad' }, ...body));
+    body.some(Boolean) ? el('div', { class: 'pad' }, ...body) : null);
 }
 
 function menuItem(id, title, note) {
@@ -54,6 +55,18 @@ function populateTimeline(type, page) {
     container.append(card(id, entry.role, entry.organization + ' · ' + entry.location, [entry.date],
       entry.points ? el('ul', {}, entry.points.map(function (point) { return el('li', {}, point); })) : null));
     return menuItem(id, entry.role);
+  });
+  document.getElementById('side').append(el('ul', {}, items));
+}
+
+function populateInterests() {
+  const container = document.getElementById('interests-container');
+  if (!container) return;
+
+  const items = siteConfig.interests.map(function (interest, i) {
+    const id = 'interest-' + (i + 1);
+    container.append(card(id, interest.title, null, [], interest.description ? el('p', {}, interest.description) : null));
+    return menuItem(id, interest.title);
   });
   document.getElementById('side').append(el('ul', {}, items));
 }

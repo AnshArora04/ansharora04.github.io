@@ -82,6 +82,13 @@ const siteConfig = {
     }
   ],
 
+  // ---- Interests ------------------------------------
+  interests: [
+    { title: "Ice cream making", description: "From gelato to frozen custard." },
+    { title: "Pizza making", description: "From American to Neapolitan." },
+    { title: "Board and card games", description: "" }
+  ],
+
   // ---- Writing / Blog posts -----------------------
   writing: [
     {
