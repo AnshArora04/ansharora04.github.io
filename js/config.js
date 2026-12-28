@@ -11,14 +11,17 @@ const siteConfig = {
       date: "Apr 2026 – Present",
       description: "A research platform I build and run on my own. It pulls equities, fundamentals, SEC filings, institutional positioning, FX, rates, commodities and macro data from 20 sources into PostgreSQL: more than 110 tables and about 112M rows, refreshed by roughly 75 scheduled jobs. The public part is a typed Python library that returns research-ready series, such as Treasury curves fitted with bootstrapping, monotone convex and Nelson-Siegel-Svensson methods.",
       tags: ["Python", "PostgreSQL", "Yield Curves"],
-      link: "https://github.com/AnshArora04/arora_data"
+      links: [{ label: "View project", url: "https://github.com/AnshArora04/arora_data" }]
     },
     {
       title: "U.S. Public Pensions and the Rise of Alternatives",
       date: "Mar 2026 – Present",
-      description: "A Python replication of the headline results in “The Rise of Alternatives” (Begenau, Liang and Siriwardane, Review of Financial Studies, 2026). It matches the paper’s sample of 3,128 system-years, over which alternatives grew from 9% of assets in 2001 to 30% in 2021. An interactive dashboard lets you explore the cleaned Public Plans Database panel by plan, consultant and region.",
+      description: "A Python replication of the headline results in “The Rise of Alternatives” (Begenau, Liang and Siriwardane, Review of Financial Studies, 2026). It matches the paper’s sample of 3,128 system-years, over which alternatives grew from 9% of assets in 2001 to 30% in 2021. The interactive dashboard lets you explore the cleaned Public Plans Database panel by pension system, consultant and state. It tracks alternatives as a share of risky assets only, which went from 13% to 39%.",
       tags: ["Python", "Panel Data", "Pensions"],
-      link: "https://github.com/AnshArora04/research-project"
+      links: [
+        { label: "Open dashboard", url: "pension-dashboard/" },
+        { label: "View repo", url: "https://github.com/AnshArora04/research-project" }
+      ]
     },
     {
       title: "County Crime Rates in Ohio (Undergrad thesis)",

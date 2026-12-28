@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!-- Static copy of web/static in github.com/AnshArora04/research-project, without the Analysis page, which needs its Python server. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PPD Explorer — The Rise of Alternatives</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; background: #080C14; color: #E2EAF4; }
+    #root { height: 100%; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0D1526; }
+    ::-webkit-scrollbar-thumb { background: #1E3254; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3B82F6; }
+    select option { background: #111D35; color: #E2EAF4; }
+    button:focus { outline: none; }
+    input:focus { outline: none; }
+    button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid #3B82F6; }
+    .loading { padding: 40px; font: 14px 'IBM Plex Sans', sans-serif; color: #7A9BBF; }
+    /* Phones: the sidebar becomes a row of tabs. The components set inline styles, hence !important. */
+    @media (max-width: 760px) {
+      #root > div { flex-direction: column; }
+      nav { width: 100% !important; height: auto !important; border-right: 0 !important; z-index: 10; }
+      nav > div:nth-child(1), nav > div:nth-child(3) { display: none; }
+      nav > div:nth-child(2) { display: flex; padding: 0 !important; overflow-x: auto; border-bottom: 1px solid #1E3254; }
+      nav button { width: auto !important; flex: none; padding: 14px 16px !important; }
+      nav button > div + div { display: none; }
+      main { padding: 24px 12px !important; width: 100%; }
+      main div[style*="display: flex"][style*="margin-bottom: 32px"] { flex-wrap: wrap; }
+      main div[style*="display: flex"][style*="margin-bottom: 32px"] > div { min-width: 140px !important; }
+      main div[style*="grid-template-columns"] { grid-template-columns: minmax(0, 1fr) !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="root"><p class="loading">Loading the dashboard…</p></div>
+
+  <!-- React -->
+  <script src="lib/react.production.min.js"></script>
+  <script src="lib/react-dom.production.min.js"></script>
+  <script src="lib/babel.min.js"></script>
+
+  <!-- Recharts dependencies -->
+  <script src="lib/prop-types.min.js"></script>
+  <script src="lib/Recharts.js"></script>
+
+  <!-- Data (plain JS, no JSX) — baked from real PPD parquet by web/bake_data.py -->
+  <script src="ppd-data.js"></script>
+
+  <!-- Shared components -->
+  <script type="text/babel" src="ppd-shared.jsx"></script>
+
+  <!-- Page components -->
+  <script type="text/babel" src="ppd-landing.jsx"></script>
+  <script type="text/babel" src="ppd-system.jsx"></script>
+  <script type="text/babel" src="ppd-consultant.jsx"></script>
+  <script type="text/babel" src="ppd-state.jsx"></script>
+
+  <!-- App shell (includes Methodology + mounts root) -->
+  <script type="text/babel" src="ppd-app.jsx"></script>
+</body>
+</html>

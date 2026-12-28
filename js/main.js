@@ -36,10 +36,13 @@ function populateProjects() {
 
   const items = siteConfig.projects.map(function (project, i) {
     const id = 'project-' + (i + 1);
-    const buttons = (project.downloads || []).map(function (item) {
+    const links = (project.links || []).map(function (item) {
+      return el('a', { class: 'button', href: item.url, target: '_blank', rel: 'noopener' }, item.label);
+    });
+    const downloads = (project.downloads || []).map(function (item) {
       return el('a', { class: 'button', href: item.file, download: '' }, item.label);
     });
-    if (project.link) buttons.unshift(el('a', { class: 'button', href: project.link, target: '_blank', rel: 'noopener' }, 'View project'));
+    const buttons = links.concat(downloads);
     container.append(card(id, project.title, project.date, project.tags || [],
       el('p', {}, project.description),
       buttons.length ? el('div', { class: 'buttons' }, buttons) : null));
