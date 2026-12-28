@@ -36,9 +36,13 @@ function populateProjects() {
 
   const items = siteConfig.projects.map(function (project, i) {
     const id = 'project-' + (i + 1);
+    const buttons = (project.downloads || []).map(function (item) {
+      return el('a', { class: 'button', href: item.file, download: '' }, item.label);
+    });
+    if (project.link) buttons.unshift(el('a', { class: 'button', href: project.link, target: '_blank', rel: 'noopener' }, 'View project'));
     container.append(card(id, project.title, project.date, project.tags || [],
       el('p', {}, project.description),
-      project.link ? el('a', { class: 'button', href: project.link, target: '_blank', rel: 'noopener' }, 'View project') : null));
+      buttons.length ? el('div', { class: 'buttons' }, buttons) : null));
     return menuItem(id, project.title);
   });
   document.getElementById('side').append(el('ul', {}, items));

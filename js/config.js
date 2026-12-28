@@ -23,8 +23,12 @@ const siteConfig = {
     {
       title: "County Crime Rates in Ohio (Undergrad thesis)",
       date: "Oct 2023 – Dec 2023",
-      description: "My undergraduate thesis at Ohio State. I modelled county-level crime with multiple linear regression and random forests, working through the CRISP-DM steps from exploratory analysis to tuning, and wrote up the full pipeline in a 16-page report.",
-      tags: ["R", "Regression", "Random Forest"]
+      description: "My undergraduate thesis at Ohio State, titled “Data Driven Justice: Exploring Ohio’s Crime Trends Through Census Analysis”. It asks which local characteristics go with violent and property crime across Ohio’s 88 counties. I joined county crime counts from the FBI and the state’s incident-reporting system to census, education and earnings data, giving 48 candidate variables. The regressions were chosen by running stepwise BIC selection on 10,000 random training samples, and the random forests were tuned over a grid of 180 models. The 16-page paper compares which variables each method relies on for each type of crime.",
+      tags: ["R", "Regression", "Random Forest"],
+      downloads: [
+        { label: "Download paper (PDF)", file: "files/ohio-county-crime/ohio-county-crime-paper.pdf" },
+        { label: "Download supporting files (ZIP)", file: "files/ohio-county-crime/ohio-county-crime-supporting-files.zip" }
+      ]
     }
   ],
 
