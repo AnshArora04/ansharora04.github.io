@@ -168,15 +168,11 @@ a.square:hover { background: var(--accent-tint); }
 .corner[data-edge="left"] { border-bottom-left-radius: 15px; }
 .corner[data-edge="top"] { border-top-left-radius: 15px; }
 .corner[data-edge="right"] { border-top-right-radius: 15px; }
-.middle { grid-area: 2 / 2 / -2 / -2; display: flex; flex-direction: column; align-items: center; justify-content: space-between; min-width: 0; min-height: 0; padding: 44px 0; background: var(--surface); }
-.middle p { font-size: 27px; font-weight: 500; color: var(--ink-muted); }
-.title { --name: 156px; display: grid; gap: .3em; margin-top: .3em; letter-spacing: 0; font: 600 var(--name)/1 var(--wordmark); }
+.middle { grid-area: 2 / 2 / -2 / -2; display: grid; place-content: center; min-width: 0; min-height: 0; background: var(--surface); }
+.title { --name: 156px; display: grid; gap: .3em; letter-spacing: 0; font: 600 var(--name)/1 var(--wordmark); }
 .line { display: flex; align-items: center; gap: .16em; }
 .line i { flex: none; width: .54em; height: .54em; }
 .line span { visibility: hidden; }
-.charts { display: flex; gap: 235px; }
-.charts svg { width: 116px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; color: var(--accent); opacity: .5; }
-.charts .fill { fill: currentColor; stroke: none; opacity: .5; }
 
 .pieces { position: absolute; inset: 0; pointer-events: none; }
 .pieces, .pieces * { pointer-events: none; }
@@ -303,10 +299,6 @@ iframe { color-scheme: light; }
 @media (max-width: 1000px) {
   .tiles { grid-template-columns: repeat(2, 1fr); grid-auto-rows: minmax(150px, auto); }
 }
-@media (max-aspect-ratio: 1/1) {
-  .middle { padding: 60px 0; }
-  .charts { gap: 130px; }
-}
 @media (max-width: 640px) {
   .large h2 { font-size: 23px; }
   .body { flex-direction: column; }
@@ -316,12 +308,7 @@ iframe { color-scheme: light; }
   .square b { font-size: 1.7em; }
   .go { padding: 0 40px 0 0; }
   :is(.education, .experience, .projects) { --thick: 18px; }
-  .middle { padding: 90px 0; }
-  .middle p { font-size: 18px; }
   .title { --name: 88px; gap: .3em; }
-  .charts { gap: 40px; }
-  .charts svg { width: 84px; }
-  .charts svg:last-child { display: none; }
   .side { width: auto; max-height: 40vh; overflow-y: auto; padding-bottom: 0; }
   .body:has(.globe) { flex-direction: column-reverse; justify-content: flex-end; }
   .body:has(.globe) > * { flex: none; }
