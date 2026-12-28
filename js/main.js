@@ -1,5 +1,6 @@
 // Builds the cards and the side menu of a page from config.js.
 document.addEventListener('DOMContentLoaded', function () {
+  populateAbout();
   populateProjects();
   populateTimeline('work', 'experience', 'Roles');
   populateTimeline('skill', 'experience', 'Skills & tools');
@@ -40,6 +41,21 @@ function courseList(courses) {
 
 function menuItem(id, title, note) {
   return el('li', {}, el('a', { class: 'item', href: '#' + id }, el('span', {}, title), note ? el('small', {}, note) : null));
+}
+
+function populateAbout() {
+  const container = document.getElementById('about-container');
+  if (!container) return;
+
+  siteConfig.about.forEach(function (tile) {
+    const classes = ['tile', tile.size, tile.blue ? 'blue' : null].filter(Boolean).join(' ');
+    const node = el(tile.link ? 'a' : 'div', tile.link ? { class: classes, href: tile.link } : { class: classes },
+      el('p', {}, tile.label),
+      el('h2', tile.number ? { class: 'number' } : {}, tile.number || tile.title),
+      el('p', {}, tile.note));
+    if (tile.art) node.insertAdjacentHTML('beforeend', '<svg class="art" aria-hidden="true"><use href="img/icons.svg#' + tile.art + '"/></svg>');
+    container.append(node);
+  });
 }
 
 function populateProjects() {

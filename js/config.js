@@ -4,6 +4,18 @@
 
 const siteConfig = {
 
+  // ---- About Me tiles ------------------------------
+  // size: "large" is two by two, "wide" is two across. link, art and blue are optional.
+  about: [
+    { label: "Hello, I’m Ansh", title: "I work on hedge fund allocations at CPP Investments, where a big part of the job is telling skill apart from factor exposure.", note: "Math at Ohio State, financial risk at Rotman, now in Toronto.", size: "large", link: "experience.html" },
+    { label: "Building", title: "A market data platform", note: "20 sources, from SEC filings to yield curves, in one database.", size: "wide", blue: true, art: "curves", link: "projects.html#project-1" },
+    { label: "Rows in it so far", number: "112M", note: "refreshed by about 75 scheduled jobs" },
+    { label: "Studied this year", title: "Real analysis", note: "To get better at logic and proofs", link: "education.html#education-3" },
+    { label: "Making", title: "Ice cream and pizza", note: "Gelato to custard, American to Neapolitan", link: "interests.html#interest-1" },
+    { label: "Playing", title: "Volleyball", note: "Also board and card games", link: "interests.html#interest-5" },
+    { label: "Listening to", title: "Odd Lots, Acquired and Wall Street Breakfast", note: "Tell me what I’m missing", size: "wide", link: "interests.html#interest-6" }
+  ],
+
   // ---- Projects & Research -------------------------
   projects: [
     {
