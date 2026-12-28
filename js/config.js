@@ -24,12 +24,6 @@ const siteConfig = {
       ]
     },
     {
-      title: "Thematic Portfolio Construction",
-      date: "Jan 2024 – Present",
-      description: "Model stock portfolios built around investment themes. I use Morningstar screens to find quality companies, research the fundamentals, and balance the picks by sector and style. Each portfolio lives in a spreadsheet that updates with market prices and tracks returns, sector weights, beta, volatility and tracking error, so I can check whether it still follows its strategy.",
-      tags: ["Morningstar", "Stock Screening", "Fundamental Research", "Portfolio Construction", "Risk Metrics", "Spreadsheet Modeling"]
-    },
-    {
       title: "County Crime Rates in Ohio (Undergrad thesis)",
       date: "Oct 2023 – Dec 2023",
       description: "My undergraduate thesis at Ohio State, titled “Data Driven Justice: Exploring Ohio’s Crime Trends Through Census Analysis”. It asks which local characteristics go with violent and property crime across Ohio’s 88 counties. I joined county crime counts from the FBI and the state’s incident-reporting system to census, education and earnings data, giving 48 candidate variables. The regressions were chosen by running stepwise BIC selection on 10,000 random training samples, and the random forests were tuned over a grid of 180 models. The 16-page paper compares which variables each method relies on for each type of crime.",
