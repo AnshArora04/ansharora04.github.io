@@ -138,9 +138,10 @@ const siteConfig = {
         "Technology Sector Analyst in the student investment club, researching stocks and ETFs and writing learning slides for members."
       ],
       courses: [
-        { group: "Finance", names: ["Introduction to Financial Mathematics", "Financial Economics for Actuaries", "Theory of Interest", "Foundations of Finance"] },
-        { group: "Probability and statistics", names: ["Probability", "Introduction to Mathematical Statistics II", "Statistical Modeling for Discovery I", "Introduction to SAS Software"] },
-        { group: "Mathematics and computing", names: ["Linear Algebra", "Differential Equations and Their Applications", "Partial Differential Equations for Science and Engineering", "Foundations of Higher Mathematics", "Beginning Scientific Computing", "Modeling and Problem Solving with Spreadsheets and Databases"] }
+        { group: "Finance and accounting", names: ["Introduction to Financial Mathematics", "Financial Economics for Actuaries", "Theory of Interest", "Foundations of Finance", "Foundations of Accounting"] },
+        { group: "Probability and statistics", names: ["Probability", "Introduction to Probability for Data Analytics", "Introduction to Statistical Inference for Data Analytics", "Introduction to Mathematical Statistics II", "Statistical Modeling for Discovery I", "Introduction to R for Data Science", "Introduction to SAS Software", "Individual Studies (undergraduate thesis)"] },
+        { group: "Mathematics", names: ["Calculus III", "Linear Algebra", "Differential Equations and Their Applications", "Partial Differential Equations for Science and Engineering", "Foundations of Higher Mathematics", "Introduction to Logic"] },
+        { group: "Computing", names: ["Introduction to Computer Programming in Python", "Beginning Scientific Computing", "Modeling and Problem Solving with Spreadsheets and Databases"] }
       ]
     },
     {
