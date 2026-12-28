@@ -1,7 +1,8 @@
 // Builds the cards and the side menu of a page from config.js.
 document.addEventListener('DOMContentLoaded', function () {
   populateProjects();
-  populateTimeline();
+  populateTimeline('work', 'experience');
+  populateTimeline('education', 'education');
   populateWriting();
 
   markCurrent();
@@ -42,23 +43,19 @@ function populateProjects() {
   document.getElementById('side').append(el('ul', {}, items));
 }
 
-function populateTimeline() {
-  const container = document.getElementById('experience-container');
+// The entries of one type, on the page of that name.
+function populateTimeline(type, page) {
+  const container = document.getElementById(page + '-container');
   if (!container) return;
 
-  const groups = { work: [], education: [] };
-  siteConfig.timeline.forEach(function (entry, i) {
-    const id = 'experience-' + (i + 1);
+  const entries = siteConfig.timeline.filter(function (entry) { return entry.type === type; });
+  const items = entries.map(function (entry, i) {
+    const id = page + '-' + (i + 1);
     container.append(card(id, entry.role, entry.organization + ' · ' + entry.location, [entry.date],
       entry.points ? el('ul', {}, entry.points.map(function (point) { return el('li', {}, point); })) : null));
-    groups[entry.type].push(menuItem(id, entry.role));
+    return menuItem(id, entry.role);
   });
-
-  [['Work', groups.work], ['Education', groups.education]].forEach(function ([label, items]) {
-    if (!items.length) return;
-    document.getElementById('side').append(
-      el('details', { class: 'group', open: '' }, el('summary', {}, label, el('small', {}, String(items.length))), el('ul', {}, items)));
-  });
+  document.getElementById('side').append(el('ul', {}, items));
 }
 
 function populateWriting() {

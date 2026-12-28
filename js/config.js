@@ -20,10 +20,10 @@ const siteConfig = {
     }
   ],
 
-  // ---- Experience (Work + Education) ---------------
+  // ---- Experience and Education pages ---------------
   timeline: [
     {
-      type: "work",                     // "work" | "education"
+      type: "work",                     // "work": Experience page, "education": Education page
       role: "Analyst, Capital Markets & Factor Investing",
       organization: "CPP Investments",
       location: "Toronto, ON",
