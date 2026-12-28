@@ -136,7 +136,7 @@ const siteConfig = {
         "Completed the four-year degree in two and a half years.",
         "Minor in Statistics. Graduated magna cum laude, with the Provost Scholarship and Dean’s List.",
         "Coursework in statistical modeling, regression, machine learning, databases, financial mathematics, derivatives and interest theory.",
-        "Technology Sector Analyst in the student investment club, researching stocks and ETFs and writing learning slides for members."
+        "Member of the Big Data and Analytics Association and student investment clubs."
       ],
       courses: [
         { group: "Mathematics and physics", names: ["Partial Differential Equations for Science and Engineering", "Differential Equations and Their Applications", "Linear Algebra", "Foundations of Higher Mathematics", "Calculus III", "Calculus", "Physics: Mechanics, Kinematics, Fluids, Waves"] },
