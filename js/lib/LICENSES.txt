@@ -80,3 +80,7 @@ TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
 THIS SOFTWARE.
 
 The country shapes in world.js come from world-atlas, which is built from Natural Earth (public domain). Shortened country names are written out in full.
+
+== regions/ (states, provinces and regions)
+Made with Natural Earth 10m admin-1 data. Free vector and raster map data @ naturalearthdata.com. Public domain.
+Merged and simplified with mapshaper.

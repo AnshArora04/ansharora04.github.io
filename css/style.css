@@ -169,9 +169,9 @@ a.square:hover { background: var(--accent-tint); }
 .corner[data-edge="top"] { border-top-left-radius: 15px; }
 .corner[data-edge="right"] { border-top-right-radius: 15px; }
 .middle { grid-area: 2 / 2 / -2 / -2; display: grid; place-content: center; min-width: 0; min-height: 0; background: var(--surface); }
-.title { --name: 156px; display: grid; gap: .3em; letter-spacing: 0; font: 600 var(--name)/1 var(--wordmark); }
-.line { display: flex; align-items: center; gap: .16em; }
-.line i { flex: none; width: .54em; height: .54em; }
+.title { --name: 236px; display: grid; gap: .2em; letter-spacing: 0; font: 600 var(--name)/1 var(--wordmark); }
+.line { display: flex; align-items: center; gap: .12em; }
+.line i { flex: none; width: .4em; height: .4em; }
 .line span { visibility: hidden; }
 
 .pieces { position: absolute; inset: 0; pointer-events: none; }
@@ -220,8 +220,10 @@ a.square:hover { background: var(--accent-tint); }
 .tools > :hover { background: #e6ecff; }
 .globe :focus-visible { outline-color: #fff; }
 .globe:not(.inside) .back { display: none; }
-.places { position: absolute; inset: 0; pointer-events: none; transition: opacity .2s; }
-.places.moving { opacity: 0; transition: none; }
+.places, .regions { position: absolute; inset: 0; pointer-events: none; transition: opacity .2s; }
+.moving :is(.places, .regions) { opacity: 0; transition: none; }
+.regions { font: 600 11px/14px var(--sans); color: #1d3fc4; text-align: center; white-space: pre; }
+.regions span { position: absolute; top: 0; left: 0; }
 .places li { position: absolute; top: 0; left: 0; width: 0; height: 0; }
 .places li::before { content: ""; position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; border: 2px solid #fff; border-radius: 50%; background: var(--brand); box-shadow: 0 0 0 1px var(--brand); pointer-events: auto; }
 .places span, .tip { position: absolute; padding: 3px 9px; border-radius: 999px; background: #0f1729; color: #fff; font-size: 12px; font-weight: 600; white-space: nowrap; }
@@ -308,7 +310,7 @@ iframe { color-scheme: light; }
   .square b { font-size: 1.7em; }
   .go { padding: 0 40px 0 0; }
   :is(.education, .experience, .projects) { --thick: 18px; }
-  .title { --name: 88px; gap: .3em; }
+  .title { --name: 104px; gap: .3em; }
   .side { width: auto; max-height: 40vh; overflow-y: auto; padding-bottom: 0; }
   .body:has(.globe) { flex-direction: column-reverse; justify-content: flex-end; }
   .body:has(.globe) > * { flex: none; }
