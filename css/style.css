@@ -109,14 +109,12 @@ ul { list-style: none; }
 .projects { --band: var(--band-3); --on-band: var(--on-band-3); }
 .plain { --band: var(--accent-tint); --on-band: var(--ink); }
 
-/* --- Side menu: the spaces down one side of the board --- */
+/* --- Side menu: the spaces down one side of the board ---
+   Frames like this one are a border, not padding, so that the spaces inside follow their rounded corners. */
 .body { display: flex; flex: 1; min-height: 0; background: var(--table) fixed; }
 .side { width: 264px; flex: none; padding: 28px 0 28px 20px; }
-.side > ul { display: grid; gap: 2px; padding: 3px; border-radius: 14px; background: var(--frame); overflow: hidden; }
+.side > ul { display: grid; gap: 2px; border: 3px solid var(--frame); border-radius: 14px; background: var(--frame); overflow: hidden; }
 .side > ul > li { background: var(--surface); }
-.side > ul > li:first-child, .side > ul > li:first-child > .item { border-radius: 11px 11px 0 0; }
-.side > ul > li:last-child, .side > ul > li:last-child > .item { border-radius: 0 0 11px 11px; }
-.side > ul > li:only-child, .side > ul > li:only-child > .item { border-radius: 11px; }
 .item { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 46px; padding: 8px 12px 8px 24px; font-size: 13px; font-weight: 600; line-height: 1.35; overflow: hidden; }
 .item::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 12px; background: var(--band); }
 .item small { flex: none; font-size: 12px; color: var(--ink-muted); }
@@ -270,7 +268,7 @@ a.square:hover { background: var(--accent-tint); }
 .item[aria-current] + .inner { display: block; }
 
 /* --- Tiles (About, Interests): spaces with one frame around them --- */
-.tiles { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: minmax(176px, auto); gap: 3px; padding: 6px; border-radius: 22px; background: var(--frame); overflow: hidden; }
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: minmax(176px, auto); gap: 3px; border: 6px solid var(--frame); border-radius: 22px; background: var(--frame); overflow: hidden; }
 .even { grid-template-columns: repeat(3, 1fr); grid-auto-rows: minmax(150px, auto); }
 .tile { position: relative; display: flex; flex-direction: column; padding: 20px; border-top: 16px solid var(--band, transparent); background: var(--surface); scroll-margin-top: 24px; }
 .tile:not(.education, .experience, .projects) { padding-top: 36px; border-top: 0; }
@@ -297,16 +295,16 @@ a.blue:focus-visible { outline-color: var(--on-brand); }
 .primary:disabled { opacity: .6; cursor: default; }
 
 /* --- The next space: the pages as a strip of the board, at the foot of each page --- */
-.path { position: relative; display: grid; grid-template-columns: repeat(8, 1fr); gap: 2px; margin-top: 12px; padding: 5px; border-radius: 16px; background: var(--frame); }
+.path { position: relative; display: grid; grid-template-columns: repeat(8, 1fr); gap: 2px; margin-top: 12px; border: 5px solid var(--frame); border-radius: 16px; background: var(--frame); overflow: hidden; }
 .path > .space, .throw { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-width: 0; height: 104px; padding: 22px 4px 30px; border: 0; background: var(--surface); font-size: 13px; text-align: center; cursor: pointer; }
 .path > .space::before { content: ""; position: absolute; inset: 0 0 auto; height: 14px; background: var(--band); }
 .path > .plain::before { display: none; }
-.path > .space:first-child { padding-top: 6px; border-radius: 12px 0 0 12px; }
+.path > .space:first-child { padding-top: 6px; }
 .path strong { font-weight: 600; }
 .path b { font: 600 22px/1 var(--wordmark); color: var(--accent); }
 .path > .space:hover, .throw:hover { background: var(--accent-tint); }
 .path :focus-visible { z-index: 1; outline-offset: -4px; }
-.throw { padding: 8px 4px; gap: 8px; border-radius: 0 12px 12px 0; }
+.throw { padding: 8px 4px; gap: 8px; border-radius: 0; }
 .throw i { display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); place-items: center; width: 42px; height: 42px; padding: 6px; border-radius: 10px; background: #3f68fa; box-shadow: 0 4px 0 #1a37b0; }
 .throw i span { width: 7px; height: 7px; border-radius: 50%; background: #fff; }
 .rolling i { animation: shake .24s linear infinite; }
@@ -340,11 +338,6 @@ iframe { color-scheme: light; }
 }
 @media (max-width: 1000px) {
   .path { grid-template-columns: repeat(4, 1fr); }
-  .path > .space, .throw { border-radius: 0 !important; }
-  .path > .space:first-child { border-top-left-radius: 12px !important; }
-  .path > .space:nth-child(4) { border-top-right-radius: 12px !important; }
-  .path > .space:nth-child(5) { border-bottom-left-radius: 12px !important; }
-  .path > .throw { border-bottom-right-radius: 12px !important; }
   .tiles:not(.even) { grid-template-columns: repeat(2, 1fr); grid-auto-rows: minmax(150px, auto); }
 }
 @media (max-width: 640px) {
@@ -359,7 +352,7 @@ iframe { color-scheme: light; }
   h1 { font-size: 38px; }
   .side { width: auto; padding: 16px 16px 0; }
   .side > ul { grid-template-columns: 1fr 1fr; }
-  .side > ul > li, .side > ul > li > .item { height: 100%; border-radius: 0 !important; }
+  .side > ul > li, .side > ul > li > .item { height: 100%; }
   .side > ul > li:last-child:nth-child(odd) { grid-column: span 2; }
   .even { grid-template-columns: 1fr 1fr; }
   .body:has(.globe) { gap: 24px; padding: 28px 16px 40px; }
