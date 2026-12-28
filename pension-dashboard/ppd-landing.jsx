@@ -93,7 +93,7 @@ function LandingPage({ navigate }) {
         </ResponsiveContainer>
         <div style={{ fontFamily: window.sans, color: window.C.textMuted, fontSize: 11, marginTop: 10, paddingTop: 10, borderTop: `1px solid ${window.C.border}`, lineHeight: 1.6 }}>
           AUM-weighted alternative share rose <span style={{ color: window.C.textPrimary }}>+{omegaGrowth} pp</span> from {fyFirst} to {fyLast}.
-          Post-2012 acceleration coincides with the prolonged low-yield environment.
+          Most of that came by 2012, when it reached {AGG_OMEGA[YEARS.indexOf(2012)].toFixed(1)}%; growth has slowed since.
         </div>
       </div>
 
@@ -141,7 +141,7 @@ function LandingPage({ navigate }) {
         <window.KPITile
           label="System-Years"
           value={ANALYTIC_OBS.toLocaleString()}
-          sub={`${SYSTEM_COUNT} systems × FY ${fyFirst}–${fyLast} balanced panel`}
+          sub={`${SYSTEM_COUNT} systems, FY ${fyFirst}–${fyLast}, unbalanced panel`}
           accent={window.C.sky}
         />
         <window.KPITile
