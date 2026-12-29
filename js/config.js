@@ -107,6 +107,7 @@ const siteConfig = {
   // ---- Experience and Education pages ---------------
   // type "work" and "skill" go on Experience; "education" and "certification" on Education
   // optional courses: [{ group, names }] adds a "Relevant courses" button that opens the list
+  // groups: [{ group, names }] on a skill card lists the names under small headings
   // points: **two stars** around words make them bold
   // optional logo: an image at the top of the card; logoDark replaces it in the dark theme
   timeline: [
@@ -259,46 +260,27 @@ const siteConfig = {
       logo: "img/logos/finra.svg",
       date: "Passed"
     },
-    // Skill cards, most important first.
+    // Skill cards: groups of names, most important first.
     {
       type: "skill",
-      role: "Investing and risk",
-      tags: ["Due diligence", "Valuation", "Factor attribution", "Portfolio construction", "Value at Risk", "Scenario analysis", "Backtesting", "Financial modeling"]
+      role: "Investing & Quant",
+      groups: [
+        { group: "Investing", names: ["Due diligence", "valuation", "financial modeling", "portfolio construction"] },
+        { group: "Risk", names: ["Factor attribution", "Value at Risk", "scenario analysis", "backtesting"] },
+        { group: "Quantitative methods", names: ["Regression", "time series", "machine learning", "Monte Carlo simulation", "optimization", "option pricing"] },
+        { group: "Platforms", names: ["Bloomberg", "Capital IQ", "FactSet", "MSCI RiskMetrics", "Arcana", "Albourne", "AlternativeSoft", "Bipsync"] }
+      ]
     },
     {
       type: "skill",
-      role: "Quantitative methods",
-      tags: ["Regression", "Panel data", "Time series", "Machine learning", "Monte Carlo simulation", "Portfolio optimization", "Option pricing", "Yield curve fitting"]
-    },
-    {
-      type: "skill",
-      role: "Python",
-      tags: ["pandas", "NumPy", "Polars", "SciPy", "scikit-learn", "statsmodels", "linearmodels", "matplotlib", "Cufflinks", "asyncio", "Pydantic", "pytest", "Jupyter"]
-    },
-    {
-      type: "skill",
-      role: "Investment data and platforms",
-      tags: ["Bloomberg", "Capital IQ", "FactSet", "MSCI RiskMetrics", "Arcana", "Albourne", "AlternativeSoft", "Bipsync", "SEC EDGAR"]
-    },
-    {
-      type: "skill",
-      role: "R and statistical software",
-      tags: ["tidyverse", "ggplot2", "dplyr", "tidyr", "lubridate", "broom", "GGally", "caret", "randomForest", "ranger", "H2O", "MASS", "alr4", "quantmod", "R Markdown", "SAS", "MATLAB"]
-    },
-    {
-      type: "skill",
-      role: "Databases and engineering",
-      tags: ["SQL", "PostgreSQL", "Supabase", "MySQL", "Redis", "Microsoft Access", "Data pipelines", "FastAPI", "Celery", "Git", "HTML"]
-    },
-    {
-      type: "skill",
-      role: "AI tools",
-      tags: ["Claude Code", "Claude Platform", "OpenAI Codex", "OpenAI API Platform", "Custom agent skills"]
-    },
-    {
-      type: "skill",
-      role: "Business tools",
-      tags: ["Excel", "Tableau", "PowerPoint", "Word", "Outlook", "Google Workspace"]
+      role: "Technology",
+      groups: [
+        { group: "Python", names: ["pandas", "NumPy", "Polars", "SciPy", "scikit-learn", "statsmodels", "matplotlib"] },
+        { group: "R and statistics", names: ["tidyverse", "ggplot2", "caret", "randomForest", "H2O", "quantmod", "SAS", "MATLAB"] },
+        { group: "Data and engineering", names: ["SQL", "PostgreSQL", "MySQL", "Supabase", "FastAPI", "Git", "HTML"] },
+        { group: "AI", names: ["Claude Code", "Claude Platform", "OpenAI Codex", "OpenAI API Platform", "custom agent skills"] },
+        { group: "Business", names: ["Excel", "PowerPoint", "Tableau", "Word"] }
+      ]
     }
   ],
 

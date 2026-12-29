@@ -78,10 +78,11 @@ function fitCards(stack, most) {
     return { front: front, back: back, tags: node.querySelector('.chips'), over: node.querySelector('.front .turn'), courses: node.querySelector('.courses') };
   });
   const bands = [...stack.querySelectorAll('.front header')];
-  // Every band is as tall as the one with the most text.
+  // Every band is as tall as the one with the most text, and those of skills as tall as those of the roles beside them.
+  const beside = stack.querySelector('.skills') ? [...stack.closest('.deeds').querySelectorAll('.stack:not(:has(.skills)) .front header')] : [];
   const level = function () {
     stack.style.removeProperty('--band-height');
-    stack.style.setProperty('--band-height', Math.max(...bands.map(function (band) { return band.offsetHeight; })) + 'px');
+    stack.style.setProperty('--band-height', Math.max(...bands.concat(beside).map(function (band) { return band.offsetHeight; })) + 'px');
   };
   const full = function (pad) { return pad.scrollHeight > pad.clientHeight + 1; };
   const small = stack.classList.contains('small'), gap = small ? 14 : 20;
@@ -157,6 +158,10 @@ function bullets(lines) {
   return el('ul', {}, lines.map(function (line) {
     return el('li', {}, line.split('**').map(function (part, i) { return i % 2 ? el('strong', {}, part) : part; }));
   }));
+}
+
+function skillList(groups) {
+  return el('div', { class: 'skills' }, groups.map(function (item) { return el('div', {}, el('h3', {}, item.group), el('p', {}, item.names.join(', '))); }));
 }
 
 function courseList(courses) {
@@ -268,14 +273,14 @@ function populateTimeline(type, page, heading) {
   if (!container) return;
 
   const entries = siteConfig.timeline.filter(function (entry) { return entry.type === type; });
-  const small = !entries.some(function (entry) { return entry.points; });
+  const small = !entries.some(function (entry) { return entry.points || entry.groups; });
   const deeds = el('div', { class: small ? 'stack small' : 'stack' });
   container.append(el('section', {}, el('h2', { class: 'group' }, heading), deeds));
   entries.forEach(function (entry, i) {
     const id = type + '-' + (i + 1);
     const place = [entry.organization, entry.location].filter(Boolean).join(' · ');
     deeds.append(card(id, entry.role, entry.points ? [place, entry.date] : [],
-      { text: entry.points ? [logo(entry), bullets(entry.points)] : place ? [logo(entry), el('p', {}, place), el('p', { class: 'muted' }, entry.date)] : [], tags: entry.tags, courses: entry.courses }));
+      { text: entry.groups ? [skillList(entry.groups)] : entry.points ? [logo(entry), bullets(entry.points)] : place ? [logo(entry), el('p', {}, place), el('p', { class: 'muted' }, entry.date)] : [], tags: entry.tags, courses: entry.courses }));
   });
   fitCards(deeds, small ? 4 : 3);
 }
