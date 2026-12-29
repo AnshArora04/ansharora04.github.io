@@ -244,6 +244,7 @@ const siteConfig = {
       type: "certification",
       role: "Securities Industry Essentials (SIE)",
       organization: "FINRA",
+      logo: "img/logos/finra.svg",
       date: "Passed"
     },
     {
