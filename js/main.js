@@ -154,10 +154,13 @@ function chips(tags) {
 }
 
 // **Two stars** around words make them bold.
+// Words between **two stars** become bold.
+function rich(text) {
+  return text.split('**').map(function (part, i) { return i % 2 ? el('strong', {}, part) : part; });
+}
+
 function bullets(lines) {
-  return el('ul', {}, lines.map(function (line) {
-    return el('li', {}, line.split('**').map(function (part, i) { return i % 2 ? el('strong', {}, part) : part; }));
-  }));
+  return el('ul', {}, lines.map(function (line) { return el('li', {}, rich(line)); }));
 }
 
 function skillList(groups) {
@@ -256,7 +259,7 @@ function populateProjects() {
     const downloads = (project.downloads || []).map(function (item) {
       return el('a', { class: 'button', href: item.file, download: '' }, item.label);
     });
-    container.append(card(id, project.title, [project.date], { text: [logo(project), el('p', {}, project.description)], tags: project.tags, buttons: links.concat(downloads) }));
+    container.append(card(id, project.title, [project.date], { text: [logo(project), el('p', {}, rich(project.description))], tags: project.tags, buttons: links.concat(downloads) }));
   });
   fitCards(container);
 }

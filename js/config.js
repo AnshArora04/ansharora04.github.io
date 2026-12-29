@@ -72,14 +72,14 @@ const siteConfig = {
       logoDark: "img/logos/aim-dark.svg",
       logoName: "AIM",
       date: "Apr 2026 – Present",
-      description: "A research platform I build and run on my own. It pulls equities, fundamentals, SEC filings, institutional positioning, FX, rates, commodities and macro data from 20 sources into PostgreSQL: more than 110 tables and about 112M rows, refreshed by roughly 75 scheduled jobs. The public part is a typed Python library that returns research-ready series, such as Treasury curves fitted with bootstrapping, monotone convex and Nelson-Siegel-Svensson methods.",
+      description: "A research platform **I build and run on my own**. It pulls equities, fundamentals, SEC filings, institutional positioning, FX, rates, commodities and macro data from **20 sources** into PostgreSQL: **more than 110 tables and about 112M rows**, refreshed by roughly 75 scheduled jobs. The public part is a **typed Python library** that returns research-ready series, such as Treasury curves fitted with bootstrapping, monotone convex and Nelson-Siegel-Svensson methods.",
       tags: ["Python", "PostgreSQL", "asyncio", "Pydantic", "Polars", "pytest", "SEC EDGAR", "Yield Curves"],
       links: [{ label: "View project", url: "https://github.com/AnshArora04/arora_data" }]
     },
     {
       title: "U.S. Public Pensions and the Rise of Alternatives",
       date: "Mar 2026 – Present",
-      description: "A Python replication of the headline results in “The Rise of Alternatives” (Begenau, Liang and Siriwardane, Review of Financial Studies, 2026). It matches the paper’s sample of 3,128 system-years, over which alternatives grew from 9% of assets in 2001 to 30% in 2021. The interactive dashboard lets you explore the cleaned Public Plans Database panel by pension system, consultant and state. It tracks alternatives as a share of risky assets only, which went from 13% to 39%.",
+      description: "A Python **replication of the headline results** in “The Rise of Alternatives” (Begenau, Liang and Siriwardane, Review of Financial Studies, 2026). It matches the paper’s sample of 3,128 system-years, over which **alternatives grew from 9% of assets in 2001 to 30% in 2021**. The **interactive dashboard** lets you explore the cleaned Public Plans Database panel by pension system, consultant and state. It tracks alternatives as a share of risky assets only, which went from 13% to 39%.",
       tags: ["Python", "pandas", "statsmodels", "linearmodels", "FastAPI", "Panel Regression", "Asset Allocation"],
       links: [
         { label: "Open dashboard", url: "pension-dashboard/" },
@@ -89,7 +89,7 @@ const siteConfig = {
     {
       title: "County Crime Rates in Ohio (Undergrad thesis)",
       date: "Oct 2023 – Dec 2023",
-      description: "My undergraduate thesis at Ohio State, titled “Data Driven Justice: Exploring Ohio’s Crime Trends Through Census Analysis”. It asks which local characteristics go with violent and property crime across Ohio’s 88 counties. I joined county crime counts from the FBI and the state’s incident-reporting system to census, education and earnings data, giving 48 candidate variables. The regressions were chosen by running stepwise BIC selection on 10,000 random training samples, and the random forests were tuned over a grid of 180 models. The 16-page paper compares which variables each method relies on for each type of crime.",
+      description: "My undergraduate thesis at Ohio State, titled “Data Driven Justice: Exploring Ohio’s Crime Trends Through Census Analysis”. It asks which local characteristics go with violent and property crime across **Ohio’s 88 counties**. I joined county crime counts from the FBI and the state’s incident-reporting system to census, education and earnings data, giving **48 candidate variables**. The regressions were chosen by running stepwise BIC selection on **10,000 random training samples**, and the random forests were tuned over a **grid of 180 models**. The 16-page paper compares which variables each method relies on for each type of crime.",
       tags: ["R", "tidyverse", "ranger", "H2O", "Random Forest", "Stepwise Regression", "Grid Search", "Census Data"],
       downloads: [
         { label: "Download paper (PDF)", file: "files/ohio-county-crime/ohio-county-crime-paper.pdf" },
@@ -99,7 +99,7 @@ const siteConfig = {
     {
       title: "Real Estate Fund Analysis and Forecast",
       date: "Sep 2022 – Nov 2022",
-      description: "An investment memo on an actively managed real estate income fund, written while I was at Ohio State. It covers the fund’s strategy, fees, turnover and holdings, and compares its performance with the Dow Jones U.S. Select REIT Index through changes in the federal funds rate. I forecast six months of prices for the fund and the index in R, using an ARIMA model and an adapted Black-Scholes model. Both pointed down, and the memo recommended passing on the investment.",
+      description: "An investment memo on an actively managed real estate income fund, written while I was at Ohio State. It covers the fund’s strategy, fees, turnover and holdings, and compares its performance with the Dow Jones U.S. Select REIT Index through changes in the federal funds rate. I **forecast six months of prices** for the fund and the index in R, using an ARIMA model and an adapted Black-Scholes model. Both pointed down, and the memo **recommended passing on the investment**.",
       tags: ["R", "ARIMA", "Black-Scholes", "Time Series", "REITs", "Fund Analysis"]
     }
   ],
@@ -108,7 +108,7 @@ const siteConfig = {
   // type "work" and "skill" go on Experience; "education" and "certification" on Education
   // optional courses: [{ group, names }] adds a "Relevant courses" button that opens the list
   // groups: [{ group, names }] on a skill card lists the names under small headings
-  // points: **two stars** around words make them bold
+  // points, and descriptions of projects: **two stars** around words make them bold
   // optional logo: an image at the top of the card; logoDark replaces it in the dark theme
   timeline: [
     {

@@ -180,7 +180,7 @@ main { flex: 1; min-width: 0; padding: 28px max(16px, 2.5vw) 40px; display: flex
 [data-theme="dark"] .on-white img { padding: 6px 10px; border-radius: 8px; background: #fff; }
 .pad ul { padding-left: 18px; list-style: disc; }
 .pad li + li { margin-top: .4em; }
-.pad li strong { font-weight: 700; }
+.pad strong { font-weight: 700; }
 .pad li::marker { color: var(--ink-muted); }
 .skills { display: grid; gap: .85em; padding-top: 6px; }
 .skills h3 { margin: 0 0 .1em; font-size: 1em; font-weight: 700; }
