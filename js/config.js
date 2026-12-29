@@ -31,7 +31,7 @@ const siteConfig = {
     {},
     { title: "Factor Investing", note: "2026–now", group: "experience", houses: 5, link: "experience.html#work-1" },
     { title: "Interests", note: "Free parking", corner: true, link: "interests.html" },
-    { title: "Real Estate Fund", note: "2022", group: "projects", link: "projects.html#project-4" },
+    {},
     {},
     { title: "Ohio Crime Rates", note: "2023", group: "projects", link: "projects.html#project-3" },
     {},
@@ -95,12 +95,6 @@ const siteConfig = {
         { label: "Download paper (PDF)", file: "files/ohio-county-crime/ohio-county-crime-paper.pdf" },
         { label: "Download supporting files (ZIP)", file: "files/ohio-county-crime/ohio-county-crime-supporting-files.zip" }
       ]
-    },
-    {
-      title: "Real Estate Fund Analysis and Forecast",
-      date: "Sep 2022 – Nov 2022",
-      description: "An investment memo on an actively managed real estate income fund, written while I was at Ohio State. It covers the fund’s strategy, fees, turnover and holdings, and compares its performance with the Dow Jones U.S. Select REIT Index through changes in the federal funds rate. I **forecast six months of prices** for the fund and the index in R, using an ARIMA model and an adapted Black-Scholes model. Both pointed down, and the memo **recommended passing on the investment**.",
-      tags: ["R", "ARIMA", "Black-Scholes", "Time Series", "REITs", "Fund Analysis"]
     }
   ],
 
