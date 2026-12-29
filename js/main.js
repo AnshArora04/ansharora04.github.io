@@ -237,17 +237,17 @@ function populateProjects() {
     const downloads = (project.downloads || []).map(function (item) {
       return el('a', { class: 'button', href: item.file, download: '' }, item.label);
     });
-    container.append(card(id, project.title, [project.date], { text: el('p', {}, project.description), tags: project.tags, buttons: links.concat(downloads) }));
+    container.append(card(id, project.title, [project.date], { text: [logo(project), el('p', {}, project.description)], tags: project.tags, buttons: links.concat(downloads) }));
     return menuItem(id, project.title);
   });
   fitCards(container);
   document.getElementById('side').append(el('ul', {}, items));
 }
 
-// The logo repeats the organization's name, so screen readers skip it.
+// Most logos repeat a name on the card, so screen readers skip them; logoName is for one that does not.
 function logo(entry) {
   if (!entry.logo) return null;
-  return el('div', { class: entry.logoDark ? 'logo' : 'logo on-white' }, [entry.logo, entry.logoDark || entry.logo].map(function (src) { return el('img', { src: src, alt: '' }); }));
+  return el('div', { class: entry.logoDark ? 'logo' : 'logo on-white' }, [entry.logo, entry.logoDark || entry.logo].map(function (src) { return el('img', { src: src, alt: entry.logoName || '' }); }));
 }
 
 // The entries of one type, on the given page, under a heading if there is one.

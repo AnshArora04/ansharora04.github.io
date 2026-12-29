@@ -68,6 +68,9 @@ const siteConfig = {
   projects: [
     {
       title: "Multi-Asset Market Data Platform",
+      logo: "img/logos/aim.svg",
+      logoDark: "img/logos/aim-dark.svg",
+      logoName: "AIM",
       date: "Apr 2026 – Present",
       description: "A research platform I build and run on my own. It pulls equities, fundamentals, SEC filings, institutional positioning, FX, rates, commodities and macro data from 20 sources into PostgreSQL: more than 110 tables and about 112M rows, refreshed by roughly 75 scheduled jobs. The public part is a typed Python library that returns research-ready series, such as Treasury curves fitted with bootstrapping, monotone convex and Nelson-Siegel-Svensson methods.",
       tags: ["Python", "PostgreSQL", "asyncio", "Pydantic", "Polars", "pytest", "SEC EDGAR", "Yield Curves"],
