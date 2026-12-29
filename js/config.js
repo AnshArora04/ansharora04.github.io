@@ -39,7 +39,7 @@ const siteConfig = {
     { title: "Pension Dashboard", note: "Live", group: "projects", link: "pension-dashboard/" },
     {},
     { title: "Market Data", note: "2026–now", group: "projects", link: "projects.html#project-1" },
-    { title: "AI Value Chain", note: "Blog post", link: "blog/AI-Value-Chain-Brief/", phone: false },
+    {},
     { title: "Blog", note: "Go to", corner: true, link: "blog.html" },
     {},
     { title: "LinkedIn", link: "https://www.linkedin.com/in/ansh-aroraa/" },
@@ -356,13 +356,7 @@ const siteConfig = {
   ],
 
   // ---- Writing / Blog posts -----------------------
-  writing: [
-    {
-      title: "The AI Value Chain: A Chokepoint Briefing",
-      date: "June 2026",
-      excerpt: "From lithospheric extraction to inference — the 20 links of the AI value chain and where the real chokepoints sit.",
-      link: "blog/AI-Value-Chain-Brief/"
-    }
-  ]
+  // Empty for now. A post is { title: "", date: "", excerpt: "", link: "" }.
+  writing: []
 
 };
