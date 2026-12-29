@@ -262,22 +262,42 @@ const siteConfig = {
     {
       type: "skill",
       role: "Programming",
-      tags: ["Python", "pandas", "NumPy", "Polars", "SciPy", "scikit-learn", "matplotlib", "R", "tidyverse", "ggplot2", "SQL", "SAS", "MATLAB", "Git"]
+      tags: ["Python", "R", "SAS", "MATLAB", "Git", "pandas", "NumPy", "Polars", "SciPy", "scikit-learn", "matplotlib", "Cufflinks", "FastAPI", "Celery"]
+    },
+    {
+      type: "skill",
+      role: "R packages",
+      tags: ["tidyverse", "ggplot2", "dplyr", "tidyr", "lubridate", "broom", "GGally", "caret", "randomForest", "ranger", "H2O", "MASS", "alr4", "quantmod", "R Markdown"]
+    },
+    {
+      type: "skill",
+      role: "Databases and data tools",
+      tags: ["SQL", "PostgreSQL", "Supabase", "MySQL", "Redis", "Microsoft Access", "Tableau", "Jupyter"]
+    },
+    {
+      type: "skill",
+      role: "AI tools",
+      tags: ["Claude Code", "Claude Platform", "OpenAI Codex", "OpenAI API Platform", "Custom agent skills"]
     },
     {
       type: "skill",
       role: "Investment platforms",
-      tags: ["Bloomberg", "Capital IQ", "FactSet", "MSCI RiskMetrics"]
+      tags: ["Bloomberg", "Capital IQ", "FactSet", "MSCI RiskMetrics", "Arcana", "Albourne", "AlternativeSoft", "Bipsync"]
     },
     {
       type: "skill",
-      role: "Analysis and AI tools",
-      tags: ["Tableau", "Jupyter", "Claude Code", "OpenAI Codex"]
+      role: "Quantitative methods",
+      tags: ["Financial modeling", "Statistical modeling", "Regression", "Monte Carlo simulation", "Valuation", "Data visualization"]
     },
     {
       type: "skill",
       role: "Business tools",
       tags: ["Excel", "PowerPoint", "Word", "Outlook", "Google Workspace", "HTML"]
+    },
+    {
+      type: "skill",
+      role: "Languages",
+      tags: ["Hindi (native)", "French (intermediate)"]
     }
   ],
 
