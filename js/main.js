@@ -226,10 +226,10 @@ function populateAbout() {
   if (!container) return;
 
   siteConfig.about.forEach(function (tile) {
-    const classes = ['tile', tile.size, tile.blue ? 'blue' : groupOf(tile.link)].filter(Boolean).join(' ');
+    const classes = ['tile', tile.size || (tile.title.length < 9 ? 'short' : null), tile.blue ? 'blue' : groupOf(tile.link)].filter(Boolean).join(' ');
     const node = el(tile.link ? 'a' : 'div', tile.link ? { class: classes, href: tile.link } : { class: classes },
       el('p', {}, tile.label),
-      el('h2', tile.number ? { class: 'number' } : {}, tile.number || tile.title),
+      el('h2', {}, tile.title),
       el('p', {}, tile.note));
     if (tile.art) node.insertAdjacentHTML('beforeend', '<svg class="art" aria-hidden="true"><use href="img/icons.svg#' + tile.art + '"/></svg>');
     container.append(node);
