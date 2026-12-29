@@ -3,64 +3,60 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Ansh Arora — Investment Risk Analyst, Quantitative Finance, University of Toronto">
-  <title>Ansh Arorα</title>
-
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-
-  <!-- Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
-  <!-- Styles -->
+  <meta name="description" content="Ansh Arora — Analyst, Capital Markets &amp; Factor Investing, CPP Investments">
+  <title>Ansh Arora</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
 </head>
 <body>
 
-  <main class="hero-wrapper">
+  <nav class="top" aria-label="Main">
+    <a class="logo" href="index.html" aria-label="Ansh Arora, home">
+      <svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22"/><path d="M30 70 68 32M40 32h28v28"/></svg>
+      <span class="name">Ansh Arora</span>
+    </a>
+    <i></i>
+    <a href="about.html" aria-label="About"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#about"/></svg><span class="text">About</span></a>
+    <a href="projects.html" aria-label="Projects"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#projects"/></svg><span class="text">Projects</span></a>
+    <a href="experience.html" aria-label="Experience"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#experience"/></svg><span class="text">Experience</span></a>
+    <a href="education.html" aria-label="Education"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#education"/></svg><span class="text">Education</span></a>
+    <a href="interests.html" aria-label="Interests"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#interests"/></svg><span class="text">Interests</span></a>
+    <a href="travel.html" aria-label="Travel"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#travel"/></svg><span class="text">Travel</span></a>
+    <a href="blog.html" aria-label="Blog"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#blog"/></svg><span class="text">Blog</span></a>
+    <span class="space"></span>
+    <button type="button" id="theme" title="Theme" hidden><svg class="icon" aria-hidden="true"><use href="img/icons.svg#theme"/></svg><span class="text">Theme</span></button>
+    <a class="only-icon" href="https://www.linkedin.com/in/ansh-aroraa/" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#linkedin"/></svg></a>
+    <a class="only-icon" href="https://github.com/AnshArora04" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#github"/></svg></a>
+    <a class="only-icon" href="mailto:ansh.aro@outlook.com" aria-label="Email" title="Email"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#email"/></svg></a>
+  </nav>
 
-    <h1 class="hero-name fade-in">Ansh Aror<span class="greek-alpha">α</span></h1>
-
-    <p class="hero-tagline fade-in">
-      Math &nbsp;·&nbsp; Investing &nbsp;·&nbsp; Learning
-    </p>
-
-    <hr class="hero-divider fade-in">
-
-    <nav class="landing-nav fade-in">
-      <a href="about.html" class="btn">
-        <span class="btn-label">About Me</span>
-        <span class="btn-desc">Background &amp; interests</span>
-      </a>
-      <a href="projects.html" class="btn">
-        <span class="btn-label">Projects &amp; Research</span>
-        <span class="btn-desc">Past work and ongoing projects</span>
-      </a>
-      <a href="experience.html" class="btn">
-        <span class="btn-label">Experience</span>
-        <span class="btn-desc">Roles &amp; academic history</span>
-      </a>
-      <a href="blog.html" class="btn">
-        <span class="btn-label">Blog</span>
-        <span class="btn-desc">Market commentary &amp; other interests</span>
-      </a>
-    </nav>
-
-    <div class="social-icons fade-in">
-      <a href="https://www.linkedin.com/in/ansh-aroraa/" class="icon-btn" aria-label="LinkedIn" target="_blank" rel="noopener">
-        <i class="fab fa-linkedin-in"></i>
-      </a>
-      <a href="https://github.com/AnshArora04" class="icon-btn" aria-label="GitHub" target="_blank" rel="noopener">
-        <i class="fab fa-github"></i>
-      </a>
-      <a href="mailto:ansh.aro@outlook.com" class="icon-btn" aria-label="Email">
-        <i class="fas fa-envelope"></i>
-      </a>
+  <main class="table" id="table">
+    <h1 class="hide">Ansh Arora</h1>
+    <div class="scene">
+      <div class="board">
+        <div class="ground"></div>
+        <!-- The spaces are filled by main.js from the board list in config.js; board.js adds the pieces and dice -->
+        <div class="face" id="board">
+          <div class="middle" aria-hidden="true">
+            <div class="title">
+              <span class="line"><i></i><span>nsh</span></span>
+              <span class="line"><i></i><span>rora</span></span>
+            </div>
+          </div>
+        </div>
+        <div class="pieces" aria-hidden="true"></div>
+      </div>
     </div>
-
+    <div class="controls">
+      <button type="button" class="roll">Roll again</button>
+      <button type="button" class="reset" hidden>Reset view</button>
+      <span class="hint" aria-hidden="true">Drag to look around</span>
+    </div>
   </main>
 
+  <script src="js/config.js"></script>
+  <script src="js/board.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travel — Ansh Arora</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+
+  <nav class="top" aria-label="Main">
+    <a class="logo" href="index.html" aria-label="Ansh Arora, home">
+      <svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22"/><path d="M30 70 68 32M40 32h28v28"/></svg>
+      <span class="name">Ansh Arora</span>
+    </a>
+    <i></i>
+    <a href="about.html" aria-label="About"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#about"/></svg><span class="text">About</span></a>
+    <a href="projects.html" aria-label="Projects"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#projects"/></svg><span class="text">Projects</span></a>
+    <a href="experience.html" aria-label="Experience"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#experience"/></svg><span class="text">Experience</span></a>
+    <a href="education.html" aria-label="Education"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#education"/></svg><span class="text">Education</span></a>
+    <a href="interests.html" aria-label="Interests"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#interests"/></svg><span class="text">Interests</span></a>
+    <a href="travel.html" aria-label="Travel" aria-current="page"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#travel"/></svg><span class="text">Travel</span></a>
+    <a href="blog.html" aria-label="Blog"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#blog"/></svg><span class="text">Blog</span></a>
+    <span class="space"></span>
+    <button type="button" id="theme" title="Theme" hidden><svg class="icon" aria-hidden="true"><use href="img/icons.svg#theme"/></svg><span class="text">Theme</span></button>
+    <a class="only-icon" href="https://www.linkedin.com/in/ansh-aroraa/" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#linkedin"/></svg></a>
+    <a class="only-icon" href="https://github.com/AnshArora04" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#github"/></svg></a>
+    <a class="only-icon" href="mailto:ansh.aro@outlook.com" aria-label="Email" title="Email"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#email"/></svg></a>
+  </nav>
+
+  <div class="body">
+    <!-- Filled by main.js from config.js -->
+    <aside class="side" id="side" aria-label="Countries"></aside>
+    <main>
+      <div>
+        <p class="above"><a href="index.html">Board</a> / Travel</p>
+        <h1>Travel</h1>
+        <p class="sub">Countries and places I’ve visited</p>
+      </div>
+      <!-- Drawn by globe.js from the travel list in config.js -->
+      <section class="globe" id="globe" aria-label="Globe">
+        <canvas aria-hidden="true"></canvas>
+        <ul class="places" aria-label="Places"></ul>
+        <div class="about" aria-live="polite"><h2></h2><p></p></div>
+        <div class="tools">
+          <a class="back" href="#travel">Whole globe</a>
+          <button type="button" class="out" aria-label="Zoom out">−</button>
+          <button type="button" class="in" aria-label="Zoom in">+</button>
+        </div>
+        <span class="tip" hidden></span>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/lib/d3-array.min.js"></script>
+  <script src="js/lib/d3-geo.min.js"></script>
+  <script src="js/lib/topojson-client.min.js"></script>
+  <script src="js/lib/world.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/globe.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
