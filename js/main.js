@@ -13,6 +13,9 @@ document.addEventListener('DOMContentLoaded', function () {
   populatePath();
 
   markCurrent();
+  // Going back or reloading, the browser returns to where the visitor was.
+  const visit = performance.getEntriesByType('navigation')[0];
+  if (!location.hash && (!visit || visit.type === 'navigate')) land();
   window.addEventListener('hashchange', markCurrent);
 });
 
@@ -377,6 +380,11 @@ function populatePath() {
     home();
     roll.disabled = false;
   });
+}
+
+// Opens a page just below its top bar, which is one scroll up. The board stays as it is.
+function land() {
+  scrollTo(0, document.querySelector('.body') ? document.querySelector('.top').offsetHeight : 0);
 }
 
 // A link to a card, such as a space on the board, scrolls to it and marks it.

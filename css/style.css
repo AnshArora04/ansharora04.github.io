@@ -183,6 +183,8 @@ main { flex: 1; min-width: 0; padding: 28px max(16px, 2.5vw) 40px; display: flex
 .turn { background: none; cursor: pointer; }
 
 /* --- Board (landing page) --- */
+/* Pages open scrolled past the top bar (land() in main.js), so even a short one is that much taller than the window. */
+body:has(> .body) { min-height: calc(100vh + 60px); }
 body:has(.table) { height: 100vh; height: 100svh; min-height: 420px; }
 .table { --slab: #1c3cb8; position: relative; display: block; min-height: 0; padding: 0; overflow: clip; background: var(--table); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
 [data-theme="dark"] .table { --slab: #101f5e; }
