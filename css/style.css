@@ -174,6 +174,10 @@ main { flex: 1; min-width: 0; padding: 28px max(16px, 2.5vw) 40px; display: flex
 .pad > .logo { flex: 1 0 40px; min-height: 0; max-height: var(--logo, 80px); margin-bottom: 4px; }
 .small .pad > .logo { flex: none; height: 52px; margin-bottom: 10px; }
 .logo img { display: block; max-width: min(230px, 88%); height: 100%; margin: 0 auto; object-fit: contain; }
+.logo img[src$="dashboard.png"] { height: auto; max-height: 100%; border: 1px solid var(--frame); border-radius: 6px; }
+@media (min-width: 641px) {
+  #projects-container .logo { flex-basis: 78px; }
+}
 .small .logo img { width: min(150px, 88%); }
 .logo img:last-child, [data-theme="dark"] .logo img:first-child { display: none; }
 [data-theme="dark"] .logo img:last-child { display: block; }
