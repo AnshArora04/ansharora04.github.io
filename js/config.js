@@ -221,18 +221,23 @@ const siteConfig = {
       type: "certification",
       role: "CFA Program, Level I",
       organization: "CFA Institute",
+      logo: "img/logos/cfa-institute.svg",
       date: "Passed Oct 2024"
     },
     {
       type: "certification",
       role: "Exam P: Probability",
       organization: "Society of Actuaries",
+      logo: "img/logos/soa.png",
+      logoDark: "img/logos/soa-dark.png",
       date: "Passed May 2024"
     },
     {
       type: "certification",
       role: "Exam FM: Financial Mathematics",
       organization: "Society of Actuaries",
+      logo: "img/logos/soa.png",
+      logoDark: "img/logos/soa-dark.png",
       date: "Passed Feb 2024"
     },
     {
