@@ -277,12 +277,11 @@ a.square:hover { background: var(--accent-tint); }
 .places li { position: absolute; top: 0; left: 0; width: 0; height: 0; }
 .places li::before { content: ""; position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; border: 2px solid #fff; border-radius: 50%; background: var(--brand); box-shadow: 0 0 0 1px var(--brand); pointer-events: auto; }
 .places span, .tip { position: absolute; padding: 3px 9px; border-radius: 999px; background: #0f1729; color: #fff; font-size: 12px; font-weight: 600; white-space: nowrap; }
-.places [data-side="right"] span { left: 11px; transform: translateY(-50%); }
-.places [data-side="left"] span { right: 11px; transform: translateY(-50%); }
-.places [data-side="above"] span { bottom: 11px; transform: translateX(-50%); }
-.places :is([data-side="below"], [data-side="none"]) span { top: 11px; transform: translateX(-50%); }
-.places [data-side="none"]:not(:hover) span { visibility: hidden; }
-.places [data-side="none"]:hover { z-index: 1; }
+.places span { top: 11px; transform: translateX(-50%); }
+.places .led::after { content: ""; position: absolute; top: -.75px; width: var(--length); height: 1.5px; background: #0f1729; transform-origin: 0 50%; transform: rotate(var(--angle)) translateX(6px); }
+.places .led span { z-index: 1; }
+.places .crowded:not(:hover) span { visibility: hidden; }
+.places .crowded:hover { z-index: 1; }
 .tip { top: 0; left: 0; pointer-events: none; }
 .inner { display: none; padding: 2px 10px 8px 22px; font-size: 13px; color: var(--ink-muted); }
 .item[aria-current] + .inner { display: block; }

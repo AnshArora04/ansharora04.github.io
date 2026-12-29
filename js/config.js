@@ -287,9 +287,72 @@ const siteConfig = {
 
   // ---- Travel --------------------------------------
   // A country listed here is white on the globe. at: latitude, longitude, as Google Maps copies them.
+  // with: anything the map draws separately that belongs to the country.
   travel: [
-    { country: "Canada", places: [{ name: "Toronto", at: [43.65, -79.38] }] },
-    { country: "United States", places: [{ name: "Columbus", at: [39.96, -83.00] }] }
+    {
+      country: "Canada",
+      places: [
+        { name: "Toronto", at: [43.65, -79.38] },
+        { name: "Vancouver", at: [49.28, -123.12] },
+        { name: "Montreal", at: [45.50, -73.57] },
+        { name: "Niagara Falls", at: [43.09, -79.08] }
+      ]
+    },
+    {
+      country: "United States",
+      with: ["Puerto Rico"],
+      places: [
+        { name: "Columbus", at: [39.96, -83.00] },
+        { name: "Cleveland", at: [41.50, -81.69] },
+        { name: "Cincinnati", at: [39.10, -84.51] },
+        { name: "Chicago", at: [41.88, -87.63] },
+        { name: "Wisconsin Dells", at: [43.63, -89.77] },
+        { name: "Bloomington, MN", at: [44.84, -93.30] },
+        { name: "Washington, DC", at: [38.91, -77.04] },
+        { name: "Orlando", at: [28.54, -81.38] },
+        { name: "Miami", at: [25.76, -80.19] },
+        { name: "Key West", at: [24.56, -81.78] },
+        { name: "San Juan, Puerto Rico", at: [18.47, -66.11] },
+        { name: "Dallas", at: [32.78, -96.80] },
+        { name: "Los Angeles", at: [34.05, -118.24] },
+        { name: "Santa Barbara", at: [34.42, -119.70] },
+        { name: "San Francisco", at: [37.77, -122.42] },
+        { name: "Sacramento", at: [38.58, -121.49] }
+      ]
+    },
+    {
+      country: "India",
+      places: [
+        { name: "Delhi", at: [28.61, 77.21] },
+        { name: "Jalandhar", at: [31.33, 75.58] }
+      ]
+    },
+    {
+      country: "Italy",
+      places: [
+        { name: "Milan", at: [45.46, 9.19] },
+        { name: "Pisa", at: [43.72, 10.40] },
+        { name: "Florence", at: [43.77, 11.26] },
+        { name: "Rome", at: [41.90, 12.50] },
+        { name: "Naples", at: [40.85, 14.27] },
+        { name: "Salerno", at: [40.68, 14.77] },
+        { name: "Palermo", at: [38.12, 13.36] },
+        { name: "Messina", at: [38.19, 15.55] }
+      ]
+    },
+    {
+      country: "Mexico",
+      places: [
+        { name: "Cancún", at: [21.16, -86.85] },
+        { name: "Playa del Carmen", at: [20.63, -87.08] }
+      ]
+    },
+    {
+      country: "Brazil",
+      places: [
+        { name: "Rio de Janeiro", at: [-22.91, -43.17] }
+      ]
+    }
   ],
 
   // ---- Writing / Blog posts -----------------------

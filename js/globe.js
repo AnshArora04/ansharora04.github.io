@@ -22,7 +22,13 @@ function createGlobe(panel, trips) {
   const visited = trips.map(function (trip) {
     const found = shapes.find(function (country) { return country.name === trip.country; });
     if (!found) console.warn('Travel: no country called "' + trip.country + '" on the map. The names are in js/lib/world.js.');
-    return found ? Object.assign(found, { places: trip.places || [] }) : null;
+    if (!found) return null;
+    const extra = shapes.filter(function (country) { return (trip.with || []).includes(country.name); });
+    extra.forEach(function (country) { country.owner = found; });
+    return Object.assign(found, {
+      places: trip.places || [],
+      extra: { fill: extra.flatMap(function (country) { return country.fill; }), edge: extra.flatMap(function (country) { return country.edge; }) }
+    });
   });
   const shown = visited.filter(Boolean);
   const borders = partsOf(topojson.mesh(worldMap, worldMap.objects.countries));
@@ -168,7 +174,7 @@ function createGlobe(panel, trips) {
     shown.forEach(function (country) {
       context.globalAlpha = country === current ? 1 : 1 - .72 * view.dim;
       context.beginPath();
-      path(inView(outlineOf(country).fill));
+      path(inView(outlineOf(country).fill.concat(country.extra.fill)));
       context.fill();
       const spot = spotOf(country.middle);
       if (spot && country.reach * radius * view.zoom < 5) {
@@ -182,7 +188,7 @@ function createGlobe(panel, trips) {
     context.globalAlpha = 1;
     context.globalCompositeOperation = 'destination-out';
     context.lineWidth = 1.4;
-    shown.forEach(function (country) { context.beginPath(); path(inView(outlineOf(country).edge)); context.stroke(); });
+    shown.forEach(function (country) { context.beginPath(); path(inView(outlineOf(country).edge.concat(country.extra.edge))); context.stroke(); });
     if (detailed && detailed.regions) {
       context.globalAlpha = .5 * view.dim;
       context.lineWidth = 1;
@@ -231,24 +237,54 @@ function createGlobe(panel, trips) {
     });
   }
 
-  // Puts each name on the first free side of its dot. A name with no room shows on hover.
+  // Puts each name on the first free side of its dot, or else further out with a line to the dot.
+  // A name with no room at all shows on hover.
   function arrangePlaces() {
-    const taken = [[0, 0, panel.querySelector('.about').offsetWidth + 20, 76]];
-    const items = [...labels.children].filter(function (item) { return !item.hidden; })
-      .map(function (item) { return { item: item, spot: spotOf(item.point) }; });
-    items.forEach(function (entry) { taken.push([entry.spot[0] - 7, entry.spot[1] - 7, entry.spot[0] + 7, entry.spot[1] + 7]); });
-    items.forEach(function (entry) {
-      const w = entry.item.firstChild.offsetWidth, h = entry.item.firstChild.offsetHeight, x = entry.spot[0], y = entry.spot[1];
-      const sides = {
-        right: [x + 11, y - h / 2], left: [x - 11 - w, y - h / 2], above: [x - w / 2, y - 11 - h], below: [x - w / 2, y + 11]
-      };
-      const side = Object.keys(sides).find(function (name) {
-        const box = [sides[name][0], sides[name][1], sides[name][0] + w, sides[name][1] + h];
-        return box[0] > 4 && box[1] > 4 && box[2] < width - 4 && box[3] < height - 4 &&
-          !taken.some(function (other) { return box[0] < other[2] && box[2] > other[0] && box[1] < other[3] && box[3] > other[1]; });
-      });
-      entry.item.dataset.side = side || 'none';
-      if (side) taken.push([sides[side][0], sides[side][1], sides[side][0] + w, sides[side][1] + h]);
+    const about = panel.querySelector('.about'), tools = panel.querySelector('.tools');
+    const taken = [[0, 0, about.offsetLeft + about.offsetWidth + 8, about.offsetTop + about.offsetHeight + 8],
+      [tools.offsetLeft - 8, tools.offsetTop - 8, width, height]];
+    const free = function (box) {
+      return box[0] > 4 && box[1] > 4 && box[2] < width - 4 && box[3] < height - 4 &&
+        !taken.some(function (other) { return box[0] < other[2] && box[2] > other[0] && box[1] < other[3] && box[3] > other[1]; });
+    };
+    const around = function (x, y, gap) { return [x - gap, y - gap, x + gap, y + gap]; };
+    const entries = [...labels.children].map(function (item) {
+      const spot = spotOf(item.point) || [-99, -99], label = item.firstChild;
+      item.className = 'crowded';
+      label.style.cssText = '';
+      return { item: item, x: spot[0], y: spot[1], w: label.offsetWidth, h: label.offsetHeight };
+    }).filter(function (entry) { return entry.x > 0 && entry.y > 0 && entry.x < width && entry.y < height; });
+    entries.forEach(function (entry) { taken.push(around(entry.x, entry.y, 7)); });
+
+    const put = function (entry, left, top) {
+      taken.push([left, top, left + entry.w, top + entry.h]);
+      entry.item.className = '';
+      entry.item.firstChild.style.cssText = 'transform:none;left:' + (left - entry.x) + 'px;top:' + (top - entry.y) + 'px';
+    };
+    const crowded = entries.filter(function (entry) {
+      const x = entry.x, y = entry.y, w = entry.w, h = entry.h;
+      const side = [[x + 11, y - h / 2], [x - 11 - w, y - h / 2], [x - w / 2, y - 11 - h], [x - w / 2, y + 11]]
+        .find(function (corner) { return free([corner[0], corner[1], corner[0] + w, corner[1] + h]); });
+      if (side) put(entry, side[0], side[1]);
+      return !side;
+    });
+
+    crowded.forEach(function (entry) {
+      for (let length = 20; length <= 110; length += 6) {
+        for (let i = 0; i < 24; i++) {
+          const angle = i * Math.PI / 12, across = Math.cos(angle), down = Math.sin(angle);
+          const x = entry.x + across * length, y = entry.y + down * length;
+          const left = x - entry.w * (1 - across) / 2, top = y - entry.h * (1 - down) / 2;
+          const line = d3.range(10, length, 3).map(function (far) { return around(entry.x + across * far, entry.y + down * far, 1.5); });
+          if (!free([left - 3, top - 3, left + entry.w + 3, top + entry.h + 3]) || !line.every(free)) continue;
+          taken.push(...line);
+          put(entry, left, top);
+          entry.item.className = 'led';
+          entry.item.style.setProperty('--length', length - 5 + 'px');
+          entry.item.style.setProperty('--angle', angle + 'rad');
+          return;
+        }
+      }
     });
   }
 
@@ -308,12 +344,13 @@ function createGlobe(panel, trips) {
   function countryAt(x, y) {
     if (Math.hypot(x - width / 2, y - height / 2) > radius * view.zoom) return null;
     const point = projection.invert([x, y]);
-    return shown.find(function (country) {
+    const found = shown.find(function (country) {
       const spot = spotOf(country.middle);
       return spot && country.reach * radius * view.zoom < 12 && Math.hypot(spot[0] - x, spot[1] - y) < 12;
     }) || shapes.find(function (country) {
       return d3.geoDistance(point, country.middle) <= country.reach && d3.geoContains(country.shape, point);
-    }) || null;
+    });
+    return found ? found.owner || found : null;
   }
 
   function hover(event) {
