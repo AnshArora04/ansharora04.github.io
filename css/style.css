@@ -353,25 +353,19 @@ iframe { color-scheme: light; }
 }
 
 /* --- Size --- */
-/* The whole site at 75%, as with the browser's own zoom. Phones and tablets keep full size. */
+/* On computers, everything below the top bar at 85%, as with the browser's own zoom. The board fits itself to the window. */
 @media (min-width: 641px) and (pointer: fine) {
-  :root { --scale: .75; zoom: var(--scale); height: 100%; }
-  /* Percentages, because browsers disagree on what vh means inside a zoom. */
-  body { min-height: 100%; }
-  body:has(.table) { height: 100%; }
-  /* The board fits itself to the window, so only its buttons shrink. */
-  .table { zoom: calc(1 / var(--scale)); }
-  .controls { zoom: var(--scale); }
+  .body, .gate, .controls { zoom: .85; }
 }
 
 /* --- Small screens --- */
-@media (max-width: 840px), (max-width: 1120px) and (pointer: coarse) {
+@media (max-width: 1120px) {
   .top .text { display: none; }
 }
 @media (max-width: 720px) {
   .top > .logo:not(:only-of-type) .name { display: none; }
 }
-@media (max-width: 750px), (max-width: 1000px) and (pointer: coarse) {
+@media (max-width: 850px), (max-width: 1000px) and (pointer: coarse) {
   .path { grid-template-columns: repeat(4, 1fr); }
   .tiles:not(.even) { grid-template-columns: repeat(2, 1fr); grid-auto-rows: minmax(150px, auto); }
 }
