@@ -35,7 +35,7 @@ const siteConfig = {
     {},
     { title: "Ohio Crime Rates", note: "2023", group: "projects", link: "projects.html#project-3" },
     {},
-    { title: "Public Pensions", note: "2026–now", group: "projects", link: "projects.html#project-2" },
+    { title: "Public Pensions", note: "2026", group: "projects", link: "projects.html#project-2" },
     { title: "Pension Dashboard", note: "Live", group: "projects", link: "pension-dashboard/" },
     {},
     { title: "Market Data", note: "2026–now", group: "projects", link: "projects.html#project-1" },
@@ -78,7 +78,7 @@ const siteConfig = {
     },
     {
       title: "U.S. Public Pensions and the Rise of Alternatives",
-      date: "Mar 2026 – Present",
+      date: "Mar 2026 – May 2026",
       description: "A Python **replication of the headline results** in “The Rise of Alternatives” (Begenau, Liang and Siriwardane, Review of Financial Studies, 2026). It matches the paper’s sample of 3,128 system-years, over which **alternatives grew from 9% of assets in 2001 to 30% in 2021**. The **interactive dashboard** lets you explore the cleaned Public Plans Database panel by pension system, consultant and state. It tracks alternatives as a share of risky assets only, which went from 13% to 39%.",
       tags: ["Python", "pandas", "statsmodels", "linearmodels", "FastAPI", "Panel Regression", "Asset Allocation"],
       links: [
