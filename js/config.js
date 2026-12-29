@@ -58,7 +58,7 @@ const siteConfig = {
     { label: "Hello, I’m Ansh", title: "I research hedge funds at CPP Investments in\u00a0Toronto.", size: "large", art: "city", link: "experience.html" },
     { label: "Building", title: "AIM, my own market data and research platform", size: "wide", blue: true, art: "curves", link: "projects.html#project-1" },
     { label: "Reading", title: "Fundamentals of Data Engineering", note: "Joe Reis and Matt Housley", art: "book" },
-    { label: "Studying", title: "Machine learning", art: "network" },
+    { label: "Planning", title: "Where to travel next", art: "plane", link: "travel.html" },
     { label: "Making", title: "Pizza", note: "From American to Neapolitan", art: "pizza", link: "interests.html#interest-2" },
     { label: "Training", title: "Lifting", art: "dumbbell", link: "interests.html#interest-5" },
     { label: "Listening to", title: "Brew Markets and Acquired", size: "wide", art: "headphones", link: "interests.html#interest-6" }
