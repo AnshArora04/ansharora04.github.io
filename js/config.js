@@ -133,7 +133,7 @@ const siteConfig = {
       date: "Jul 2025 – Jun 2026",
       points: [
         "Monitored risk across a global real-assets portfolio, attributing volatility, VaR, beta and active risk by theme, geography, sector and factor.",
-        "Reviewed infrastructure and real estate transactions and **challenged their assumptions in committee**.",
+        "Reviewed infrastructure and real estate transactions and **prepared portfolio impact analysis** on how new investments changed allocations within the broader real assets portfolio.",
         "**Built scenario tools** that put infrastructure and real estate opportunities through the same factor shocks.",
         "Helped improve private-asset risk models by adding geographic, sector and leverage-driven exposures."
       ]
