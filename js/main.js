@@ -72,7 +72,7 @@ function card(id, title, lines, content) {
 
 // Cards keep the shape of a real title deed, so the text has to fit the card: as many next to each other as can show all
 // of it, in the largest size that does. Where even one card is too narrow, the tags move to its back.
-function fitCards(stack) {
+function fitCards(stack, most) {
   const cards = [...stack.children].map(function (node) {
     const [front, back] = node.querySelectorAll('.pad');
     return { front: front, back: back, tags: node.querySelector('.chips'), over: node.querySelector('.front .turn'), courses: node.querySelector('.courses') };
@@ -116,10 +116,10 @@ function fitCards(stack) {
     });
     const fronts = cards.map(function (item) { return item.front; });
     const largest = small ? 14 : 15.5;
-    let columns = Math.max(1, Math.min(4, Math.floor((stack.clientWidth + gap) / ((small ? 150 : 290) + gap)))), fits;
+    let columns = Math.max(1, Math.min(most || 4, Math.floor((stack.clientWidth + gap) / ((small ? 150 : 290) + gap)))), fits;
     do {
       stack.style.setProperty('--columns', columns);
-      fits = grow(stack, fronts, largest, 13);
+      fits = grow(stack, fronts, largest, small ? 12 : 13);
     } while (!fits && --columns);
     if (!fits) {
       cards.forEach(function (item) {
@@ -270,15 +270,14 @@ function populateTimeline(type, page, heading) {
   const entries = siteConfig.timeline.filter(function (entry) { return entry.type === type; });
   const small = !entries.some(function (entry) { return entry.points; });
   const deeds = el('div', { class: small ? 'stack small' : 'stack' });
-  if (heading) container.append(el('h2', { class: 'group' }, heading));
-  container.append(deeds);
+  container.append(el('section', {}, el('h2', { class: 'group' }, heading), deeds));
   entries.forEach(function (entry, i) {
     const id = type + '-' + (i + 1);
     const place = [entry.organization, entry.location].filter(Boolean).join(' · ');
     deeds.append(card(id, entry.role, entry.points ? [place, entry.date] : [],
       { text: entry.points ? [logo(entry), bullets(entry.points)] : place ? [logo(entry), el('p', {}, place), el('p', { class: 'muted' }, entry.date)] : [], tags: entry.tags, courses: entry.courses }));
   });
-  fitCards(deeds);
+  fitCards(deeds, small ? 4 : 3);
 }
 
 function populateInterests() {
