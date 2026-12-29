@@ -55,7 +55,7 @@ const siteConfig = {
   // ---- About Me tiles ------------------------------
   // size: "large" is two by two, "wide" is two across. link, blue and art (a drawing in img/icons.svg) are optional.
   about: [
-    { label: "Hello, I’m Ansh", title: "I research hedge funds at CPP Investments in Toronto.", size: "large", art: "city", link: "experience.html" },
+    { label: "Hello, I’m Ansh", title: "I research hedge funds at CPP Investments in\u00a0Toronto.", size: "large", art: "city", link: "experience.html" },
     { label: "Building", title: "AIM, my own market data and research platform", size: "wide", blue: true, art: "curves", link: "projects.html#project-1" },
     { label: "Reading", title: "Fundamentals of Data Engineering", note: "Joe Reis and Matt Housley", art: "book" },
     { label: "Studying", title: "Machine learning", art: "network" },
