@@ -95,7 +95,18 @@ function fitCards(stack) {
     item.over.hidden = !turns;
     item.front.lastChild.hidden = !turns && item.front.lastChild.childElementCount === 1;
   };
+  // Text starts at the same height on every card: logos take the height of the lowest one.
+  const align = function () {
+    const lowest = function (nodes, property) {
+      return Math.min(...nodes.map(function (node) { return parseFloat(getComputedStyle(node)[property]); }));
+    };
+    const logos = [...stack.querySelectorAll('.logo')];
+    if (small) stack.style.setProperty('--start', lowest(cards.map(function (item) { return item.front.firstElementChild; }), 'marginTop') + 'px');
+    else if (logos.length) stack.style.setProperty('--logo', lowest(logos, 'height') + 'px');
+  };
   const fit = function () {
+    stack.style.removeProperty('--start');
+    stack.style.removeProperty('--logo');
     cards.forEach(function (item) {
       if (item.tags) item.front.insertBefore(item.tags, item.front.lastChild);
       offer(item, item.courses);
@@ -115,6 +126,7 @@ function fitCards(stack) {
       });
       grow(stack, fronts, largest, 12);
     }
+    align();
     cards.forEach(function (item) {
       if (item.courses) item.courses.classList.remove('long');
       if (!grow(item.back, [item.back], 14, 11.5) && item.courses) {
@@ -272,7 +284,7 @@ function populateInterests() {
 
   siteConfig.interests.forEach(function (interest, i) {
     const id = 'interest-' + (i + 1);
-    container.append(el('section', { class: 'tile', id: id }, el('h2', {}, interest.title), interest.description ? el('p', {}, interest.description) : null));
+    container.append(el('section', { class: 'tile', id: id }, el('h2', {}, interest.title), el('p', {}, interest.description)));
   });
 }
 
