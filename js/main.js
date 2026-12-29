@@ -278,7 +278,7 @@ function populateTimeline(type, page, heading) {
     const id = type + '-' + (i + 1);
     const place = [entry.organization, entry.location].filter(Boolean).join(' · ');
     deeds.append(card(id, entry.role, entry.points ? [place, entry.date] : [],
-      { text: entry.points ? [logo(entry), bullets(entry.points)] : place ? [logo(entry), el('p', {}, place), el('p', { class: 'muted' }, entry.date)] : [], tags: entry.tags, courses: entry.courses }));
+      { text: entry.points ? [logo(entry), bullets(entry.points)] : place ? [logo(entry), el('p', {}, place), el('p', {}, el('strong', {}, entry.date))] : [], tags: entry.tags, courses: entry.courses }));
   });
   fitCards(deeds, small ? 4 : 3);
 }
