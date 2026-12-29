@@ -137,8 +137,11 @@ function chips(tags) {
   return tags ? el('div', { class: 'chips' }, tags.map(function (tag) { return el('span', { class: 'chip' }, tag); })) : null;
 }
 
+// **Two stars** around words make them bold.
 function bullets(lines) {
-  return el('ul', {}, lines.map(function (line) { return el('li', {}, line); }));
+  return el('ul', {}, lines.map(function (line) {
+    return el('li', {}, line.split('**').map(function (part, i) { return i % 2 ? el('strong', {}, part) : part; }));
+  }));
 }
 
 function courseList(courses) {

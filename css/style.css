@@ -171,6 +171,7 @@ main { flex: 1; min-width: 0; padding: 28px max(16px, 2.5vw) 40px; display: flex
 [data-theme="dark"] .on-white img { padding: 6px 10px; border-radius: 8px; background: #fff; }
 .pad ul { padding-left: 18px; list-style: disc; }
 .pad li + li { margin-top: .4em; }
+.pad li strong { font-weight: 700; }
 .pad li::marker { color: var(--ink-muted); }
 .courses { display: grid; align-content: start; gap: .55em; line-height: 1.35; }
 .pad > .courses.long { flex: 1; min-height: 0; overflow-y: auto; -webkit-mask-image: linear-gradient(#000 calc(100% - 26px), transparent); mask-image: linear-gradient(#000 calc(100% - 26px), transparent); padding-bottom: 20px; }

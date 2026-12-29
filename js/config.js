@@ -107,6 +107,7 @@ const siteConfig = {
   // ---- Experience and Education pages ---------------
   // type "work" and "skill" go on Experience; "education" and "certification" on Education
   // optional courses: [{ group, names }] adds a "Relevant courses" button that opens the list
+  // points: **two stars** around words make them bold
   // optional logo: an image at the top of the card; logoDark replaces it in the dark theme
   timeline: [
     {
@@ -117,10 +118,10 @@ const siteConfig = {
       location: "Toronto, ON",
       date: "Jul 2026 – Present",
       points: [
-        "Underwrite hedge fund allocations across equity long/short, macro, systematic and credit strategies, and assess how each fits the wider portfolio.",
+        "**Underwrite hedge fund allocations** across equity long/short, macro, systematic and credit strategies, and assess how each fits the wider portfolio.",
         "Separate manager alpha from equity, momentum, credit, rates and custom factor exposures, and test how it holds up across market regimes.",
         "Write and present the quantitative sections of investment committee memos.",
-        "Built a Python framework that projects portfolio exposures and capital needs over five years."
+        "**Built a Python framework** that projects portfolio exposures and capital needs over five years."
       ]
     },
     {
@@ -132,8 +133,8 @@ const siteConfig = {
       date: "Jul 2025 – Jun 2026",
       points: [
         "Monitored risk across a global real-assets portfolio, attributing volatility, VaR, beta and active risk by theme, geography, sector and factor.",
-        "Reviewed infrastructure and real estate transactions and challenged their assumptions in committee.",
-        "Built scenario tools that put infrastructure and real estate opportunities through the same factor shocks.",
+        "Reviewed infrastructure and real estate transactions and **challenged their assumptions in committee**.",
+        "**Built scenario tools** that put infrastructure and real estate opportunities through the same factor shocks.",
         "Helped improve private-asset risk models by adding geographic, sector and leverage-driven exposures."
       ]
     },
@@ -145,8 +146,8 @@ const siteConfig = {
       location: "Toronto, ON",
       date: "Jan 2025 – Mar 2025",
       points: [
-        "Constructed growth, inflation, real-rate and risk-premium factor-mimicking portfolios from 14 public and private asset classes, using 20 years of data.",
-        "Built a portfolio model combining inverse-volatility and mean-variance weights, including private assets.",
+        "Constructed growth, inflation, real-rate and risk-premium **factor-mimicking portfolios from 14 public and private asset classes**, using 20 years of data.",
+        "**Built a portfolio model** combining inverse-volatility and mean-variance weights, including private assets.",
         "Backtested traditional, beta and factor rebalancing in Python for portfolios that hold private assets.",
         "Validated an interest rate swap pricer using interpolated SOFR rates."
       ]
@@ -159,10 +160,10 @@ const siteConfig = {
       location: "Toronto, ON",
       date: "Sep 2024 – Jun 2025",
       points: [
-        "Led the Consumer Discretionary sector: analyzed financial statements, built valuation models and presented to buy-side professionals.",
-        "Pitched a stock that was approved and added to the fund’s portfolio.",
+        "**Led the Consumer Discretionary sector**: analyzed financial statements, built valuation models and presented to buy-side professionals.",
+        "**Pitched a stock that was approved and added to the fund’s portfolio**.",
         "Updated financial models and drafted commentary for quarterly portfolio reviews.",
-        "One of 21 analysts selected from 80 applicants."
+        "**One of 21 analysts selected from 80 applicants**."
       ]
     },
     {
@@ -173,8 +174,8 @@ const siteConfig = {
       location: "Toronto, ON",
       date: "Sep 2024 – Jun 2025",
       points: [
-        "Ran statistics tutorials for 35 MBA students in Quantitative Reasoning for Management (RSM5801).",
-        "Taught R to 79 students in Big Data and Marketing Analytics (RSM456) and guided their case studies."
+        "Ran statistics tutorials for **35 MBA students** in Quantitative Reasoning for Management (RSM5801).",
+        "Taught R to **79 students** in Big Data and Marketing Analytics (RSM456) and guided their case studies."
       ]
     },
     {
@@ -185,8 +186,8 @@ const siteConfig = {
       location: "Toronto, ON",
       date: "Sep 2024 – Jun 2025",
       points: [
-        "MFRM Student Director and Student Representative.",
-        "MFRM Director of the Rotman Asset Management Association.",
+        "**MFRM Student Director and Student Representative**.",
+        "**MFRM Director of the Rotman Asset Management Association**.",
         "Ran a simulated hedge fund portfolio with options strategies in a derivatives course.",
         "Completed Training the Street’s workshop on building a company financial model."
       ],
@@ -204,8 +205,8 @@ const siteConfig = {
       location: "Columbus, OH",
       date: "Aug 2021 – Dec 2023",
       points: [
-        "Completed the four-year degree in two years.",
-        "Minor in Statistics. Graduated magna cum laude, with the Provost Scholarship and Dean’s List.",
+        "Completed the **four-year degree in two years**.",
+        "Minor in Statistics. Graduated **magna cum laude**, with the **Provost Scholarship** and **Dean’s List**.",
         "Coursework in statistical modeling, regression, machine learning, databases, financial mathematics, derivatives and interest theory.",
         "Member of the Big Data and Analytics Association and student investment clubs."
       ],
