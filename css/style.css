@@ -109,7 +109,7 @@ ul { list-style: none; }
 .projects { --band: var(--band-3); --on-band: var(--on-band-3); }
 .plain { --band: var(--accent-tint); --on-band: var(--ink); }
 
-/* --- Side menu: the spaces down one side of the board ---
+/* --- Menu of countries: the spaces down one side of the board ---
    Frames like this one are a border, not padding, so that the spaces inside follow their rounded corners. */
 .body { display: flex; flex: 1; min-height: 0; background: var(--table) fixed; }
 .side { width: 264px; flex: none; padding: 28px 0 28px 20px; }
@@ -117,11 +117,8 @@ ul { list-style: none; }
 .side > ul > li { background: var(--surface); }
 .item { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 46px; padding: 8px 12px 8px 24px; font-size: 13px; font-weight: 600; line-height: 1.35; overflow: hidden; }
 .item::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 12px; background: var(--band); }
-.item small { flex: none; font-size: 12px; color: var(--ink-muted); }
 .item:hover, .item[aria-current] { background: var(--accent-tint); }
 .item:focus-visible { outline-offset: -3px; }
-.side .group { padding: 0 4px 8px; font-size: 13px; font-weight: 700; color: var(--ink); }
-.side ul + .group { margin-top: 20px; }
 
 /* --- Main column --- */
 main { flex: 1; min-width: 0; padding: 28px max(16px, 2.5vw) 40px; display: flex; flex-direction: column; gap: 24px; }
@@ -380,14 +377,13 @@ iframe { color-scheme: light; }
   .title { --name: 172px; }
   h1 { font-size: 38px; }
   .stack { justify-content: center; }
-  .side { width: auto; padding: 16px 16px 0; }
+  .side { order: 1; width: auto; padding: 0; }
   .side > ul { grid-template-columns: 1fr 1fr; }
   .side > ul > li, .side > ul > li > .item { height: 100%; }
   .side > ul > li:last-child:nth-child(odd) { grid-column: span 2; }
   .even { grid-template-columns: 1fr 1fr; }
   .body:has(.globe) { gap: 24px; padding: 28px 16px 40px; }
   .body:has(.globe) > main { display: contents; }
-  .body:has(.globe) > .side { order: 1; padding: 0; }
   .body:has(.globe) .path { order: 2; margin: 0; }
   .globe { flex: none; height: 62svh; min-height: 400px; }
   .top { padding: 0 8px; gap: 0; }

@@ -1,4 +1,4 @@
-// Builds the cards and the side menu of a page from config.js.
+// Builds the cards and the menu of countries from config.js.
 document.addEventListener('DOMContentLoaded', function () {
   populateBoard();
   populateAbout();
@@ -145,10 +145,6 @@ function courseList(courses) {
   return el('div', { class: 'courses' }, courses.map(function (course) { return el('div', {}, el('h3', {}, course.group), bullets(course.names)); }));
 }
 
-function menuItem(id, title, note) {
-  return el('li', {}, el('a', { class: 'item ' + (groupOf(id) || 'plain'), href: '#' + id }, el('span', {}, title), note ? el('small', {}, note) : null));
-}
-
 function populateBoard() {
   const board = document.getElementById('board');
   if (!board) return;
@@ -229,7 +225,7 @@ function populateProjects() {
   const container = document.getElementById('projects-container');
   if (!container) return;
 
-  const items = siteConfig.projects.map(function (project, i) {
+  siteConfig.projects.forEach(function (project, i) {
     const id = 'project-' + (i + 1);
     const links = (project.links || []).map(function (item) {
       return el('a', { class: 'button', href: item.url, target: '_blank', rel: 'noopener' }, item.label);
@@ -238,10 +234,8 @@ function populateProjects() {
       return el('a', { class: 'button', href: item.file, download: '' }, item.label);
     });
     container.append(card(id, project.title, [project.date], { text: [logo(project), el('p', {}, project.description)], tags: project.tags, buttons: links.concat(downloads) }));
-    return menuItem(id, project.title);
   });
   fitCards(container);
-  document.getElementById('side').append(el('ul', {}, items));
 }
 
 // Most logos repeat a name on the card, so screen readers skip them; logoName is for one that does not.
@@ -260,27 +254,23 @@ function populateTimeline(type, page, heading) {
   const deeds = el('div', { class: small ? 'stack small' : 'stack' });
   if (heading) container.append(el('h2', { class: 'group' }, heading));
   container.append(deeds);
-  const items = entries.map(function (entry, i) {
+  entries.forEach(function (entry, i) {
     const id = type + '-' + (i + 1);
     const place = [entry.organization, entry.location].filter(Boolean).join(' · ');
     deeds.append(card(id, entry.role, entry.points ? [place, entry.date] : [],
       { text: entry.points ? [logo(entry), bullets(entry.points)] : place ? [logo(entry), el('p', {}, place), el('p', { class: 'muted' }, entry.date)] : [], tags: entry.tags, courses: entry.courses }));
-    return menuItem(id, entry.role);
   });
   fitCards(deeds);
-  document.getElementById('side').append(...(heading ? [el('p', { class: 'group' }, heading)] : []), el('ul', {}, items));
 }
 
 function populateInterests() {
   const container = document.getElementById('interests-container');
   if (!container) return;
 
-  const items = siteConfig.interests.map(function (interest, i) {
+  siteConfig.interests.forEach(function (interest, i) {
     const id = 'interest-' + (i + 1);
     container.append(el('section', { class: 'tile', id: id }, el('h2', {}, interest.title), interest.description ? el('p', {}, interest.description) : null));
-    return menuItem(id, interest.title);
   });
-  document.getElementById('side').append(el('ul', {}, items));
 }
 
 function populateTravel() {
@@ -288,7 +278,7 @@ function populateTravel() {
   if (!container) return;
 
   const items = siteConfig.travel.map(function (trip, i) {
-    const item = menuItem('country-' + (i + 1), trip.country);
+    const item = el('li', {}, el('a', { class: 'item plain', href: '#country-' + (i + 1) }, el('span', {}, trip.country)));
     if (trip.places.length) item.append(el('ul', { class: 'inner' }, trip.places.map(function (place) { return el('li', {}, place.name); })));
     return item;
   });
@@ -302,16 +292,14 @@ function populateWriting() {
 
   document.querySelector('.coming-soon').hidden = true;
 
-  const items = siteConfig.writing.map(function (post, i) {
+  siteConfig.writing.forEach(function (post, i) {
     const id = 'post-' + (i + 1);
     container.append(card(id, post.title, [post.date], {
       text: el('p', {}, post.excerpt),
       buttons: [el('a', { class: 'button', href: post.link, 'aria-label': 'Read ' + post.title }, 'Read')]
     }));
-    return menuItem(id, post.title);
   });
   fitCards(container);
-  document.getElementById('side').append(el('ul', {}, items));
 }
 
 // The pages as a strip of the board, in the order they come after GO, with a die that moves the piece along it.
@@ -376,16 +364,15 @@ function populatePath() {
   });
 }
 
+// A link to a card, such as a space on the board, scrolls to it and marks it.
 // The cards arrive after the browser looked for the #hash, so the first scroll happens here.
 function markCurrent() {
+  document.querySelectorAll('.card, .tile').forEach(function (node) {
+    const here = Boolean(node.id) && location.hash === '#' + node.id;
+    node.classList.toggle('chosen', here);
+    if (here) node.scrollIntoView();
+  });
   document.querySelectorAll('.side .item').forEach(function (item) {
-    const here = item.hash === location.hash, target = document.getElementById(item.hash.slice(1));
-    if (target) target.classList.toggle('chosen', here);
-    if (here) {
-      item.setAttribute('aria-current', 'location');
-      if (target) target.scrollIntoView();
-    } else {
-      item.removeAttribute('aria-current');
-    }
+    if (item.hash === location.hash) item.setAttribute('aria-current', 'location'); else item.removeAttribute('aria-current');
   });
 }
