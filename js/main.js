@@ -74,12 +74,19 @@ function fitCards(stack) {
     const [front, back] = node.querySelectorAll('.pad');
     return { front: front, back: back, tags: node.querySelector('.chips'), over: node.querySelector('.front .turn'), courses: node.querySelector('.courses') };
   });
+  const bands = [...stack.querySelectorAll('.front header')];
+  // Every band is as tall as the one with the most text.
+  const level = function () {
+    stack.style.removeProperty('--band-height');
+    stack.style.setProperty('--band-height', Math.max(...bands.map(function (band) { return band.offsetHeight; })) + 'px');
+  };
   const full = function (pad) { return pad.scrollHeight > pad.clientHeight + 1; };
   const small = stack.classList.contains('small'), gap = small ? 14 : 20;
   // The largest of the sizes at which every text fits, or the smallest one.
   const grow = function (node, pads, from, to) {
     for (let size = from; size >= to; size -= .5) {
       node.style.setProperty('--text', size + 'px');
+      if (node === stack) level();
       if (!pads.some(full)) return true;
     }
     return false;
