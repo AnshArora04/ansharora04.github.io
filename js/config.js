@@ -152,7 +152,7 @@ const siteConfig = {
       type: "work",
       role: "Equity Research Analyst",
       organization: "Rotman Student Investment Fund",
-      logo: "img/logos/rotman.svg",
+      logo: "img/logos/rsif.png",
       location: "Toronto, ON",
       date: "Sep 2024 – Jun 2025",
       points: [
