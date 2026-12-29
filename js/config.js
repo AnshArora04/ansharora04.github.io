@@ -107,7 +107,6 @@ const siteConfig = {
   // ---- Experience and Education pages ---------------
   // type "work" and "skill" go on Experience; "education" and "certification" on Education
   // optional courses: [{ group, names }] adds a "Relevant courses" button that opens the list
-  // groups: [{ group, names }] on a skill card lists the names under small headings
   // points, and descriptions of projects: **two stars** around words make them bold
   // optional logo: an image at the top of the card; logoDark replaces it in the dark theme
   timeline: [
@@ -260,27 +259,41 @@ const siteConfig = {
       logo: "img/logos/finra.svg",
       date: "Passed"
     },
-    // Skill cards: groups of names, most important first.
+    // Skill cards, most important first.
     {
       type: "skill",
-      role: "Investing & Quant",
-      groups: [
-        { group: "Investing", names: ["Due diligence", "valuation", "financial modeling", "portfolio construction"] },
-        { group: "Risk", names: ["Factor attribution", "Value at Risk", "scenario analysis", "backtesting"] },
-        { group: "Quantitative methods", names: ["Regression", "time series", "machine learning", "Monte Carlo simulation", "optimization", "option pricing"] },
-        { group: "Platforms", names: ["Bloomberg", "Capital IQ", "FactSet", "MSCI RiskMetrics", "Arcana", "Albourne", "AlternativeSoft", "Bipsync"] }
-      ]
+      role: "Investing",
+      tags: ["Due diligence", "Portfolio construction", "Factor attribution", "Valuation", "Financial modeling", "Scenario analysis"]
     },
     {
       type: "skill",
-      role: "Technology",
-      groups: [
-        { group: "Python", names: ["pandas", "NumPy", "Polars", "SciPy", "scikit-learn", "statsmodels", "matplotlib"] },
-        { group: "R and statistics", names: ["tidyverse", "ggplot2", "caret", "randomForest", "H2O", "quantmod", "SAS", "MATLAB"] },
-        { group: "Data and engineering", names: ["SQL", "PostgreSQL", "MySQL", "Supabase", "FastAPI", "Git", "HTML"] },
-        { group: "AI", names: ["Claude Code", "Claude Platform", "OpenAI Codex", "OpenAI API Platform", "custom agent skills"] },
-        { group: "Business", names: ["Excel", "PowerPoint", "Tableau", "Word"] }
-      ]
+      role: "Math and statistics",
+      tags: ["Probability", "Regression", "Time series", "Machine learning", "Linear algebra", "Monte Carlo simulation"]
+    },
+    {
+      type: "skill",
+      role: "Investment platforms",
+      tags: ["Bloomberg", "Capital IQ", "MSCI RiskMetrics", "Arcana", "Albourne", "AlternativeSoft", "Bipsync"]
+    },
+    {
+      type: "skill",
+      role: "Programming languages",
+      tags: ["Python", "R", "SQL", "SAS", "MATLAB"]
+    },
+    {
+      type: "skill",
+      role: "Databases and engineering",
+      tags: ["PostgreSQL", "Supabase", "MySQL", "Data pipelines", "FastAPI"]
+    },
+    {
+      type: "skill",
+      role: "AI tools",
+      tags: ["Claude Code", "OpenAI Codex", "Custom agent skills"]
+    },
+    {
+      type: "skill",
+      role: "Business tools",
+      tags: ["Excel", "PowerPoint", "Tableau", "Word"]
     }
   ],
 
