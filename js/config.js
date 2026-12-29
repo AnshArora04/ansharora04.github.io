@@ -262,23 +262,33 @@ const siteConfig = {
     // Skill cards, most important first.
     {
       type: "skill",
-      role: "Programming",
-      tags: ["Python", "R", "SAS", "MATLAB", "Git", "pandas", "NumPy", "Polars", "SciPy", "scikit-learn", "matplotlib", "Cufflinks", "FastAPI", "Celery"]
+      role: "Investing and risk",
+      tags: ["Due diligence", "Valuation", "Factor attribution", "Portfolio construction", "Value at Risk", "Scenario analysis", "Backtesting", "Financial modeling"]
     },
     {
       type: "skill",
       role: "Quantitative methods",
-      tags: ["Financial modeling", "Statistical modeling", "Regression", "Monte Carlo simulation", "Valuation", "Data visualization"]
+      tags: ["Regression", "Panel data", "Time series", "Machine learning", "Monte Carlo simulation", "Portfolio optimization", "Option pricing", "Yield curve fitting"]
     },
     {
       type: "skill",
-      role: "Investment platforms",
-      tags: ["Bloomberg", "Capital IQ", "FactSet", "MSCI RiskMetrics", "Arcana", "Albourne", "AlternativeSoft", "Bipsync"]
+      role: "Python",
+      tags: ["pandas", "NumPy", "Polars", "SciPy", "scikit-learn", "statsmodels", "linearmodels", "matplotlib", "Cufflinks", "asyncio", "Pydantic", "pytest", "Jupyter"]
     },
     {
       type: "skill",
-      role: "Databases and data tools",
-      tags: ["SQL", "PostgreSQL", "Supabase", "MySQL", "Redis", "Microsoft Access", "Tableau", "Jupyter"]
+      role: "Investment data and platforms",
+      tags: ["Bloomberg", "Capital IQ", "FactSet", "MSCI RiskMetrics", "Arcana", "Albourne", "AlternativeSoft", "Bipsync", "SEC EDGAR"]
+    },
+    {
+      type: "skill",
+      role: "R and statistical software",
+      tags: ["tidyverse", "ggplot2", "dplyr", "tidyr", "lubridate", "broom", "GGally", "caret", "randomForest", "ranger", "H2O", "MASS", "alr4", "quantmod", "R Markdown", "SAS", "MATLAB"]
+    },
+    {
+      type: "skill",
+      role: "Databases and engineering",
+      tags: ["SQL", "PostgreSQL", "Supabase", "MySQL", "Redis", "Microsoft Access", "Data pipelines", "FastAPI", "Celery", "Git", "HTML"]
     },
     {
       type: "skill",
@@ -287,13 +297,8 @@ const siteConfig = {
     },
     {
       type: "skill",
-      role: "R packages",
-      tags: ["tidyverse", "ggplot2", "dplyr", "tidyr", "lubridate", "broom", "GGally", "caret", "randomForest", "ranger", "H2O", "MASS", "alr4", "quantmod", "R Markdown"]
-    },
-    {
-      type: "skill",
       role: "Business tools",
-      tags: ["Excel", "PowerPoint", "Word", "Outlook", "Google Workspace", "HTML"]
+      tags: ["Excel", "Tableau", "PowerPoint", "Word", "Outlook", "Google Workspace"]
     }
   ],
 
