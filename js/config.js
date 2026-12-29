@@ -104,6 +104,7 @@ const siteConfig = {
   // ---- Experience and Education pages ---------------
   // type "work" and "skill" go on Experience; "education" and "certification" on Education
   // optional courses: [{ group, names }] adds a "Relevant courses" button that opens the list
+  // optional logo: an image above the organization on a certification card; logoDark replaces it in the dark theme
   timeline: [
     {
       type: "work",

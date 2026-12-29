@@ -237,6 +237,12 @@ function populateProjects() {
   document.getElementById('side').append(el('ul', {}, items));
 }
 
+// The logo repeats the organization's name, so screen readers skip it.
+function logo(entry) {
+  if (!entry.logo) return null;
+  return el('div', { class: entry.logoDark ? 'logo' : 'logo on-white' }, [entry.logo, entry.logoDark || entry.logo].map(function (src) { return el('img', { src: src, alt: '' }); }));
+}
+
 // The entries of one type, on the given page, under a heading if there is one.
 function populateTimeline(type, page, heading) {
   const container = document.getElementById(page + '-container');
@@ -251,7 +257,7 @@ function populateTimeline(type, page, heading) {
     const id = type + '-' + (i + 1);
     const place = [entry.organization, entry.location].filter(Boolean).join(' · ');
     deeds.append(card(id, entry.role, entry.points ? [place, entry.date] : [],
-      { text: entry.points ? bullets(entry.points) : place ? [el('p', {}, place), el('p', { class: 'muted' }, entry.date)] : [], tags: entry.tags, courses: entry.courses }));
+      { text: entry.points ? bullets(entry.points) : place ? [logo(entry), el('p', {}, place), el('p', { class: 'muted' }, entry.date)] : [], tags: entry.tags, courses: entry.courses }));
     return menuItem(id, entry.role);
   });
   fitCards(deeds);
