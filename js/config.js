@@ -272,7 +272,12 @@ const siteConfig = {
     {
       type: "skill",
       role: "Analysis and AI tools",
-      tags: ["Excel", "Tableau", "Jupyter", "Claude Code", "OpenAI Codex"]
+      tags: ["Tableau", "Jupyter", "Claude Code", "OpenAI Codex"]
+    },
+    {
+      type: "skill",
+      role: "Business tools",
+      tags: ["Excel", "PowerPoint", "Word", "Outlook", "Google Workspace", "HTML"]
     }
   ],
 
