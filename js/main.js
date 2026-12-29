@@ -347,7 +347,7 @@ function populatePath() {
     const from = piece.getBoundingClientRect();
     here = (here + 1) % spaces.length;
     spaces[here].append(piece);
-    const to = piece.getBoundingClientRect(), x = from.left - to.left, y = from.top - to.top;
+    const to = piece.getBoundingClientRect(), scale = to.width / piece.offsetWidth, x = (from.left - to.left) / scale, y = (from.top - to.top) / scale;
     return piece.animate([{ translate: x + 'px ' + y + 'px' }, { translate: x / 2 + 'px ' + (Math.min(y, 0) - 26) + 'px' }, { translate: '0 0' }], { duration: 240, easing: 'ease-in-out' }).finished;
   };
   home();

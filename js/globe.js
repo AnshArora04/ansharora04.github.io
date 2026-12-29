@@ -353,13 +353,20 @@ function createGlobe(panel, trips) {
     return found ? found.owner || found : null;
   }
 
+  // The site is shown at a reduced size, so the pointer is measured against the canvas itself.
+  function pointAt(event) {
+    const area = canvas.getBoundingClientRect(), scale = area.width / canvas.offsetWidth;
+    return [(event.clientX - area.left) / scale, (event.clientY - area.top) / scale];
+  }
+
   function hover(event) {
-    const country = countryAt(event.offsetX, event.offsetY);
+    const at = pointAt(event);
+    const country = countryAt(at[0], at[1]);
     canvas.style.cursor = country && country.places && country !== current ? 'pointer' : 'grab';
     tip.hidden = !country || country === current;
     if (tip.hidden) return;
     tip.textContent = country.name;
-    tip.style.transform = 'translate(' + clamp(event.offsetX + 14, 4, width - tip.offsetWidth - 4) + 'px,' + clamp(event.offsetY + 16, 4, height - tip.offsetHeight - 4) + 'px)';
+    tip.style.transform = 'translate(' + clamp(at[0] + 14, 4, width - tip.offsetWidth - 4) + 'px,' + clamp(at[1] + 16, 4, height - tip.offsetHeight - 4) + 'px)';
   }
 
   let travelled = 0;
@@ -368,12 +375,12 @@ function createGlobe(panel, trips) {
     if (event.button) return;
     canvas.setPointerCapture(event.pointerId);
     if (!fingers.size) travelled = 0;
-    fingers.set(event.pointerId, [event.offsetX, event.offsetY]);
+    fingers.set(event.pointerId, pointAt(event));
   });
   canvas.addEventListener('pointermove', function (event) {
     const last = fingers.get(event.pointerId);
     if (!last) return hover(event);
-    const x = event.offsetX, y = event.offsetY;
+    const at = pointAt(event), x = at[0], y = at[1];
     travelled += Math.hypot(x - last[0], y - last[1]);
     const other = [...fingers].find(function (entry) { return entry[0] !== event.pointerId; });
     fingers.set(event.pointerId, [x, y]);
@@ -396,7 +403,7 @@ function createGlobe(panel, trips) {
     canvas.style.cursor = 'grab';
     if (travelled >= 5) return settle();
     if (event.type !== 'pointerup') return;
-    const country = countryAt(event.offsetX, event.offsetY);
+    const country = countryAt(...pointAt(event));
     const place = visited.indexOf(country);
     if (country && place >= 0) {
       if (country === current) open(true); else location.hash = 'country-' + (place + 1);

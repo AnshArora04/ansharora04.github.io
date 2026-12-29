@@ -267,7 +267,7 @@ function createScene(table) {
   // Dragging turns the board, or moves it when zoomed in. A drag that starts on a space does not open it.
   const fingers = new Map();
   let travelled = 0;
-  const placeOf = function (event) { const area = table.getBoundingClientRect(); return [event.clientX - area.left, event.clientY - area.top]; };
+  const placeOf = function (event) { const area = table.getBoundingClientRect(), scale = area.width / table.offsetWidth; return [(event.clientX - area.left) / scale, (event.clientY - area.top) / scale]; };
   table.addEventListener('pointerdown', function (event) {
     if (event.button) return;
     if (!fingers.size) travelled = 0;
