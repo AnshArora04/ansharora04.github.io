@@ -259,6 +259,7 @@ const siteConfig = {
       logo: "img/logos/finra.svg",
       date: "Passed"
     },
+    // Skill cards, most important first.
     {
       type: "skill",
       role: "Programming",
@@ -266,8 +267,13 @@ const siteConfig = {
     },
     {
       type: "skill",
-      role: "R packages",
-      tags: ["tidyverse", "ggplot2", "dplyr", "tidyr", "lubridate", "broom", "GGally", "caret", "randomForest", "ranger", "H2O", "MASS", "alr4", "quantmod", "R Markdown"]
+      role: "Quantitative methods",
+      tags: ["Financial modeling", "Statistical modeling", "Regression", "Monte Carlo simulation", "Valuation", "Data visualization"]
+    },
+    {
+      type: "skill",
+      role: "Investment platforms",
+      tags: ["Bloomberg", "Capital IQ", "FactSet", "MSCI RiskMetrics", "Arcana", "Albourne", "AlternativeSoft", "Bipsync"]
     },
     {
       type: "skill",
@@ -281,23 +287,13 @@ const siteConfig = {
     },
     {
       type: "skill",
-      role: "Investment platforms",
-      tags: ["Bloomberg", "Capital IQ", "FactSet", "MSCI RiskMetrics", "Arcana", "Albourne", "AlternativeSoft", "Bipsync"]
-    },
-    {
-      type: "skill",
-      role: "Quantitative methods",
-      tags: ["Financial modeling", "Statistical modeling", "Regression", "Monte Carlo simulation", "Valuation", "Data visualization"]
+      role: "R packages",
+      tags: ["tidyverse", "ggplot2", "dplyr", "tidyr", "lubridate", "broom", "GGally", "caret", "randomForest", "ranger", "H2O", "MASS", "alr4", "quantmod", "R Markdown"]
     },
     {
       type: "skill",
       role: "Business tools",
       tags: ["Excel", "PowerPoint", "Word", "Outlook", "Google Workspace", "HTML"]
-    },
-    {
-      type: "skill",
-      role: "Languages",
-      tags: ["Hindi (native)", "French (intermediate)"]
     }
   ],
 
