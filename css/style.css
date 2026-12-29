@@ -162,11 +162,16 @@ main { flex: 1; min-width: 0; padding: 28px max(16px, 2.5vw) 40px; display: flex
 .card .chips { justify-content: center; gap: .45em; }
 .card .chip { height: 1.75em; padding: 0 .75em; font-size: .86em; }
 .small .pad { gap: 4px; padding: 10px 4px; text-align: center; }
-.logo { height: 52px; margin-bottom: 10px; }
-.logo img { display: block; width: min(150px, 88%); height: 100%; margin: 0 auto; object-fit: contain; }
+/* A logo takes what the text leaves free, up to a limit. */
+.pad > .logo { flex: 1 0 40px; min-height: 0; max-height: 80px; margin-top: 2px; }
+.pad > .logo + * { margin-top: auto; }
+.small .pad > .logo { flex: none; height: 52px; margin: auto 0 10px; }
+.small .pad > .logo + * { margin-top: 0; }
+.logo img { display: block; max-width: min(230px, 88%); height: 100%; margin: 0 auto; object-fit: contain; }
+.small .logo img { width: min(150px, 88%); }
 .logo img:last-child, [data-theme="dark"] .logo img:first-child { display: none; }
 [data-theme="dark"] .logo img:last-child { display: block; }
-[data-theme="dark"] .on-white img { height: 44px; margin: 4px auto; padding: 6px 9px; border-radius: 8px; background: #fff; }
+[data-theme="dark"] .on-white img { padding: 6px 10px; border-radius: 8px; background: #fff; }
 .pad ul { padding-left: 18px; list-style: disc; }
 .pad li + li { margin-top: .4em; }
 .pad li::marker { color: var(--ink-muted); }

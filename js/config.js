@@ -104,12 +104,13 @@ const siteConfig = {
   // ---- Experience and Education pages ---------------
   // type "work" and "skill" go on Experience; "education" and "certification" on Education
   // optional courses: [{ group, names }] adds a "Relevant courses" button that opens the list
-  // optional logo: an image above the organization on a certification card; logoDark replaces it in the dark theme
+  // optional logo: an image at the top of the card; logoDark replaces it in the dark theme
   timeline: [
     {
       type: "work",
       role: "Analyst, Capital Markets & Factor Investing",
       organization: "CPP Investments",
+      logo: "img/logos/cpp-investments.png",
       location: "Toronto, ON",
       date: "Jul 2026 – Present",
       points: [
@@ -123,6 +124,7 @@ const siteConfig = {
       type: "work",
       role: "Analyst, Investment Risk & Strategy",
       organization: "CPP Investments",
+      logo: "img/logos/cpp-investments.png",
       location: "Toronto, ON",
       date: "Jul 2025 – Jun 2026",
       points: [
@@ -136,6 +138,7 @@ const siteConfig = {
       type: "work",
       role: "Senior Intern Analyst, Total Portfolio",
       organization: "CPP Investments",
+      logo: "img/logos/cpp-investments.png",
       location: "Toronto, ON",
       date: "Jan 2025 – Mar 2025",
       points: [
@@ -149,6 +152,7 @@ const siteConfig = {
       type: "work",
       role: "Equity Research Analyst",
       organization: "Rotman Student Investment Fund",
+      logo: "img/logos/rotman.svg",
       location: "Toronto, ON",
       date: "Sep 2024 – Jun 2025",
       points: [
@@ -162,6 +166,7 @@ const siteConfig = {
       type: "work",
       role: "Teaching Assistant",
       organization: "University of Toronto, Rotman School of Management",
+      logo: "img/logos/rotman.svg",
       location: "Toronto, ON",
       date: "Sep 2024 – Jun 2025",
       points: [
@@ -173,6 +178,7 @@ const siteConfig = {
       type: "education",
       role: "Master of Financial Risk Management",
       organization: "University of Toronto, Rotman School of Management",
+      logo: "img/logos/rotman.svg",
       location: "Toronto, ON",
       date: "Sep 2024 – Jun 2025",
       points: [
@@ -191,6 +197,7 @@ const siteConfig = {
       type: "education",
       role: "B.S. Mathematics, Finance Specialization",
       organization: "The Ohio State University",
+      logo: "img/logos/ohio-state.svg",
       location: "Columbus, OH",
       date: "Aug 2021 – Dec 2023",
       points: [
@@ -210,6 +217,7 @@ const siteConfig = {
     {
       type: "education",
       role: "Indiana University",
+      logo: "img/logos/indiana.svg",
       location: "Online",
       date: "Jan 2026 – May 2026",
       points: [
